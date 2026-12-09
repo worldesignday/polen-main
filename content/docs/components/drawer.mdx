@@ -1,0 +1,124 @@
+---
+title: Drawer
+description: Un panel que entra desde un borde, para detalles, filtros o edición sin salir de la página.
+status: beta
+source: registry/ds/drawer.tsx
+---
+
+<Example name="drawer/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Drawer o Modal
+
+Los dos interrumpen. El Drawer **mantiene el contexto**: la página sigue
+visible al lado y el panel puede ser largo y scrollear. El Modal centra la
+atención en una decisión corta.
+
+| Usá Drawer para… | Usá Modal para… |
+| --- | --- |
+| Ver el detalle de un ítem de una lista. | Confirmar algo. |
+| Filtros y ajustes con varios campos. | Un formulario de 2–4 campos. |
+| Editar sin perder de vista la lista. | Onboarding, celebración. |
+| Menú y acciones en mobile (desde abajo). | — |
+
+## Lado
+
+- **Derecha** (default): detalle y edición.
+- **Izquierda**: navegación.
+- **Abajo**: mobile — hojas de acciones, ordenar, filtros cortos. Tiene asa y
+  se cierra deslizando hacia abajo.
+
+## Formulario
+
+Un formulario corto sin salir de la página. El cuerpo scrollea; el footer con
+Cancelar y la acción primaria queda fijo. Si el formulario tiene más de 6 u 8
+campos, es una página.
+
+<Example name="drawer/form" />
+
+## Bottom sheet
+
+Desde abajo, para elegir una opción en móvil. Se cierra al elegir, y el botón
+que lo abre muestra el valor actual: no hace falta footer.
+
+<Example name="drawer/bottom-sheet" />
+
+## Tamaños y lado
+
+`sm` (320) para una ficha, `md` (400) para un formulario, `lg` (560) para
+contenido largo. Desde la izquierda, para navegación.
+
+<Example name="drawer/sizes" />
+
+## Reglas
+
+- Header con título; footer con las acciones si hay que guardar.
+- Un drawer a la vez; nunca un drawer que abre un modal.
+- Al cerrar, la lista de atrás no debe haber cambiado sin avisar.
+
+</DocTab>
+<DocTab>
+
+| Parte | Medida |
+| --- | --- |
+| Lateral | `sm` 320 · `md` 400 · `lg` 480 · alto completo |
+| Inferior | ancho completo · alto máx. 80 % · `radius-2xl` arriba · asa 40 × 4 |
+| Header | padding 24 (arriba y lados) · Text lg / Semibold |
+| Body | padding X 24 · Text sm · scroll interno |
+| Footer | padding 24 × 16 · borde superior · gap 12 |
+| Entrada | `duration/slow` (500 ms), curva de hoja |
+
+<TokenUsage states={false} rows={[
+  { part: "Scrim", property: "Negro a opacity-scrim", default: "—" },
+  { part: "Panel", property: "Fondo", default: "bg/elevated" },
+  { part: "Panel", property: "Borde interior", default: "border/default" },
+  { part: "Panel", property: "Sombra", default: "Elevation/xl" },
+  { part: "Asa", property: "Fondo", default: "border/strong" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Descripción y cuerpo", property: "Color", default: "text/muted" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="drawer" />
+
+
+Sobre [Base UI Drawer](https://base-ui.com/react/components/drawer). Mismas
+piezas que Modal: `DrawerHeader`, `DrawerBody`, `DrawerFooter`, `DrawerClose`.
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="drawer" />
+
+<PropsTable
+  rows={[
+    { name: "Drawer · trigger", type: "ReactElement", description: "El botón que lo abre. Opcional si es controlado." },
+    { name: "Drawer · side", type: '"right" | "left" | "bottom"', default: '"right"', description: "Borde de entrada." },
+    { name: "Drawer · size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Ancho lateral 320 / 400 / 480." },
+    { name: "Drawer · open · onOpenChange", type: "boolean · (open) => void", description: "Modo controlado." },
+    { name: "DrawerHeader · title · description · closable", type: "ReactNode · boolean", description: "closable=false solo si el footer tiene Cerrar." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- `role="dialog"` nombrado por el título; foco atrapado adentro; al cerrar
+  vuelve al disparador; la página de atrás queda inerte.
+- <kbd>Esc</kbd>, clic en el scrim y deslizar hacia el borde cierran.
+- El cuerpo scrollea solo; header y footer quedan siempre visibles.
+- En mobile respeta el área segura inferior.
+
+</DocTab>
+</DocTabs>

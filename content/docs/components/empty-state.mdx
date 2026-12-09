@@ -1,0 +1,93 @@
+---
+title: Empty state
+description: Explica por qué no hay nada que mostrar y qué se puede hacer.
+status: beta
+source: registry/ds/empty-state.tsx
+---
+
+<Example name="empty-state/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Ocupa el lugar del contenido cuando **no hay** contenido. Tres situaciones,
+tres mensajes distintos:
+
+| Situación | Título | Acción |
+| --- | --- | --- |
+| Primera vez, todo vacío | Qué va a haber acá y para qué sirve. | Crear lo primero. |
+| Búsqueda o filtro sin resultados | Qué se buscó y que no hubo coincidencias. | Quitar filtros, cambiar la búsqueda. |
+| Error al cargar | Qué falló, sin culpar. | Reintentar. |
+
+## Tres situaciones
+
+No es lo mismo no tener nada todavía, no encontrar nada, o no poder cargar.
+El icono, el título y la acción cambian con la causa.
+
+<Example name="empty-state/variants" />
+
+## Contenido
+
+- **Título**: una oración, en positivo. "Todavía no tenés materias" mejor que "Sin materias".
+- **Descripción**: el siguiente paso, no una disculpa.
+- **Una acción principal**, y una secundaria como mucho.
+- El icono refuerza la situación (lupa para búsqueda, más para crear). Una
+  ilustración solo en el estado de primera vez.
+
+</DocTab>
+<DocTab>
+
+| Size | Padding | Icono | Título |
+| --- | --- | --- | --- |
+| `sm` | 32 × 16 | 40 (glifo 20) | Text md / Semibold |
+| `md` | 48 × 24 | 48 (glifo 24) | Text lg / Semibold |
+
+Texto centrado, ancho máx. 360. Gap 16 entre bloques.
+
+<TokenUsage states={false} rows={[
+  { part: "Icono", property: "Fondo", default: "primary/subtle" },
+  { part: "Icono", property: "Glifo", default: "primary/accent" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Descripción", property: "Color", default: "text/muted" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="empty-state" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="empty-state" />
+
+<PropsTable
+  rows={[
+    { name: "title", type: "ReactNode", description: "Requerido." },
+    { name: "description", type: "ReactNode", description: "El siguiente paso." },
+    { name: "icon", type: "ReactNode", description: "Se pinta en el círculo." },
+    { name: "illustration", type: "ReactNode", description: "Reemplaza al icono. Máx. 160 de alto." },
+    { name: "actions", type: "ReactNode", description: "Uno o dos Button." },
+    { name: "size", type: '"sm" | "md"', default: '"md"', description: "sm para paneles y cards." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- El título es un heading (`h3`): elegí el nivel según dónde vive.
+- El icono es decorativo; la ilustración también, salvo que informe algo.
+- Si reemplaza una lista que estaba cargando, quitá `aria-busy` del contenedor al mostrarlo.
+
+</DocTab>
+</DocTabs>

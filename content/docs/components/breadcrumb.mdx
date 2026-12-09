@@ -1,0 +1,110 @@
+---
+title: Breadcrumb
+description: Muestra dónde está la persona dentro de la jerarquía del sitio y le deja subir de nivel.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1310-1853
+source: registry/ds/breadcrumb.tsx
+---
+
+<Example name="breadcrumb/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Cuando el sitio tiene **tres o más niveles** y la persona puede llegar a una
+página profunda desde afuera (un buscador, un link). Es navegación secundaria:
+acompaña al menú, no lo reemplaza.
+
+- Refleja la **jerarquía del sitio**, no el historial de navegación.
+- Arranca en Inicio y termina en la página actual, que **no es link**.
+- Va arriba del título de la página, una sola vez.
+- No lo uses en sitios planos ni dentro de flujos (checkout, inscripción).
+
+## Rutas largas y tamaños
+
+Con más de cuatro niveles, colapsá los del medio: siempre quedan visibles el
+primero y los dos últimos.
+
+<Example name="breadcrumb/collapsed" />
+
+## Contenido
+
+- Cada nivel usa **el título real** de la página a la que lleva.
+- Si un título es muy largo, truncalo con elipsis; nunca lo reescribas.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Texto | Icono / separador | Gap |
+| --- | --- | --- | --- |
+| `sm` | Text xs | 14 | 6 |
+| `md` | Text sm | 16 | 8 |
+| `lg` | Text md | 20 | 8 |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Link", property: "Color → hover", default: "text/subtle" },
+  { part: "Link · hover", property: "Color", default: "text/muted" },
+  { part: "Página actual", property: "Color · Medium", default: "text/default" },
+  { part: "Separador", property: "Color", default: "border/default" },
+  { part: "Elipsis", property: "Color", default: "text/subtle" },
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Breadcrumb › Size", values: "sm · md · lg", code: "size" },
+  { figma: ".Breadcrumb item › Type", values: "Link · Current · Ellipsis", code: "href · current · <BreadcrumbEllipsis />" },
+  { figma: "Icon (+ swap)", values: "on/off · icono", code: "icon" },
+  { figma: "Label", values: "Texto", code: "children" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="breadcrumb" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="breadcrumb" />
+
+
+## Props
+
+<PropsTable
+  rows={[
+    { name: "Breadcrumb · size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Tipografía e iconos." },
+    { name: "Breadcrumb · label", type: "string", default: '"Ruta de navegación"', description: "Nombre accesible del nav." },
+    { name: "BreadcrumbItem · href", type: "string", description: "Destino del nivel." },
+    { name: "BreadcrumbItem · current", type: "boolean", description: "Página actual: sin link, con aria-current." },
+    { name: "BreadcrumbItem · icon", type: "ReactNode", description: "Típicamente la casa en Inicio." },
+    { name: "BreadcrumbItem · separator", type: "boolean", default: "true", description: "false en el primer nivel." },
+    { name: "BreadcrumbEllipsis · onClick", type: "() => void", description: "Si se pasa, es un botón para abrir los niveles ocultos." },
+  ]}
+/>
+
+Con Next.js, pasá tu `Link` por composición: el item acepta todos los
+atributos de `<a>`.
+
+</DocTab>
+<DocTab>
+
+- Es un `<nav>` con nombre propio y una lista ordenada: el lector de pantalla
+  anuncia "Ruta de navegación, lista de 4 elementos".
+- La página actual lleva `aria-current="page"`.
+- Los separadores son decorativos (`aria-hidden`).
+- Si hay otro `<nav>` en la página, cada uno necesita su `aria-label` distinto.
+- En mobile, preferí mostrar solo el nivel anterior ("← Carreras").
+
+</DocTab>
+</DocTabs>

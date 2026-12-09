@@ -1,0 +1,98 @@
+---
+title: Avatar
+description: Representa a una persona con su foto o sus iniciales.
+status: beta
+source: registry/ds/avatar.tsx
+---
+
+<Example name="avatar/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Para identificar **personas**: autores, docentes, miembros. Para marcas o
+entidades usá su logo, no un avatar.
+
+- Si no hay foto —o falla al cargar— se ven las **iniciales** (primera del
+  nombre y del apellido).
+- En un grupo, mostrá hasta 4 o 5 y resumí el resto en "+N".
+- Un avatar solo no dice quién es: acompañalo con el nombre, salvo que el
+  contexto ya lo diga.
+
+## Grupos y tamaños
+
+`AvatarGroup` superpone y, pasado `max`, resume en "+N" con nombre accesible.
+Los cinco tamaños van de 24 a 64 px.
+
+<Example name="avatar/group" />
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Diámetro | Iniciales |
+| --- | --- | --- |
+| `xs` | 24 | 10 px |
+| `sm` | 32 | Text xs |
+| `md` | 40 | Text sm |
+| `lg` | 48 | Text md |
+| `xl` | 64 | Text lg |
+
+En grupo: anillo de 2 px y solape de ~¼ del diámetro.
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Fondo", property: "Sin foto", default: "primary/subtle" },
+  { part: "Iniciales", property: "Color · Medium", default: "primary/text" },
+  { part: "Anillo del grupo", property: "Color", default: "bg/elevated" },
+  { part: "+N", property: "Fondo", default: "bg/surface" },
+  { part: "+N", property: "Texto", default: "text/muted" },
+]} />
+
+<Callout type="warning" title="Pendiente en Figma">
+  Hoy `.Avatar` y `.Avatar group` son sub-componentes privados de Card, con
+  tamaños xs/sm/md y sin foto. Hay que hacerlos públicos y sumar lg, xl e imagen.
+</Callout>
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="avatar" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="avatar" />
+
+
+## Props
+
+Sobre [Base UI Avatar](https://base-ui.com/react/components/avatar).
+
+<PropsTable
+  rows={[
+    { name: "Avatar · name", type: "string", description: "Requerido. Da el texto alternativo y las iniciales." },
+    { name: "Avatar · src", type: "string", description: "URL de la foto." },
+    { name: "Avatar · size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "24 a 64 px." },
+    { name: "AvatarGroup · max", type: "number", default: "4", description: "Cuántos mostrar antes del +N." },
+    { name: "AvatarGroup · label", type: "string", description: "Nombre del grupo para lectores de pantalla." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- Se expone como imagen con el **nombre de la persona** como texto alternativo;
+  las iniciales son decorativas.
+- El "+N" se anuncia como "N más".
+- Si el nombre ya está escrito al lado, el avatar es redundante: en ese caso
+  envolvé ambos y dejá que se lea una sola vez.
+
+</DocTab>
+</DocTabs>

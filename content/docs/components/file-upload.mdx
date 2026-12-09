@@ -1,0 +1,96 @@
+---
+title: File upload
+description: Zona para arrastrar o elegir archivos, con la lista de lo subido.
+status: beta
+source: registry/ds/file-upload.tsx
+---
+
+<Example name="file-upload/basic" />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Un solo archivo, controlado
+
+`value` y `onChange` dejan el archivo en manos del padre: lo muestra, lo
+valida con sus propias reglas y lo quita. `accept` y `maxSize` filtran antes.
+
+<Example name="file-upload/single" />
+
+## Reglas
+
+- **Decí qué se acepta y cuánto pesa** en la ayuda, antes de que fallen:
+  "PDF o imagen, hasta 10 MB".
+- Los archivos rechazados se explican con nombre y motivo; los demás se
+  aceptan igual.
+- Mostrá cada archivo con nombre, tamaño y cómo quitarlo.
+- Si la subida tarda, un [Progress](/docs/components/progress) por archivo.
+- En mobile no hay arrastre: el link "Elegí un archivo" es el camino principal
+  y abre la cámara o los archivos del sistema.
+
+</DocTab>
+<DocTab>
+
+| Parte | Medida |
+| --- | --- |
+| Zona | padding 32 × 24 (`sm` 20 × 16) · `radius-xl` · borde punteado |
+| Icono | círculo 40, glifo 20 |
+| Archivo | fila padding 8 × 12 · `radius-md` · gap 6 |
+
+<TokenUsage states={false} rows={[
+  { part: "Zona", property: "Fondo", default: "bg/elevated" },
+  { part: "Zona", property: "Borde punteado", default: "border/default" },
+  { part: "Zona · hover / arrastrando", property: "Borde", default: "primary/accent" },
+  { part: "Zona · hover / arrastrando", property: "Fondo", default: "primary/faint" },
+  { part: "Icono", property: "Fondo / glifo", default: "primary/subtle" },
+  { part: "Link \"Elegí\"", property: "Color", default: "primary/accent" },
+  { part: "Texto", property: "Color", default: "text/muted" },
+  { part: "Archivo", property: "Fondo", default: "bg/subtle" },
+  { part: "Archivo", property: "Tamaño", default: "text/subtle" },
+  { part: "Deshabilitado", property: "Fondo / texto", default: "bg/subtle" },
+]} />
+
+</DocTab>
+<DocTab>
+
+## Instalación
+
+<Install name="file-upload" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="file-upload" />
+
+
+## Props
+
+<PropsTable
+  rows={[
+    { name: "accept", type: "string", description: "Como en <input accept>: \".pdf,image/*\"." },
+    { name: "multiple", type: "boolean", default: "false", description: "Varios archivos." },
+    { name: "maxSize", type: "number", description: "Bytes por archivo. Los que lo superan se rechazan con mensaje." },
+    { name: "value / onChange", type: "File[] · (files) => void", description: "Controlado." },
+    { name: "children", type: "ReactNode", default: '"o arrastralo acá"', description: "Texto después del link." },
+    { name: "size · label · hint · error · required · disabled · name", type: "—", description: "Como en Input." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- El trabajo lo hace un `<input type="file">` real: <kbd>Enter</kbd> o
+  <kbd>Espacio</kbd> sobre el link abren el selector del sistema; el lector de
+  pantalla lo anuncia como control de archivos con su label.
+- El foco se ve en toda la zona.
+- Cada "Quitar" tiene nombre con el archivo.
+- El arrastre es un atajo: todo funciona sin él.
+
+</DocTab>
+</DocTabs>

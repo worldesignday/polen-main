@@ -1,0 +1,122 @@
+---
+title: Combobox
+description: Un Select con buscador — se escribe para filtrar y se elige de la lista. Simple o múltiple con chips.
+status: beta
+source: registry/ds/combobox.tsx
+---
+
+<Example name="combobox/basic" />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Select o Combobox
+
+| Opciones | Usá |
+| --- | --- |
+| 2–5, conviene verlas todas | **Radio** |
+| 6–15 | [**Select**](/docs/components/select) |
+| Más de 15, o la persona ya sabe qué busca | **Combobox** |
+| Valores libres con sugerencias (buscador) | Combobox, con `inputValue` controlado |
+
+## Selección múltiple
+
+Los elegidos quedan como chips dentro del campo; <kbd>Backspace</kbd> sobre el
+campo vacío quita el último. El menú no se cierra al elegir.
+
+<Example name="combobox/multiple" />
+
+## Contenido
+
+- **El placeholder invita a escribir**: "Escribí para buscar…", no "Seleccionar".
+- La ayuda dice cuántas opciones hay o cómo buscar ("Escribí las primeras letras").
+- Sin coincidencias: un mensaje corto y, si aplica, cómo crear lo que falta.
+- Opciones ordenadas alfabéticamente, salvo que haya un orden más útil.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+El campo mide igual que [Input](/docs/components/input#medidas); el menú,
+igual que [Select](/docs/components/select#medidas).
+
+| Parte | Medida |
+| --- | --- |
+| Chip | alto 24 · px 10 / 4 · `radius-full` · Text xs / Medium · gap 6 |
+| Botones borrar / abrir | 24 |
+| Campo múltiple | alto mínimo 40, crece con las filas de chips |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Campo y menú", property: "Todos los estados", default: "—", note: "Igual que Input y Select" },
+  { part: "Chip", property: "Fondo → resaltado", default: "bg/surface" },
+  { part: "Chip", property: "Texto", default: "text/default" },
+  { part: "Chip · quitar", property: "Icono", default: "icon/subtle" },
+  { part: "Borrar / abrir", property: "Icono → hover", default: "icon/subtle" },
+  { part: "Sin resultados", property: "Texto", default: "text/muted" },
+]} />
+
+</DocTab>
+<DocTab>
+
+## Instalación
+
+<Install name="combobox" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="combobox" />
+
+
+## Uso
+
+```tsx
+<Combobox label="Carrera" options={carreras} value={carrera} onValueChange={setCarrera} />
+<Combobox multiple label="Materias" options={materias} value={ids} onValueChange={setIds} />
+```
+
+## Props
+
+Sobre [Base UI Combobox](https://base-ui.com/react/components/combobox). Comparte
+`size`, `label`, `hint`, `error`, `required` y `disabled` con Input.
+
+<PropsTable
+  rows={[
+    { name: "options", type: "{ label, value, disabled? }[]", description: "Las opciones. Requerido." },
+    { name: "multiple", type: "boolean", default: "false", description: "Chips dentro del campo; el valor pasa a string[]." },
+    { name: "value / defaultValue", type: "string | null · string[]", description: "Valor controlado o inicial." },
+    { name: "onValueChange", type: "(value) => void", description: "Al elegir o quitar." },
+    { name: "placeholder", type: "string", default: '"Buscar…"', description: "Invita a escribir." },
+    { name: "emptyText", type: "string", default: '"Sin resultados"', description: "Mensaje sin coincidencias." },
+    { name: "name · aria-label", type: "string", description: "Formularios nativos · nombre accesible sin label." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+<KeyboardTable rows={[
+  { keys: ["Escribir"], action: "Filtra y abre la lista." },
+  { keys: ["↑", "↓"], action: "Mueve el resaltado." },
+  { keys: ["Enter"], action: "Elige el resaltado." },
+  { keys: ["Esc"], action: "Cierra la lista." },
+  { keys: ["Backspace"], action: "Con el campo vacío (múltiple): quita el último chip." },
+  { keys: ["←"], action: "Desde el inicio del campo (múltiple): recorre los chips." },
+]} />
+
+- `role="combobox"` con `aria-expanded`, `aria-controls` y `aria-activedescendant`;
+  la lista es un `listbox` con `option` y `aria-selected`.
+- Los chips se anuncian con su nombre y cómo quitarlos; el botón ✕ tiene nombre.
+- La cantidad de resultados se anuncia al filtrar.
+
+</DocTab>
+</DocTabs>

@@ -1,0 +1,46 @@
+---
+title: Configuración
+description: Perfil, cuenta y notificaciones en pestañas, con guardado por sección, campos bloqueados con motivo y borrado con confirmación.
+status: beta
+source: registry/examples/templates/settings.tsx
+---
+
+<Template name="settings" height={860} />
+
+## Qué incluye
+
+- [Tabs](/docs/components/tabs) `underline` con una [Card](/docs/components/card)
+  por sección y su propio botón de guardar con `loading`.
+- Perfil: [Avatar](/docs/components/avatar) `xl`, [Input](/docs/components/input),
+  [Textarea](/docs/components/textarea), dos [Select](/docs/components/select).
+- Cuenta: contraseñas con `autoComplete`, [Switch](/docs/components/switch)
+  de seguridad separados por [Divider](/docs/components/divider), y la zona de
+  borrado con [Modal](/docs/components/modal) de confirmación.
+- Notificaciones: lista de Switch con línea de apoyo y un
+  [Toggle group](/docs/components/toggle-group) para la frecuencia.
+- [Toast](/docs/components/toast) de confirmación en cada guardado.
+
+## Decisiones
+
+- **Guardar por sección, no un botón global.** Cada card es una unidad: el
+  usuario sabe qué está guardando y el `loading` queda donde hizo clic.
+- **El correo está deshabilitado con el motivo en el hint.** Un campo bloqueado
+  sin explicación parece un bug.
+- **Borrar la cuenta exige escribir "eliminar".** La acción es irreversible:
+  el Modal no tiene ✕ (`closable={false}`), el botón queda deshabilitado hasta
+  que la palabra coincide y el resultado se confirma por otro canal.
+- **El botón de borrado es `stroke`, no rojo.** Polen hoy tiene un solo color
+  de Button; el peligro lo marcan el borde `danger` de la card, el icono y el
+  texto del Modal.
+- **Los Switch llevan `supporting`**: qué pasa exactamente si lo prendés.
+
+## Cómo adaptarlo
+
+- Conectá `save(section)` con tu API y mostrá el error con un
+  [Alert](/docs/components/alert) `danger` arriba de la card si falla.
+- Si hay más de cuatro secciones, pasá de Tabs a un
+  [Sidebar](/docs/components/sidebar) secundario a la izquierda.
+
+## Instalación
+
+<Install name="template-settings" />

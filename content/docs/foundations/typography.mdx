@@ -1,0 +1,39 @@
+---
+title: Tipografía
+description: PP Neue Montreal Variable — tres tiers de escala, cuatro pesos y tracking.
+status: stable
+---
+
+La voz tipográfica de Polen es **PP Neue Montreal**, tanto para display como
+para body, self-hosted y cargada con `next/font/local`. Toda la escala son
+tokens oficiales del sistema (colección **Typography** en Figma); estas páginas
+la renderizan directo desde esos tokens.
+
+La escala se organiza en **tres tiers**, cada uno con su tamaño y su interlineado
+emparejado:
+
+- **`text`** (12–24 px) — cuerpo, UI y controles.
+- **`heading`** (32–72 px) — títulos de sección y de página.
+- **`display`** (96–192 px) — piezas de marca y hero.
+
+Cada tier va de `xs` a `2xl`. A eso se suman **4 pesos** (regular 400, medium
+500, semibold 600, bold 700) y una escala de **letter spacing** en px para
+texto en mayúsculas.
+
+## Specimen
+
+Escribí tu propio texto y recorré la escala real: cada línea muestra su token,
+su tamaño y su interlineado (`tamaño/interlineado`).
+
+<TypeSpecimen />
+
+## Reglas de uso
+
+- **Elegí el tier por rol, no por tamaño.** El cuerpo siempre sale de `text`,
+  aunque un `heading-xs` (32) y algún `text` grande se parezcan.
+- **El peso de trabajo es Medium (500).** Regular (400) para cuerpo largo;
+  Semibold (600) y Bold (700) para énfasis fuerte, con moderación.
+- **El interlineado viene con el token** — no lo ajustes a mano; usá el par
+  tamaño/interlineado que define cada paso.
+- **Letter spacing solo en mayúsculas.** El texto normal usa `xs` (0); la
+  escala `sm`–`xl` es para eyebrows y labels en caja alta.

@@ -1,0 +1,160 @@
+---
+title: Accordion
+description: Apila secciones que se expanden de a una, para contenido opcional que no todos necesitan leer.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1431-2171
+source: registry/ds/accordion.tsx
+---
+
+<Example name="accordion/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Para contenido **opcional**: preguntas frecuentes, detalles, condiciones. Lo
+que todos tienen que leer, va visible.
+
+| Usá Accordion para… | Usá otra cosa para… |
+| --- | --- |
+| FAQs y detalles secundarios. | Contenido que todos necesitan → texto a la vista. |
+| Reducir el largo de una página en mobile. | Secciones hermanas de igual peso → **Tabs**. |
+| Pasos numerados de un proceso informativo. | Acciones destructivas: nunca escondidas en un panel cerrado. |
+
+## Estilos
+
+**Divider** es el default, para documentación y configuración. **Cards** —con
+número y cápsula— es el expresivo, para FAQs de marketing.
+
+<Example name="accordion/cards" />
+
+## Indicador
+
+Tres opciones; **una sola por página**. Al abrir, el chevron rota y el más se
+vuelve menos. Nunca una ✕: eso significa cerrar o borrar.
+
+<Example name="accordion/toggles" />
+
+## Reglas
+
+- **Cerrado por defecto**, salvo el primero si ayuda a entender el patrón.
+- Se abre uno a la vez; `multiple` solo si comparar paneles tiene sentido.
+- Títulos que se entiendan sin abrir: la pregunta completa, no "Más información".
+- Un solo nivel: nada de accordions dentro de accordions.
+- El acento verde inferior es para piezas de marca; apagalo (`accent={false}`)
+  en UI de producto densa.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Padding trigger | Título | Icono | Cápsula | Contenido |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | 14 × 16 | Text sm / Medium | 16 | 24 | Text sm |
+| `md` | 18 × 20 | Text md / Medium | 20 | 28 | Text sm |
+
+Contenedor `radius-xl` (12). Cards: gap `spacing-xl` (12) + `Elevation/xs`.
+Acento: 3 px abajo del item abierto. Animación de alto: `duration/fast` (200 ms).
+
+## Tokens por estado
+
+<TokenUsage states={false} rows={[
+  { part: "Contenedor / card", property: "Fondo", default: "bg/elevated" },
+  { part: "Contenedor / divisores", property: "Borde", default: "border/default" },
+  { part: "Trigger · hover", property: "Fondo", default: "bg/subtle" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Número", property: "Color", default: "primary/accent" },
+  { part: "Icono leading", property: "Color", default: "icon/muted" },
+  { part: "Chevron / más", property: "Color", default: "icon/subtle" },
+  { part: "Cápsula", property: "Fondo / glifo", default: "primary/solid" },
+  { part: "Contenido", property: "Color", default: "text/muted" },
+  { part: "Acento", property: "Fondo", default: "primary/solid" },
+  { part: "Deshabilitado", property: "Todo el texto", default: "text/disabled" },
+  { part: "Foco", property: "Anillo interior 2 px", default: "focus/ring" },
+]} />
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Accordion › Style", values: "Divider · Cards", code: "variant" },
+  { figma: "Size", values: "sm · md", code: "size" },
+  { figma: ".Accordion item › Toggle", values: "Chevron · Plus · Capsule", code: "toggle", note: "En código se define una vez, en el grupo." },
+  { figma: "Leading", values: "None · Icon · Number", code: "icon · number" },
+  { figma: "State", values: "Closed · Hover · Open · Disabled", code: "value · disabled" },
+  { figma: "Title · Content", values: "Texto", code: "title · children" },
+  { figma: "Show action", values: "on/off", code: "action" },
+  { figma: "Accent", values: "on/off", code: "accent" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="accordion" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="accordion" />
+
+
+## Uso
+
+```tsx
+<Accordion defaultValue={["1"]}>
+  <AccordionItem value="1" title="¿Cuándo abren las inscripciones?">
+    El primer lunes de febrero y de julio.
+  </AccordionItem>
+</Accordion>
+```
+
+## Props
+
+Sobre [Base UI Accordion](https://base-ui.com/react/components/accordion).
+
+<PropsTable
+  rows={[
+    { name: "Accordion · variant", type: '"divider" | "cards"', default: '"divider"', description: "Estilo del grupo." },
+    { name: "Accordion · toggle", type: '"chevron" | "plus" | "capsule"', default: '"chevron"', description: "Indicador de todos los items." },
+    { name: "Accordion · size", type: '"sm" | "md"', default: '"md"', description: "Padding y tipografía." },
+    { name: "Accordion · accent", type: "boolean", default: "true", description: "Barra verde bajo el item abierto." },
+    { name: "Accordion · multiple", type: "boolean", default: "false", description: "Permite varios abiertos." },
+    { name: "Accordion · value / defaultValue", type: "string[]", description: "Items abiertos." },
+    { name: "AccordionItem · value", type: "string", description: "Identificador del item." },
+    { name: "AccordionItem · title", type: "ReactNode", description: "Requerido." },
+    { name: "AccordionItem · icon · number", type: "ReactNode · string", description: "Leading: uno u otro." },
+    { name: "AccordionItem · action", type: "ReactNode", description: "Un Button variant=\"text\" al final del contenido." },
+    { name: "AccordionItem · disabled", type: "boolean", default: "false", description: "No se puede abrir." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Pasa de un encabezado al siguiente (y por el contenido abierto)." },
+  { keys: ["Enter", "Espacio"], action: "Abre o cierra el item enfocado." },
+]} />
+
+## Qué viene resuelto
+
+- Cada encabezado es un `<button>` dentro de un heading, con `aria-expanded` y
+  `aria-controls`.
+- El panel cerrado no es alcanzable con teclado ni por lectores de pantalla.
+- El estado no depende del color: el indicador cambia de forma.
+- Sin animación con `prefers-reduced-motion`.
+
+## Qué tenés que cuidar vos
+
+- El nivel de heading de los títulos tiene que encajar en la jerarquía de la página.
+- El buscador del navegador (<kbd>⌘F</kbd>) no encuentra texto en paneles
+  cerrados: otra razón para no esconder contenido importante.
+
+</DocTab>
+</DocTabs>

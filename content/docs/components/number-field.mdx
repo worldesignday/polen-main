@@ -1,0 +1,104 @@
+---
+title: Number field
+description: Un número con botones para sumar y restar, para cantidades acotadas.
+status: beta
+source: registry/ds/number-field.tsx
+---
+
+<Example name="number-field/basic" />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+| Usá Number field para… | Usá otra cosa para… |
+| --- | --- |
+| Cantidades chicas y acotadas: cuotas, asientos, unidades. | Números largos o identificadores (DNI, teléfono) → **Input** con `inputMode="numeric"`. |
+| Valores con paso fijo (de a 1.000). | Un valor dentro de una escala, sin precisión → **Slider**. |
+| Montos con formato (moneda, decimales). | Fechas → **Date picker**. |
+
+## Formatos
+
+El valor siempre es un número; `format` recibe las opciones de
+`Intl.NumberFormat` y decide cómo se escribe: porcentaje, unidades, moneda o
+decimales fijos.
+
+<Example name="number-field/formats" />
+
+## Reglas
+
+- Siempre con `min` y `max` razonables: los botones se deshabilitan en los límites.
+- El `step` es la unidad real (1.000 para montos, 1 para unidades). `largeStep`
+  con <kbd>Shift</kbd> para saltos grandes.
+- Mostrá el formato en el campo (`format`): "$ 99.000" se lee mejor que "99000".
+- La ayuda dice el rango: "Entre 1 y 12".
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+El campo mide igual que [Input](/docs/components/input#medidas). Los botones
+ocupan todo el alto, con ancho 32 / 40 / 48, separados por una línea.
+
+<TokenUsage states={false} rows={[
+  { part: "Campo", property: "Todos los estados", default: "—", note: "Igual que Input" },
+  { part: "Botón − / +", property: "Icono → hover", default: "icon/muted" },
+  { part: "Botón · hover", property: "Fondo", default: "bg/subtle" },
+  { part: "Divisor", property: "Borde", default: "border/default" },
+  { part: "Botón · límite", property: "Icono", default: "text/disabled" },
+  { part: "Foco en botón", property: "Anillo interior 2 px", default: "focus/ring" },
+]} />
+
+</DocTab>
+<DocTab>
+
+## Instalación
+
+<Install name="number-field" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="number-field" />
+
+
+## Props
+
+Sobre [Base UI Number Field](https://base-ui.com/react/components/number-field).
+
+<PropsTable
+  rows={[
+    { name: "value / defaultValue", type: "number | null", description: "Controlado o inicial." },
+    { name: "onValueChange", type: "(value: number | null) => void", description: "Al cambiar." },
+    { name: "min · max · step", type: "number", description: "Límites y paso." },
+    { name: "largeStep", type: "number", description: "Paso con Shift." },
+    { name: "format", type: "Intl.NumberFormatOptions", description: "Moneda, decimales, unidades." },
+    { name: "locale", type: "string", default: '"es-AR"', description: "Locale del formato (1.250,50)." },
+    { name: "size · label · hint · error · required · disabled", type: "—", description: "Como en Input." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+<KeyboardTable rows={[
+  { keys: ["↑", "↓"], action: "Suma o resta un paso." },
+  { keys: ["Shift", "↑"], action: "Suma el paso grande." },
+  { keys: ["Home", "End"], action: "Va al mínimo / máximo." },
+]} />
+
+- `role="spinbutton"` con `aria-valuenow`, `-valuemin`, `-valuemax` y el
+  valor formateado como `aria-valuetext`.
+- Los botones − / + tienen nombre ("Restar", "Sumar") y se deshabilitan en los límites.
+- Teclado numérico en mobile.
+
+</DocTab>
+</DocTabs>

@@ -1,0 +1,132 @@
+---
+title: Switch
+description: Prende o apaga una preferencia con efecto inmediato, sin botón de guardar.
+status: beta
+source: registry/ds/switch.tsx
+---
+
+<Example name="switch/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Switch nació en código: todavía no existe en 🌻 FDS Components. Las medidas
+  y tokens de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+La prueba es simple: **¿el cambio se aplica al instante?** Si sí, es un
+Switch. Si hay que apretar "Guardar", es un Checkbox.
+
+| Usá Switch para… | Usá otra cosa para… |
+| --- | --- |
+| Preferencias que se aplican ya: notificaciones, modo oscuro. | Opciones de un formulario que se envía → **Checkbox**. |
+| Activar o desactivar una función. | Elegir entre dos cosas distintas (no on/off) → **Radio**. |
+| Filas de configuración. | Aceptar términos → **Checkbox**. |
+
+## Con texto de apoyo
+
+<Example name="switch/supporting" />
+
+## Tamaños
+
+<Example name="switch/sizes" />
+
+## Contenido
+
+- El label nombra **la cosa** que se prende, no la acción: "Notificaciones por
+  correo", no "Activar notificaciones".
+- El label no cambia según el estado. El switch ya dice si está prendido.
+- Si el cambio puede fallar (red), volvé el switch a su estado anterior y
+  avisá con un Toast — nunca lo dejes mintiendo.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Pista | Thumb | Recorrido | Padding |
+| --- | --- | --- | --- | --- |
+| `sm` | 28 × 16 | 12 | 12 | `spacing-xxs` 2 |
+| `md` | 36 × 20 | 16 | 16 | `spacing-xxs` 2 |
+| `lg` | 44 × 24 | 20 | 20 | `spacing-xxs` 2 |
+
+Radio `radius-full`. Transición: `duration/fast` (200 ms) con easing `move`;
+sin animación con `prefers-reduced-motion`.
+
+## Tokens por estado
+
+<TokenUsage rows={[
+  { part: "Pista apagada", property: "Fondo", default: "border/strong", hover: "icon/subtle", pressed: "icon/subtle" },
+  { part: "Pista prendida", property: "Fondo", default: "primary/solid", hover: "primary/solid-hover", pressed: "primary/solid-active" },
+  { part: "Thumb", property: "Fondo", default: "primary/on-solid", hover: "primary/on-solid", pressed: "primary/on-solid" },
+]} />
+
+<TokenUsage states={false} rows={[
+  { part: "Thumb", property: "Sombra", default: "Elevation/xs" },
+  { part: "Foco", property: "Anillo 2 px, separado 2 px", default: "focus/ring" },
+  { part: "Deshabilitado", property: "Opacidad del control", default: "opacity-disabled" },
+]} />
+
+La pista apagada usa `border/strong` (no un gris más claro) para llegar a 3:1
+contra el fondo: el estado apagado también tiene que verse.
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="switch" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="switch" />
+
+
+## Ejemplos
+
+<Example name="switch/supporting" />
+
+## Props
+
+Sobre [Base UI Switch](https://base-ui.com/react/components/switch).
+
+<PropsTable
+  rows={[
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Pista de 28×16 / 36×20 / 44×24." },
+    { name: "label", type: "ReactNode", description: "Nombre de la preferencia. Sin label, pasá aria-label." },
+    { name: "supporting", type: "ReactNode", description: "Línea de apoyo." },
+    { name: "checked", type: "boolean", description: "Valor controlado." },
+    { name: "defaultChecked", type: "boolean", default: "false", description: "Valor inicial." },
+    { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Se llama al cambiar — acá va el guardado." },
+    { name: "disabled", type: "boolean", default: "false", description: "Bloquea la interacción." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Mueve el foco al switch." },
+  { keys: ["Espacio"], action: "Prende o apaga." },
+  { keys: ["Enter"], action: "Prende o apaga." },
+]} />
+
+## Qué viene resuelto
+
+- `role="switch"` con `aria-checked`.
+- Label asociado y clickeable.
+- El estado no depende solo del color: el thumb cambia de posición.
+
+## Qué tenés que cuidar vos
+
+- Sin `label`, pasá `aria-label`.
+- Si el guardado es asíncrono y falla, revertí el estado y explicá por qué.
+
+</DocTab>
+</DocTabs>

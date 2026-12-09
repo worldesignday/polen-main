@@ -1,0 +1,14 @@
+{
+  "title": "Fundamentos",
+  "pages": [
+    "color",
+    "semantic-color",
+    "typography",
+    "spacing",
+    "radius",
+    "elevation",
+    "sizing",
+    "breakpoints",
+    "icons"
+  ]
+}

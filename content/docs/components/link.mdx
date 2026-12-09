@@ -1,0 +1,99 @@
+---
+title: Link
+description: Lleva a otro lugar. Vive dentro del texto o solo, pero siempre navega.
+status: beta
+source: registry/ds/link.tsx
+---
+
+<Example name="link/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+| Usá Link para… | Usá otra cosa para… |
+| --- | --- |
+| Ir a otra página o sección. | Enviar, guardar, abrir un modal → **Button**. |
+| Referencias dentro de un párrafo. | Un link con peso de botón (CTA) → **Button** con `href`. |
+| "Ver todas", "Más información" al final de un bloque. | Categorías clickeables → **Chip**. |
+
+## Variantes
+
+- **inline** (default): dentro de un párrafo. Verde y subrayado siempre, así se
+  distingue sin depender del color.
+- **standalone**: fuera del texto, Medium, subrayado al pasar. Suele llevar flecha.
+- **neutral**: cuando el verde compite con el contenido (tablas, listas densas).
+
+## En contexto
+
+`inline` dentro de un párrafo, `standalone` en una lista de recursos y
+`neutral` en metadatos. `external` suma el icono y el aviso para el lector.
+
+<Example name="link/variants" />
+
+## Contenido
+
+- El texto dice **a dónde va**: "plan de estudios", no "clic aquí" ni "acá".
+- Externo = pestaña nueva + icono. Interno, nunca.
+- No subrayes texto que no es link, ni pintes de verde texto que no navega.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+Hereda el tamaño del texto donde vive. Subrayado a 4 px del texto (`underline-offset`).
+Icono externo: 0.9em, alineado a la línea base. Standalone: gap 4 con la flecha.
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Inline · standalone", property: "Texto → hover", default: "primary/accent" },
+  { part: "Inline", property: "Subrayado → hover", default: "primary/border" },
+  { part: "Neutral", property: "Texto", default: "text/default" },
+  { part: "Neutral", property: "Subrayado → hover", default: "border/strong" },
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="link" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="link" />
+
+
+## Props
+
+Acepta todos los atributos de `<a>`. Con Next.js, pasá `href` y dejá que
+tu router lo intercepte, o envolvé con tu `Link`.
+
+<PropsTable
+  rows={[
+    { name: "variant", type: '"inline" | "standalone" | "neutral"', default: '"inline"', description: "Contexto del link." },
+    { name: "external", type: "boolean", default: "false", description: "Pestaña nueva, rel=noreferrer, icono y aviso para lectores de pantalla." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- Es un `<a>` con `href` real: funciona con teclado, clic medio y "abrir en pestaña nueva".
+- El link externo anuncia "(se abre en una pestaña nueva)" a lectores de pantalla.
+- El subrayado del inline hace que no dependa del color (WCAG 1.4.1).
+- El anillo de foco visible viene incluido.
+
+</DocTab>
+</DocTabs>

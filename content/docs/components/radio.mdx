@@ -1,0 +1,164 @@
+---
+title: Radio
+description: Elige una sola opción de un grupo corto, con todas las alternativas a la vista.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1293-1810
+source: registry/ds/radio.tsx
+---
+
+<Example name="radio/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Las opciones son **mutuamente excluyentes** y vale la pena que se vean todas
+para comparar.
+
+| Usá Radio para… | Usá otra cosa para… |
+| --- | --- |
+| Elegir una entre 2 y 5 opciones. | Más de 5 opciones → **Select**. |
+| Opciones que conviene comparar lado a lado. | Varias a la vez → **Checkbox**. |
+| Una decisión que se confirma con un botón. | Sí/No con efecto inmediato → **Switch**. |
+
+## Reglas del grupo
+
+- **Siempre en grupo**, con un título que diga qué se está eligiendo.
+- **Una opción preseleccionada** siempre que exista un default razonable: la
+  más segura o la más común. Un grupo sin selección no se puede "desmarcar".
+- Si "ninguna" es válida, agregala como una opción más.
+- Orden lógico: por frecuencia, por magnitud o alfabético. Nunca al azar.
+
+## Con texto de apoyo
+
+<Example name="radio/supporting" />
+
+## Orientación
+
+Vertical por defecto: se escanea mejor. Horizontal solo con 2–3 opciones de
+label corto.
+
+<Example name="radio/horizontal" />
+
+## Tamaños
+
+<Example name="radio/sizes" />
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Círculo | Punto | Label | Apoyo |
+| --- | --- | --- | --- | --- |
+| `sm` | 16 | 6 | Text sm / Medium | Text sm / Regular |
+| `md` | 20 | 8 | Text md / Medium | Text sm / Regular |
+| `lg` | 24 | 10 | Text md / Medium | Text sm / Regular |
+
+Gap control–texto: `spacing-md` (8). Entre opciones: `spacing-xl` (12).
+Borde sin marcar `border-sm` (1); marcado `border-md` (1.5).
+
+## Tokens por estado
+
+<TokenUsage rows={[
+  { part: "Círculo sin marcar", property: "Fondo", default: "bg/elevated", hover: "bg/elevated", pressed: "bg/elevated" },
+  { part: "Círculo sin marcar", property: "Borde", default: "border/default", hover: "border/strong", pressed: "border/strong" },
+  { part: "Círculo marcado", property: "Borde", default: "primary/accent", hover: "primary/accent-hover", pressed: "primary/accent-active" },
+  { part: "Punto", property: "Fondo", default: "primary/accent", hover: "primary/accent-hover", pressed: "primary/accent-active" },
+]} />
+
+<TokenUsage states={false} rows={[
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+  { part: "Deshabilitado", property: "Fondo / borde", default: "bg/subtle" },
+  { part: "Deshabilitado", property: "Punto y textos", default: "text/disabled" },
+]} />
+
+## En Figma
+
+**Radio** (solo el círculo) y **Radio item** (círculo + textos). No existe
+Indeterminate: un radio está elegido o no.
+
+<FigmaProps rows={[
+  { figma: "Size", values: "sm · md · lg", code: "size" },
+  { figma: "Checked", values: "Unchecked · Checked", code: "value (en RadioGroup)", note: "El grupo decide cuál está marcado." },
+  { figma: "State", values: "Default · Hover · Focus · Pressed · Disabled", code: "disabled" },
+  { figma: "Label · Supporting", values: "Texto", code: "label · supporting" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="radio" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="radio" />
+
+
+## Uso
+
+```tsx
+<RadioGroup label="Modalidad" defaultValue="presencial" name="modalidad">
+  <Radio value="presencial" label="Presencial" />
+  <Radio value="virtual" label="Virtual" />
+</RadioGroup>
+```
+
+## Props de RadioGroup
+
+Sobre [Base UI Radio Group](https://base-ui.com/react/components/radio).
+
+<PropsTable
+  rows={[
+    { name: "label", type: "ReactNode", description: "Título visible del grupo. Si es texto, también nombra al grupo para lectores de pantalla." },
+    { name: "value", type: "string", description: "Opción elegida, controlada." },
+    { name: "defaultValue", type: "string", description: "Opción inicial." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Se llama al elegir." },
+    { name: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "Disposición de las opciones." },
+    { name: "name", type: "string", description: "Nombre del campo en formularios." },
+    { name: "disabled", type: "boolean", default: "false", description: "Deshabilita todo el grupo." },
+  ]}
+/>
+
+## Props de Radio
+
+<PropsTable
+  rows={[
+    { name: "value", type: "string", description: "Valor de esta opción. Requerido." },
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Círculo de 16 / 20 / 24 px." },
+    { name: "label", type: "ReactNode", description: "Texto de la opción." },
+    { name: "supporting", type: "ReactNode", description: "Línea de apoyo." },
+    { name: "disabled", type: "boolean", default: "false", description: "Deshabilita solo esta opción." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Entra al grupo (a la opción elegida) o sale de él. El grupo es un solo stop." },
+  { keys: ["↓", "→"], action: "Pasa a la siguiente opción y la elige." },
+  { keys: ["↑", "←"], action: "Pasa a la anterior y la elige." },
+  { keys: ["Espacio"], action: "Elige la opción enfocada si ninguna lo estaba." },
+]} />
+
+## Qué viene resuelto
+
+- `role="radiogroup"` + `role="radio"` con `aria-checked`.
+- Roving tabindex: un solo tab stop, flechas para moverse.
+- Las opciones deshabilitadas se saltean.
+
+## Qué tenés que cuidar vos
+
+- El grupo **necesita nombre**: `label`, o `aria-label` / `aria-labelledby`.
+- No uses un radio suelto. Para una sola casilla, es un Checkbox.
+
+</DocTab>
+</DocTabs>

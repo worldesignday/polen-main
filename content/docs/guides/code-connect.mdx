@@ -1,0 +1,98 @@
+---
+title: Code Connect
+description: "Cómo cada set de Figma se traduce al componente de código, qué está listo y qué falta para verlo en Dev Mode."
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components
+---
+
+**Code Connect** es la función de Figma que, al seleccionar una instancia en
+Dev Mode, muestra el snippet real del componente de código en vez del CSS
+genérico que Figma inventa. Un diseñador elige `Style=Stroke, Size=lg` en el
+panel de propiedades y el developer ve `<Button variant="stroke" size="lg">`.
+
+Polen tiene ese mapeo escrito para **todos los sets públicos** de 🌻 FDS
+Components y para los sub-componentes privados que tienen equivalente en
+código (`.Tab item`, `.Modal header`, `.Sidebar item`…): 68 templates en la
+carpeta `figma/` del repo, uno por set.
+
+<Callout type="warning" title="Todavía no se ve en Figma">
+Publicar Code Connect requiere un plan **Organization o Enterprise** con seat
+Dev o Full. Los equipos de FDS están en plan Student, así que Figma rechaza la
+publicación. Los templates quedan listos y verificados; el día que el plan
+cambie, publicar es un comando. Mientras tanto, la correspondencia está en la
+pestaña **Specs › En Figma** de cada componente y en la tabla de abajo.
+</Callout>
+
+## Cómo se traduce
+
+Cada template lee las propiedades de la instancia seleccionada y arma el
+snippet con estas reglas, iguales en los 68:
+
+| En Figma | En código |
+| --- | --- |
+| Una variante con el valor por defecto del código (`Size=md`, `Style=Fill`) | Se omite la prop, como en el playground. |
+| `State` = Hover · Focus · Pressed · Open | Nada: son automáticos. Solo `Disabled` escribe `disabled`. |
+| `Show label`, `Show hint`, `Show action`… | La prop aparece o no (`label="…"`); sin label visible se pasa `aria-label`. |
+| `State=Error` o `Destructive=True` | `error="…"` con el texto del hint, que es el mensaje. |
+| `State=Filled` | `defaultValue="…"` en vez de `placeholder`. |
+| Un ícono por *instance swap* | Se resuelve con el template del ícono anidado (`iconLeft={<Icono />}`). |
+| Un componente anidado (el Button de un Alert, el Avatar del Navbar) | Lo renderiza su propio template, con sus propias propiedades. |
+| Ítems repetidos (tabs, pasos, links del footer) | Se recorren y cada uno es un hijo o un objeto del array (`steps`, `items`). |
+| Recetas (`Modal › Type`, `Card › Type`) | Composición base más un comentario con el nombre de la receta y el link a la doc. |
+| Lo que no existe en código (Input `Tags`, Tabs `Marker`, Modal footer `Carousel`) | Se emite lo más cercano y un comentario `//` que lo dice. |
+
+Y un `Toast` no genera JSX: genera la llamada `toast({ title, color, action })`
+del hook `useToast()`.
+
+## Verificación sin Figma
+
+Como no se puede publicar, los templates se prueban en el repo contra un
+**snapshot real** de los sets (`figma/components.json`, generado con la Plugin
+API):
+
+```bash
+npm run figma:check
+```
+
+El validador (`scripts/check-figma-templates.ts`) hace cuatro cosas por
+template: comprueba que cada propiedad que lee existe en el set con ese tipo y
+que cada `getEnum` mapea **todas** las opciones de la variante; exige que toda
+propiedad del set esté leída o declarada en un comentario `// figma-ignore:`
+con su motivo; lo ejecuta con cada combinación de variantes y booleanos
+(4.227 ejecuciones) y rechaza cualquier snippet con un valor sin resolver; y
+compila los 1.585 snippets distintos que salen contra `registry/ds` con
+TypeScript. Las tres primeras corren también en `npm test`.
+
+## Publicar cuando el plan lo permita
+
+Con un seat Dev o Full en un plan Organization, hay dos caminos:
+
+1. **Desde el MCP de Figma** (Claude Code, Cursor): por cada template,
+   `add_code_connect_map` con el `nodeId`, el `source`, el `componentName` y el
+   contenido del archivo como `template`, con
+   `templateDataJson: {"isParserless": true, "nestable": <metadata.nestable>}`.
+2. **Desde la CLI**, con el `figma.config.json` que ya está en la raíz:
+
+```bash
+FIGMA_ACCESS_TOKEN=… npx figma connect publish
+```
+
+`npx figma connect unpublish` lo revierte. Los templates son *parserless*
+(`.figma.ts` con `figma.code`), el formato que Figma recomienda hoy.
+
+## Agregar o cambiar un template
+
+1. Copiá el template más parecido de `figma/` y cambiá la cabecera: `url` con
+   el `node-id` del set, `source` y `component` con el archivo y el export de
+   `registry/ds`.
+2. Leé cada propiedad del set con el método de su tipo (`getString`,
+   `getBoolean`, `getEnum`, `getInstanceSwap`). Lo que no tenga equivalente va
+   en `// figma-ignore:` con el motivo entre paréntesis.
+3. Si el set cambió en Figma, regenerá el snapshot: el script
+   `scripts/figma-scan-components.js` se pega en la consola de plugins de
+   Figma y devuelve el JSON para `figma/components.json`.
+4. `npm run figma:check` tiene que quedar en cero problemas.
+
+## Índice Figma ↔ código
+
+<CodeConnectTable />

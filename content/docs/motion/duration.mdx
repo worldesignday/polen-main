@@ -1,0 +1,23 @@
+---
+title: Duración
+description: La escala de tiempos del sistema y cuándo usar cada paso.
+status: beta
+---
+
+La regla general: **más grande el elemento (o más lejos viaja), más larga la
+duración**. Un hover no puede tardar lo que tarda un drawer.
+
+## Escala
+
+Reproducí todas juntas para sentir la diferencia relativa.
+
+<DurationScale />
+
+## Reglas de uso
+
+- Micro-feedback (hover, focus): `instant` — si se nota la animación, es lenta.
+- Todo lo que aparece/desaparece en el flujo de lectura: `fast` o `base`.
+- `slower` solo para coreografías (como el hero del landing) — nunca para
+  responder a una acción del usuario.
+- **`prefers-reduced-motion` no es opcional**: toda animación del sistema se
+  desactiva o reduce con `gsap.matchMedia()` o la variante `motion-reduce:`.

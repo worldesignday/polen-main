@@ -1,0 +1,88 @@
+---
+title: Progress
+description: Muestra cuánto falta de una tarea con avance conocido.
+status: beta
+source: registry/ds/progress.tsx
+---
+
+<Example name="progress/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Cuando **sabés el porcentaje**: subidas, pasos completados, cuotas usadas.
+Sin valor, se vuelve indeterminado (una franja que recorre la pista); si vas
+a usarlo así, probablemente sea un Spinner.
+
+## Color
+
+El default es primary. Los semánticos son para **cuotas**, donde el color
+dice algo: verde completo, amarillo cerca del límite, rojo al borde.
+
+<Example name="progress/colors" />
+
+- No cambies el color a mitad de una subida: es ruido.
+- El label dice **qué** avanza; el porcentaje dice cuánto.
+
+</DocTab>
+<DocTab>
+
+| Size | Alto |
+| --- | --- |
+| `sm` | 4 |
+| `md` | 6 |
+| `lg` | 8 |
+
+Radio `radius-full`. Cambio de ancho en `duration/base` (300 ms).
+
+<TokenUsage states={false} rows={[
+  { part: "Pista", property: "Fondo", default: "bg/surface" },
+  { part: "Relleno", property: "Fondo", default: "primary/solid" },
+  { part: "Relleno · semánticos", property: "Fondo", default: "success/solid" },
+  { part: "Label", property: "Color", default: "text/default" },
+  { part: "Valor", property: "Color", default: "text/muted" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="progress" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="progress" />
+
+
+Sobre [Base UI Progress](https://base-ui.com/react/components/progress).
+
+<PropsTable
+  rows={[
+    { name: "value", type: "number | null", description: "Requerido. null = indeterminado." },
+    { name: "max", type: "number", default: "100", description: "Total." },
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Alto 4 / 6 / 8." },
+    { name: "color", type: '"primary" | "success" | "warning" | "danger"', default: '"primary"', description: "Semánticos solo para cuotas." },
+    { name: "label", type: "ReactNode", description: "Qué avanza." },
+    { name: "showValue", type: "boolean", default: "false", description: "Muestra el porcentaje." },
+    { name: "aria-label", type: "string", description: "Nombre accesible cuando no hay label visible: en una tabla o una card." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+`role="progressbar"` con `aria-valuenow`, `-valuemin`, `-valuemax` y
+`-valuetext` ("45%"); el label lo nombra. Sin animación con
+`prefers-reduced-motion`.
+
+</DocTab>
+</DocTabs>

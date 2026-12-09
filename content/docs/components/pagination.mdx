@@ -1,0 +1,141 @@
+---
+title: Pagination
+description: Divide una lista larga en páginas. Cuatro patrones según cuánto contexto necesita la persona.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1362-2204
+source: registry/ds/pagination.tsx
+---
+
+<Example name="pagination/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Qué patrón
+
+| Patrón | Cuándo |
+| --- | --- |
+| `numbered` | Listas y tablas donde saltar a una página tiene sentido y el total importa. |
+| `prev-next` | Pie de tabla con resumen ("Mostrando 1 a 10 de 97"). El más claro. |
+| `compact` | Poco espacio: mobile, paneles laterales, cards. |
+| `arrows` | Carruseles y galerías, donde el número de página no aporta. |
+
+<Example name="pagination/patterns" />
+
+## Forma y tamaño
+
+<Example name="pagination/shapes" />
+
+## Reglas
+
+- **Es neutro a propósito.** La página actual se marca con fondo gris y peso
+  Medium, no con el verde de marca: la paginación no compite con los CTAs.
+- Siempre visibles la primera y la última página; en el medio, elipsis.
+- Anterior en la página 1 y Siguiente en la última quedan **deshabilitados**,
+  no desaparecen: que el control no salte de lugar.
+- Al cambiar de página, llevá el scroll al inicio de la lista.
+- Menos de ~25 ítems: no pagines. Feeds y descubrimiento: "Cargar más".
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Celda | Texto | Icono | Radio Square |
+| --- | --- | --- | --- | --- |
+| `sm` | 32 | Text sm | 16 | `radius-sm` 6 |
+| `md` | 40 | Text sm | 20 | `radius-md` 8 |
+
+Gap entre celdas `spacing-xs` (4). Circle: `radius-full`. Botones Anterior /
+Siguiente: alto de la celda, padding X 12 / 14.
+
+## Tokens por estado
+
+<TokenUsage states={false} rows={[
+  { part: "Número", property: "Color", default: "text/muted" },
+  { part: "Número · hover", property: "Fondo", default: "bg/subtle" },
+  { part: "Página actual", property: "Fondo", default: "bg/surface" },
+  { part: "Página actual", property: "Borde", default: "border/default" },
+  { part: "Página actual", property: "Texto · Medium", default: "text/default" },
+  { part: "Deshabilitado", property: "Color", default: "text/disabled" },
+  { part: "Elipsis", property: "Color", default: "text/subtle" },
+  { part: "Botón neutro", property: "Fondo", default: "bg/elevated" },
+  { part: "Botón neutro", property: "Borde → hover", default: "border/default" },
+  { part: "Botón neutro", property: "Sombra", default: "Elevation/xs" },
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+## En Figma
+
+Cinco piezas: **.Page item** y un componente por patrón.
+
+<FigmaProps rows={[
+  { figma: "Pagination / — Prev/Next / — Compact / — Arrows", values: "Cuatro componentes", code: "variant" },
+  { figma: "Size", values: "sm · md", code: "size" },
+  { figma: "Shape", values: "Square · Circle", code: "shape" },
+  { figma: "Prev/Next › Content", values: "Numbers · Results", code: "summary", note: "Pasar summary muestra el texto; sin él, los números." },
+  { figma: ".Page item › State", values: "Default · Hover · Current · Disabled", code: "page", note: "Se calcula solo." },
+]} />
+
+<Callout title="Diferencia con Figma">
+  En Figma el patrón Compact usa un Select "1 / 5" para saltar de página. En
+  código hoy muestra el texto "1 / 5"; el salto con Select queda pendiente.
+</Callout>
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="pagination" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="pagination" />
+
+
+## Uso
+
+Es un componente controlado: vos guardás la página.
+
+```tsx
+const [page, setPage] = useState(1);
+
+<Pagination page={page} count={totalPages} onPageChange={setPage} />
+```
+
+## Props
+
+<PropsTable
+  rows={[
+    { name: "page", type: "number", description: "Página actual, desde 1. Requerido." },
+    { name: "count", type: "number", description: "Total de páginas. Requerido." },
+    { name: "onPageChange", type: "(page: number) => void", description: "Requerido." },
+    { name: "variant", type: '"numbered" | "prev-next" | "compact" | "arrows"', default: '"numbered"', description: "El patrón." },
+    { name: "size", type: '"sm" | "md"', default: '"md"', description: "Celdas de 32 / 40." },
+    { name: "shape", type: '"square" | "circle"', default: '"square"', description: "Forma de las celdas y botones." },
+    { name: "siblings", type: "number", default: "1", description: "Páginas visibles a cada lado de la actual." },
+    { name: "summary", type: "ReactNode", description: "Texto central del patrón prev-next." },
+    { name: "label", type: "string", default: '"Paginación"', description: "Nombre accesible del nav." },
+  ]}
+/>
+
+También se exporta `pageRange(page, count, siblings)` por si necesitás armar
+una paginación propia con la misma lógica de elipsis.
+
+</DocTab>
+<DocTab>
+
+- `<nav aria-label="Paginación">`: aparece en la lista de regiones del lector
+  de pantalla.
+- Cada número se anuncia como "Página 6"; la actual lleva `aria-current="page"`.
+- Las flechas tienen nombre ("Página anterior" / "Página siguiente") y se
+  deshabilitan de verdad en los extremos.
+- En `compact`, el cambio "6 / 20" se anuncia con `aria-live`.
+- La celda `sm` mide 32: cumple el mínimo de 24, pero en mobile preferí `md`.
+- Después de cambiar de página, mové el foco al inicio de los resultados.
+
+</DocTab>
+</DocTabs>

@@ -1,0 +1,138 @@
+---
+title: Footer
+description: El pie de un sitio — marca y redes, columnas de links y la fila legal.
+status: beta
+source: registry/ds/footer.tsx
+---
+
+<Example name="footer/basic" bleed />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Al final de **toda página de un sitio público**: es donde la gente busca lo que
+no encontró arriba (contacto, legales, sedes) y donde el sitio cuenta quién
+es. Una app interna no necesita columnas: con la fila final alcanza.
+
+- **3 a 5 columnas de 3 a 6 links.** Más que eso es un sitemap; menos, no
+  justifica las columnas.
+- **Títulos como categorías**, no como verbos: "Académico", "Trámites",
+  "Ayuda". Los links repiten los nombres de las páginas, no los reinventan.
+- La **marca** ocupa dos columnas: logo, una descripción de una o dos líneas
+  y las redes. Es la única zona con íconos.
+- La **fila final** lleva el © y los links legales (privacidad, términos,
+  accesibilidad). Nada más: no es un segundo menú.
+- Mismo orden de columnas en todo el sitio. El footer es un mapa; si cambia
+  por página, deja de servir.
+
+## Simple
+
+Sin columnas, solo la fila final: `<Footer compact>`. Para apps, páginas de
+flujo (login, checkout) y sitios chicos.
+
+<Example name="footer/simple" bleed />
+
+</DocTab>
+<DocTab>
+
+| | Valor |
+| --- | --- |
+| Padding vertical | 48 (64 desde 1024) |
+| Padding lateral | 16 (24 desde 640) |
+| Grilla | 2 columnas · 4 desde 768 · 6 desde 1024; la marca ocupa 2 |
+| Gap | 32 horizontal · 40 vertical |
+| Marca | logo 24 + nombre Text md/Semibold · descripción Text sm, 320 máx. · redes 36 × 36 con icono 20 |
+| Columna | título Text sm/Medium · links Text sm, gap 8, título–links 12 |
+| Fila final | 48 arriba (64 desde 1024), línea arriba, 24 de padding, Text xs |
+| Ancho del contenido | `contained` 1280 centrado · `full` |
+
+<TokenUsage states={false} rows={[
+  { part: "Pie subtle", property: "Fondo + borde superior", default: "bg/subtle + border/default" },
+  { part: "Pie default", property: "Fondo", default: "bg/default" },
+  { part: "Marca", property: "Nombre · descripción", default: "text/default · text/muted" },
+  { part: "Título de columna", property: "Texto", default: "text/default" },
+  { part: "Link", property: "Texto", default: "text/muted" },
+  { part: "Link hover", property: "Texto", default: "text/default" },
+  { part: "Red social", property: "Icono", default: "icon/muted" },
+  { part: "Red social hover", property: "Fondo + icono", default: "bg/surface + icon/default" },
+  { part: "Fila final", property: "Texto · línea", default: "text/subtle · border/default" },
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="footer" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="footer" />
+
+```tsx
+<Footer>
+  <FooterColumns>
+    <FooterBrand logo={<Logo />} name="Campus" description="…">
+      <FooterSocial>
+        <FooterSocialLink href="https://…" label="Instagram"><Instagram /></FooterSocialLink>
+      </FooterSocial>
+    </FooterBrand>
+    <FooterColumn title="Académico">
+      <FooterLink href="/materias">Materias</FooterLink>
+    </FooterColumn>
+  </FooterColumns>
+  <FooterBottom>
+    <p>© 2026 Universidad</p>
+    <FooterLegal>
+      <FooterLink href="/privacidad">Privacidad</FooterLink>
+    </FooterLegal>
+  </FooterBottom>
+</Footer>
+```
+
+<PropsTable
+  rows={[
+    { name: "variant", type: '"subtle" | "default"', default: '"subtle"', description: "bg/subtle o bg/default." },
+    { name: "width", type: '"contained" | "full"', default: '"contained"', description: "Contenido centrado a 1280 o a todo el ancho." },
+    { name: "compact", type: "boolean", default: "false", description: "Solo la fila final: menos padding y FooterBottom sin línea arriba. Para apps internas y páginas de flujo." },
+  ]}
+/>
+
+### Partes
+
+| Componente | Props | Qué es |
+| --- | --- | --- |
+| `FooterColumns` | — | La grilla responsive. |
+| `FooterBrand` | `href`, `logo`, `name`, `description` | Marca, ocupa 2 columnas; adentro, las redes. |
+| `FooterSocial` | `label` (default "Redes") | Fila de iconos. |
+| `FooterSocialLink` | `href`, `label` | Un icono-link con nombre; abre en pestaña nueva. |
+| `FooterColumn` | `title` | Columna de links; es un `<nav>` nombrado por el título. |
+| `FooterLink` | `href`, `external` | Un link; hereda el tamaño de texto de donde está. |
+| `FooterBottom` | — | Fila final con línea arriba (sin línea si el Footer es `compact`). |
+| `FooterLegal` | `label` (default "Legal") | Links legales en fila; `FooterLink` adentro. |
+
+</DocTab>
+<DocTab>
+
+- `<footer>` (landmark contentinfo). Cada columna es un `<nav>` con nombre:
+  el lector lista "Académico, navegación", "Ayuda, navegación"… y los links
+  legales son otro `<nav>` "Legal".
+- Los iconos de redes son links con `aria-label` ("Instagram"), no imágenes
+  sueltas; abren en pestaña nueva con `rel="noreferrer"`.
+- `external` agrega el icono y el aviso "(se abre en una pestaña nueva)" para
+  lectores.
+- Los títulos de columna no son headings: el footer no compite con la
+  estructura de la página.
+- Contraste: text/muted sobre bg/subtle cumple 4.5:1 en los dos temas.
+
+</DocTab>
+</DocTabs>

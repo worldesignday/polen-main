@@ -1,0 +1,151 @@
+---
+title: Date picker
+description: Un campo de fecha que se escribe o se elige en un calendario. Incluye el Calendar suelto, con selección de rango.
+status: beta
+source: registry/ds/date-picker.tsx
+---
+
+<Example name="date-picker/basic" />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+| Situación | Usá |
+| --- | --- |
+| Una fecha que la persona **conoce** (nacimiento, vencimiento) | Date picker, y dejá que la **escriba**: el calendario es el atajo. |
+| Una fecha que hay que **buscar** (un turno, un día hábil) | Date picker con `min`, `max` e `isDateDisabled`: el calendario muestra qué se puede. |
+| Un período (viaje, examen, filtro) | **Calendar** en modo `range`. |
+| Solo mes o solo año | Un **Select** por cada parte. |
+
+## Estados y límites
+
+<Example name="date-picker/states" />
+
+- **Escribir siempre funciona**: `dd/mm/aaaa`, con `/`, `-` o `.`. Una fecha
+  imposible (31/02) da error al salir del campo.
+- `min` / `max` acotan el calendario y deshabilitan lo de afuera; la ayuda
+  dice el rango en palabras.
+- El calendario abre en el mes de la fecha elegida, o en el actual.
+
+## Calendar y rangos
+
+<Example name="calendar/range" />
+
+El primer clic marca el inicio; el segundo, el fin (si es anterior, se
+intercambian). Mientras se elige el fin, el rango sigue al mouse.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+El campo mide igual que [Input](/docs/components/input#medidas); el botón
+del calendario, 32 / 40 / 48 de ancho, separado por una línea.
+
+| Parte | Medida |
+| --- | --- |
+| Popover | padding 12 · `radius-lg` · `Elevation/lg` · a 6 del campo |
+| Calendario | ancho 288 · celda 36 × 36 · `radius-md` |
+| Navegación de mes | botones 32 · título Text sm / Medium |
+| Días de la semana | Text xs / Medium |
+| Día | Text sm, tabular |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Día", property: "Texto → hover", default: "text/default" },
+  { part: "Día · hover", property: "Fondo", default: "bg/subtle" },
+  { part: "Día fuera del mes", property: "Texto", default: "text/subtle" },
+  { part: "Hoy", property: "Borde interior 1 px", default: "border/strong" },
+  { part: "Elegido / extremos del rango", property: "Fondo", default: "primary/solid" },
+  { part: "Elegido", property: "Texto", default: "primary/on-solid" },
+  { part: "Dentro del rango", property: "Fondo", default: "primary/subtle" },
+  { part: "Dentro del rango", property: "Texto", default: "primary/text" },
+  { part: "Deshabilitado", property: "Texto", default: "text/disabled" },
+  { part: "Botón de mes / calendario", property: "Icono → hover", default: "icon/muted" },
+  { part: "Foco", property: "Anillo interior 2 px", default: "focus/ring" },
+]} />
+
+</DocTab>
+<DocTab>
+
+## Instalación
+
+<Install name="date-picker" />
+
+Trae también `calendar`. Para el calendario solo: `<Install name="calendar" />`.
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="date-picker" />
+
+
+## Uso
+
+```tsx
+<DatePicker label="Inicio" value={date} onChange={setDate} min={new Date()} />
+
+<Calendar mode="range" value={range} onChange={setRange} />
+```
+
+## Props de DatePicker
+
+<PropsTable
+  rows={[
+    { name: "value / defaultValue", type: "Date | null", description: "Controlado o inicial." },
+    { name: "onChange", type: "(date: Date | null) => void", description: "Al elegir, al escribir una fecha válida o al vaciar." },
+    { name: "min · max", type: "Date", description: "Límites inclusivos." },
+    { name: "isDateDisabled", type: "(date: Date) => boolean", description: "Deshabilita fechas puntuales (fines de semana, feriados)." },
+    { name: "placeholder", type: "string", default: '"dd/mm/aaaa"', description: "Formato esperado." },
+    { name: "size · label · hint · error · required · disabled · name", type: "—", description: "Como en Input." },
+  ]}
+/>
+
+## Props de Calendar
+
+<PropsTable
+  rows={[
+    { name: "mode", type: '"single" | "range"', default: '"single"', description: "Una fecha o un período." },
+    { name: "value / onChange", type: "Date | null · { from, to }", description: "Según el modo." },
+    { name: "min · max · isDateDisabled", type: "—", description: "Como en DatePicker." },
+    { name: "defaultMonth", type: "Date", description: "Mes inicial sin valor." },
+    { name: "locale", type: "string", default: '"es-AR"', description: "Nombres de mes y día; la semana empieza en lunes." },
+    { name: "aria-label", type: "string", description: "Nombre de la grilla si hay varios calendarios." },
+  ]}
+/>
+
+También se exportan `formatDate` y `parseDate` (dd/mm/aaaa).
+
+</DocTab>
+<DocTab>
+
+<KeyboardTable rows={[
+  { keys: ["Alt", "↓"], action: "Desde el campo, abre el calendario." },
+  { keys: ["Tab"], action: "Dentro del calendario: mes anterior → mes siguiente → el día enfocado (una sola parada)." },
+  { keys: ["←", "→", "↑", "↓"], action: "Día anterior / siguiente / semana arriba / abajo. Cambia de mes si hace falta." },
+  { keys: ["Home", "End"], action: "Lunes / domingo de la semana." },
+  { keys: ["PageUp", "PageDown"], action: "Mismo día del mes anterior / siguiente. Con Shift, del año." },
+  { keys: ["Enter", "Espacio"], action: "Elige el día enfocado." },
+  { keys: ["Esc"], action: "Cierra y devuelve el foco al campo." },
+]} />
+
+- La grilla es una tabla con `role="grid"`, nombrada por el mes, con los días
+  de la semana como encabezados de columna.
+- Cada día es un botón con la fecha completa como nombre ("martes, 14 de
+  octubre de 2026"); hoy lleva `aria-current="date"`; los elegidos,
+  `aria-selected`. Los deshabilitados llevan `aria-disabled`: se pueden
+  recorrer con las flechas (no bloquean el teclado) pero no se eligen.
+- El título del mes es una región `aria-live`: al navegar se anuncia el mes.
+- Escribir la fecha es siempre posible: el calendario es un atajo, no la única vía.
+
+</DocTab>
+</DocTabs>

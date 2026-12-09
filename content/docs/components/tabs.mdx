@@ -1,0 +1,168 @@
+---
+title: Tabs
+description: Alterna entre vistas hermanas dentro de la misma página, sin salir de contexto.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1394-2328
+source: registry/ds/tabs.tsx
+---
+
+<Example name="tabs/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Las tabs **organizan contenido del mismo nivel**; no disparan acciones ni son
+pasos de un proceso.
+
+| Usá Tabs para… | Usá otra cosa para… |
+| --- | --- |
+| Secciones hermanas de una misma entidad (una cuenta, un curso). | Ir a otra página → navegación o **Link**. |
+| Cambiar la vista de los mismos datos (Día / Semana / Mes). | Pasos en orden → **Stepper**. |
+| 2 a 7 opciones de label corto. | Filtrar una lista → **Chip** o **Select**. |
+
+## Estilos
+
+Un solo estilo —y un solo radio— por vista.
+
+<Example name="tabs/variants" />
+
+| Estilo | Cuándo |
+| --- | --- |
+| `underline` | El default. Navegación principal de una página o sección. |
+| `solid` | Más presencia: filtros de vista protagonistas, marketing. |
+| `segmented` | Alternar la vista de un mismo contenido, en toolbars. Se lee como un control, no como navegación. |
+| `outline` | Opciones que se sienten como elecciones separadas. |
+
+## Icono, contador, tamaño y radio
+
+<Example name="tabs/extras" />
+
+El contador es un [Badge](/docs/components/badge) real: cuenta cosas
+pendientes, no decora.
+
+## Contenido
+
+- **Sustantivos de una o dos palabras**: "Miembros", no "Ver miembros".
+- Orden por importancia o frecuencia; la primera es la que se ve al llegar.
+- Siempre hay una activa. Nunca más de una fila de tabs.
+- Una tab deshabilitada necesita explicación: un [Tooltip](/docs/components/tooltip) o texto cerca.
+- Si no entran, el listado scrollea horizontalmente. Si pasa seguido, son demasiadas.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Estilo | Alto sm / md | Padding X | Radio Semi |
+| --- | --- | --- | --- |
+| `underline` | 34 / 40 | 8 | — · indicador 2 px |
+| `solid` | 32 / 40 | 12 / 16 | `radius-sm` / `radius-md` |
+| `segmented` | 28 / 36 | 12 / 16 | `radius-sm` · pista padding 4 |
+| `outline` | 32 / 40 | 12 / 16 | `radius-sm` / `radius-md` |
+
+Label: Text sm — Regular, **Medium en la activa**. Icono 16. Gap interno 6.
+
+## Tokens por estado
+
+<TokenUsage states={false} rows={[
+  { part: "Label", property: "Reposo → hover", default: "text/muted" },
+  { part: "Label activo", property: "Color", default: "text/default" },
+  { part: "Label deshabilitado", property: "Color", default: "text/disabled" },
+  { part: "Underline", property: "Línea base", default: "border/default" },
+  { part: "Underline · activa", property: "Indicador 2 px", default: "primary/solid" },
+  { part: "Solid · hover", property: "Fondo", default: "bg/subtle" },
+  { part: "Solid · activa", property: "Fondo / texto", default: "primary/solid" },
+  { part: "Segmented", property: "Pista", default: "bg/surface" },
+  { part: "Segmented · activa", property: "Fondo + Elevation/xs", default: "bg/elevated" },
+  { part: "Outline", property: "Borde → hover", default: "border/default" },
+  { part: "Outline · activa", property: "Borde y texto", default: "primary/accent" },
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Style", values: "Underline · Solid · Segmented · Outline · Marker", code: "variant", note: "Marker (óvalo a mano) queda solo en Figma, para piezas expresivas." },
+  { figma: "Size", values: "sm · md", code: "size" },
+  { figma: "Radius", values: "Full · Semi", code: "radius" },
+  { figma: ".Tab item › State", values: "Default · Hover · Active · Disabled", code: "value / disabled" },
+  { figma: "Icon leading (+ swap)", values: "on/off · icono", code: "icon" },
+  { figma: "Badge", values: "on/off", code: "badge" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="tabs" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="tabs" />
+
+
+## Uso
+
+```tsx
+<Tabs defaultValue="general">
+  <TabList aria-label="Configuración de la cuenta">
+    <Tab value="general">General</Tab>
+    <Tab value="miembros">Miembros</Tab>
+  </TabList>
+  <TabPanel value="general">…</TabPanel>
+  <TabPanel value="miembros">…</TabPanel>
+</Tabs>
+```
+
+## Props
+
+Sobre [Base UI Tabs](https://base-ui.com/react/components/tabs).
+
+<PropsTable
+  rows={[
+    { name: "Tabs · variant", type: '"underline" | "solid" | "segmented" | "outline"', default: '"underline"', description: "Estilo de toda la barra." },
+    { name: "Tabs · size", type: '"sm" | "md"', default: '"md"', description: "Alto de las tabs." },
+    { name: "Tabs · radius", type: '"full" | "semi"', default: '"full"', description: "Sin efecto en underline." },
+    { name: "Tabs · value / defaultValue", type: "string", description: "Tab activa, controlada o inicial." },
+    { name: "Tabs · onValueChange", type: "(value) => void", description: "Al cambiar de tab." },
+    { name: "TabList · aria-label", type: "string", description: "Nombre del conjunto. Requerido." },
+    { name: "Tab · value", type: "string", description: "Identificador; lo comparte con su TabPanel." },
+    { name: "Tab · icon · badge", type: "ReactNode", description: "Icono antes y contador después del label." },
+    { name: "Tab · disabled", type: "boolean", default: "false", description: "No se puede activar; sigue siendo enfocable para que se pueda leer." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Entra a la barra (a la tab activa) y después pasa al panel." },
+  { keys: ["←", "→"], action: "Mueve el foco entre tabs." },
+  { keys: ["Home", "End"], action: "Primera / última tab." },
+  { keys: ["Enter", "Espacio"], action: "Activa la tab enfocada." },
+]} />
+
+## Qué viene resuelto
+
+- `role="tablist"`, `tab` y `tabpanel` conectados con `aria-controls` /
+  `aria-labelledby`, y `aria-selected` en la activa.
+- Un solo tab stop para toda la barra. Las deshabilitadas siguen siendo
+  enfocables (así un lector de pantalla las encuentra) pero no se activan.
+- La activa no depende solo del color: cambia el peso y tiene indicador o fondo.
+
+## Qué tenés que cuidar vos
+
+- `TabList` necesita `aria-label`.
+- Si cada tab tiene su URL, sincronizá `value` con la ruta: que el link se
+  pueda compartir y el botón Atrás funcione.
+- No metas contenido crítico solo en una tab escondida (errores de un formulario).
+
+</DocTab>
+</DocTabs>

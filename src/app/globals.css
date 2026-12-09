@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "../styles/polen.css";
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Shiki dual theme — el highlight cambia con data-theme, sin re-render */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
+}

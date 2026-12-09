@@ -1,0 +1,113 @@
+---
+title: Popover
+description: Contenido secundario anclado a un botón — un filtro, un formulario corto, ayuda con links.
+status: beta
+source: registry/ds/popover.tsx
+---
+
+<Example name="popover/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Popover, Tooltip o Modal
+
+| | Se abre con | Tiene controles | Bloquea la página |
+| --- | --- | --- | --- |
+| **Tooltip** | hover / foco | No | No |
+| **Popover** | clic | Sí | No |
+| **Modal** | clic | Sí | Sí |
+
+Usá Popover para tareas chicas que no merecen interrumpir: filtros, elegir una
+fecha, un formulario de un campo, ayuda con un link. Si la tarea es la
+principal de la pantalla, es un Modal; si no hay nada que tocar, un Tooltip.
+
+## Confirmación liviana
+
+Para acciones reversibles o de poco costo, la confirmación va al lado del
+botón, no en un Modal. Dos botones: Cancelar (`text`) y la acción.
+
+<Example name="popover/confirm" />
+
+## Ayuda contextual
+
+Cuando un Tooltip queda corto (varios pasos, un link) y una página es
+demasiado. Se abre con clic o Enter, nunca con hover, y el disparador tiene
+`aria-label`.
+
+<Example name="popover/help" />
+
+## Controlado
+
+Con `open` y `onOpenChange` el padre decide cuándo abrir y puede reiniciar
+estado al cerrar, como el "Copiado" de este ejemplo.
+
+<Example name="popover/share" />
+
+## Reglas
+
+- Se ancla a lo que lo abrió y aparece **cerca** (8 px).
+- Un solo popover abierto a la vez.
+- Si tiene acciones ("Aplicar"), que cierren el popover.
+- Contenido corto: si scrollea, es un Drawer.
+
+</DocTab>
+<DocTab>
+
+| Parte | Medida |
+| --- | --- |
+| Card | `md` 288 · `lg` 320 · padding 16 · `radius-lg` 10 |
+| Separación | 8 del disparador |
+| Título / descripción | Text sm / Medium · Text sm |
+| Cerrar | 24, a 12 del borde |
+
+<TokenUsage states={false} rows={[
+  { part: "Card", property: "Fondo", default: "bg/elevated" },
+  { part: "Card", property: "Borde", default: "border/default" },
+  { part: "Card", property: "Sombra", default: "Elevation/lg" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Descripción", property: "Color", default: "text/muted" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="popover" />
+
+
+Sobre [Base UI Popover](https://base-ui.com/react/components/popover).
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="popover" />
+
+<PropsTable
+  rows={[
+    { name: "trigger", type: "ReactElement", description: "Requerido. El botón que lo abre." },
+    { name: "title · description", type: "ReactNode", description: "Nombran al popover para lectores de pantalla." },
+    { name: "side · align", type: "string", default: '"bottom" · "center"', description: "Posición preferida; se voltea si no entra." },
+    { name: "size", type: '"md" | "lg"', default: '"md"', description: "288 o 320 de ancho." },
+    { name: "closable", type: "boolean", default: "false", description: "Muestra la ✕." },
+    { name: "open · onOpenChange", type: "boolean · (open) => void", description: "Modo controlado." },
+    { name: "PopoverClose", type: "—", description: "Envuelve un Button para que cierre." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- `role="dialog"` no modal, nombrado por el título; el foco entra al abrir y
+  vuelve al disparador al cerrar.
+- <kbd>Esc</kbd> y clic afuera cierran. <kbd>Tab</kbd> recorre el contenido y sale.
+- El disparador lleva `aria-expanded` y `aria-haspopup`.
+
+</DocTab>
+</DocTabs>

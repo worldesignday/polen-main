@@ -1,0 +1,315 @@
+---
+title: Button
+description: Dispara una acción. Cuatro estilos para marcar jerarquía, cuatro tamaños, dos radios y cuatro formas de llevar icono.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1153-9239
+source: registry/ds/button.tsx
+---
+
+<Example name="button/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Un Button **hace algo**: envía, guarda, confirma, abre un flujo. Si lo que pasa
+al hacer clic es *ir a otro lugar*, probablemente sea un link.
+
+| Usá Button para… | Usá otra cosa para… |
+| --- | --- |
+| Enviar un formulario, confirmar, guardar. | Navegar dentro de un texto → **Link**. |
+| Abrir un modal, un drawer o un flujo. | Elegir entre opciones excluyentes → **Tabs** o **Radio**. |
+| La llamada a la acción de una sección. | Prender/apagar una preferencia → **Switch**. |
+| Acciones de utilidad con icono (buscar, cerrar). | Filtrar o etiquetar → **Chip**. |
+
+## Anatomía
+
+<Anatomy
+  name="button/anatomy"
+  parts={[
+    { name: "Contenedor", description: "Da el alto (padding + contenido), el fondo y el radio. Es el área clickeable.", x: 50, y: 30 },
+    { name: "Icono izquierdo", description: "Opcional. Refuerza el significado de la acción (agregar, descargar).", x: 38.5, y: 66, side: "bottom" },
+    { name: "Label", description: "Verbo + objeto. Una sola línea, nunca se corta.", x: 50, y: 66, side: "bottom" },
+    { name: "Icono derecho", description: "Opcional. Indica dirección o consecuencia (avanzar, abrir afuera).", x: 61.5, y: 66, side: "bottom" },
+  ]}
+/>
+
+## Jerarquía de estilos
+
+El estilo no es estética: es **cuánto grita** la acción. Cada sección tiene un
+solo Fill; el resto acompaña.
+
+<Example name="button/variants" />
+
+| Estilo | Énfasis | Para qué |
+| --- | --- | --- |
+| **Fill** | Máximo | La acción principal de la sección. Una sola. |
+| **Stroke** | Alto | Secundaria con peso: la alternativa real a la principal. |
+| **Tonal** | Medio | Secundaria suave, acciones repetidas en listas y cards. |
+| **Text** | Bajo | Terciaria, cancelar, "ver más". La zona gris con el link. |
+
+<DoDont>
+  <Do example="button/do-hierarchy">
+    Un solo Fill marca el camino. Las demás acciones bajan de énfasis en orden.
+  </Do>
+  <Dont example="button/dont-hierarchy">
+    Si todo es principal, nada lo es: la persona tiene que leer los tres para decidir.
+  </Dont>
+</DoDont>
+
+## Tamaños
+
+<Example name="button/sizes" />
+
+| Size | Alto | Dónde |
+| --- | --- | --- |
+| `sm` | 32 | UI densa: tablas, toolbars, filtros. |
+| `md` | 40 | El default de producto. |
+| `lg` | 48 | Formularios protagonistas y mobile. |
+| `xl` | 64 | Heros y CTAs de marketing. |
+
+En una misma fila, todos los controles comparten tamaño — un Input `md` va con
+un Button `md`.
+
+## Radius
+
+El radio lo decide el contexto de la página, no el gusto: **Full** para
+superficies de marketing y vida estudiantil, **Semi** para lo institucional.
+Ver [Radius](/docs/foundations/radius).
+
+<Example name="button/radius" />
+
+<DoDont>
+  <Do example="button/do-radius">
+    Mismo radio y mismo tamaño en los botones que conviven.
+  </Do>
+  <Dont example="button/dont-radius">
+    No mezcles Full con Semi ni tamaños distintos en el mismo grupo.
+  </Dont>
+</DoDont>
+
+## Iconos
+
+Cuatro modos, iguales a la propiedad **Icon** del componente en Figma:
+
+- **`inside`** (default) — el glifo directo, en el color del label. UI de producto.
+- **`pill`** — el glifo sobre un círculo. CTAs donde el botón es protagonista.
+- **`outside`** — un círculo flotante del alto del botón, separado 4 px. Marketing.
+- **`iconOnly`** — solo el glifo. Acciones de utilidad reconocibles, siempre con `aria-label`.
+
+<Example name="button/icons" />
+
+## Cargando
+
+Cuando la acción tarda, `loading` reemplaza el contenido por un spinner **sin
+cambiar el ancho** del botón, bloquea el segundo clic y mantiene el foco donde
+estaba. Usalo cuando la espera supera ~1 segundo; para menos, no muestres nada.
+
+<Example name="button/loading" />
+
+## Ancho completo
+
+`fullWidth` para formularios angostos, mobile y pies de modal. En desktop, un
+botón de ancho completo en una columna ancha se vuelve una barra: evitalo.
+
+<Example name="button/full-width" />
+
+## Contenido
+
+- **Verbo + objeto**: "Descargar programa", "Crear cuenta". No "OK", no "Enviar" a secas si hay ambigüedad.
+- **Mayúscula solo al inicio** ("Guardar cambios", no "Guardar Cambios").
+- **2–3 palabras.** Si necesitás más, el contexto alrededor está fallando.
+- **Sin puntuación final** ni "haz clic".
+- El mismo label para la misma acción en todo el producto.
+
+<DoDont>
+  <Do example="button/do-label">
+    Corto, específico, empieza con verbo.
+  </Do>
+  <Dont example="button/dont-label">
+    El botón no explica la interfaz. Y un label largo se rompe en mobile.
+  </Dont>
+</DoDont>
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+El alto no es un número mágico: es **padding del cuerpo + contenido**, igual
+que el auto-layout del componente en Figma.
+
+| Size | Alto | Padding cuerpo | Label (alto / px) | Glifo | Tipografía | Radius Semi |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sm` | 32 | `spacing-xs` 4 | 24 / 8 | 16 | Text sm / Medium | `radius-sm` 6 |
+| `md` | 40 | `spacing-sm` 6 | 28 / 10 | 20 | Text md / Medium | `radius-md` 8 |
+| `lg` | 48 | `spacing-md` 8 | 32 / 12 | 24 | Text md / Medium | `radius-lg` 10 |
+| `xl` | 64 | `spacing-xl` 12 | 40 / 16 | 24 | Text lg / Medium | `radius-xl` 12 |
+
+- Gap entre cuerpo y círculo `outside`: `spacing-xs` (4).
+- Borde de Stroke: `border-md` (1.5). Borde de Tonal: `border-sm` (1).
+- Focus ring: 2 px, `focus/ring`, por fuera del borde.
+- Disabled: `opacity-disabled` (38%) sobre el componente entero.
+
+## Tokens por estilo y estado
+
+Los nombres son las variables de la colección **Semantic** — las mismas a las
+que está bindeado el component set en Figma.
+
+### Fill
+
+<TokenUsage rows={[
+  { part: "Contenedor", property: "Fondo", default: "primary/solid", hover: "primary/solid-hover", pressed: "primary/solid-active" },
+  { part: "Label e icono", property: "Color", default: "primary/on-solid", hover: "primary/on-solid", pressed: "primary/on-solid" },
+]} />
+
+### Stroke
+
+<TokenUsage rows={[
+  { part: "Contenedor", property: "Fondo", default: "bg/elevated", hover: "primary/faint", pressed: "primary/subtle" },
+  { part: "Contenedor", property: "Borde", default: "primary/accent", hover: "primary/accent", pressed: "primary/accent" },
+  { part: "Label e icono", property: "Color", default: "primary/accent", hover: "primary/accent", pressed: "primary/accent" },
+]} />
+
+### Tonal
+
+<TokenUsage rows={[
+  { part: "Contenedor", property: "Fondo", default: "primary/subtle", hover: "primary/subtle-hover", pressed: "primary/subtle-active" },
+  { part: "Contenedor", property: "Borde", default: "primary/border", hover: "primary/border", pressed: "primary/border" },
+  { part: "Label e icono", property: "Color", default: "primary/text", hover: "primary/text", pressed: "primary/text" },
+]} />
+
+### Text
+
+<TokenUsage rows={[
+  { part: "Label e icono", property: "Color", default: "primary/accent", hover: "primary/accent-hover", pressed: "primary/accent-active" },
+  { part: "Label", property: "Decoración", default: "—", hover: "underline", pressed: "underline" },
+]} />
+
+## En Figma
+
+El componente es **Button** en 🌻 FDS Components. Todo lo que se configura en
+el panel de propiedades tiene su equivalente en código:
+
+<FigmaProps rows={[
+  { figma: "Style", values: "Fill · Stroke · Tonal · Text", code: "variant" },
+  { figma: "Size", values: "sm · md · lg · xl", code: "size" },
+  { figma: "—", values: "—", code: "loading · fullWidth · href", note: "Todavía solo en código; pendientes de sumar al component set." },
+  { figma: "Radius", values: "Full · Semi", code: "radius" },
+  { figma: "Icon", values: "Inside · Inside pill · Outside · Icon only", code: "iconMode / iconOnly", note: "Icon only es una prop aparte en código." },
+  { figma: "Icon left / Icon right", values: "on · off", code: "iconLeft / iconRight", note: "En código pasás el icono directamente." },
+  { figma: "Icon swap", values: "Cualquier icono de FDS Iconography", code: "<Icono />" },
+  { figma: "Label", values: "Texto", code: "children" },
+  { figma: "State", values: "Default · Hover · Focus · Pressed · Disabled", code: "—", note: "Solo para maquetar; en código los estados son automáticos, salvo disabled." },
+]} />
+
+<Callout title="Para diseñadores">
+  No desvincules la instancia para cambiar un color o un padding: si el botón
+  que necesitás no existe, es una conversación para sumar una variante, no un
+  detach.
+</Callout>
+
+</DocTab>
+<DocTab>
+
+## Instalación
+
+<Install name="button" />
+
+Trae también los iconos que usa. El `components.json` y los tokens se configuran una sola vez por proyecto (ver [Para developers](/docs/getting-started/developers)).
+
+## Playground
+
+Configurá el botón y copiá el snippet — el código se genera desde el mismo
+estado que renderiza el preview.
+
+<Playground name="button" />
+
+## Ejemplos
+
+### Con iconos
+
+<Example name="button/icons" />
+
+### Tamaños
+
+<Example name="button/sizes" />
+
+### Como link
+
+Con `href` renderiza un `<a>` con la misma apariencia — para cuando la acción
+**navega** pero necesita el peso visual de un botón (un CTA a otra página).
+
+<Example name="button/link" />
+
+## Props
+
+Acepta además todos los atributos nativos de `<button>` (`onClick`, `type`,
+`form`, `aria-*`…).
+
+<PropsTable
+  rows={[
+    { name: "variant", type: '"fill" | "stroke" | "tonal" | "text"', default: '"fill"', description: "Jerarquía visual del botón." },
+    { name: "size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "Altura 32 / 40 / 48 / 64 px, con tipografía y padding acordes." },
+    { name: "radius", type: '"full" | "semi"', default: '"full"', description: "Full = pill; Semi usa el radius token del tamaño (6–12 px)." },
+    { name: "iconMode", type: '"inside" | "pill" | "outside"', default: '"inside"', description: "Cómo se presentan iconLeft/iconRight: directo, con círculo de fondo, o flotante fuera del cuerpo." },
+    { name: "iconLeft", type: "ReactNode", description: "Icono antes del label." },
+    { name: "iconRight", type: "ReactNode", description: "Icono después del label." },
+    { name: "iconOnly", type: "ReactNode", default: "—", description: "Solo icono; requiere aria-label. Oculta el label e ignora iconMode." },
+    { name: "loading", type: "boolean", default: "false", description: "Spinner centrado, ancho intacto, clic bloqueado, aria-busy. Conserva el foco." },
+    { name: "fullWidth", type: "boolean", default: "false", description: "Ocupa el 100% del contenedor." },
+    { name: "href", type: "string", description: "Renderiza <a>. Acepta target, rel y download." },
+    { name: "disabled", type: "boolean", default: "false", description: "Opacidad 0.38 + pointer-events bloqueados." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Mueve el foco al botón (y al siguiente elemento)." },
+  { keys: ["Shift", "Tab"], action: "Mueve el foco al elemento anterior." },
+  { keys: ["Enter"], action: "Activa el botón." },
+  { keys: ["Espacio"], action: "Activa el botón al soltar la tecla." },
+]} />
+
+## Qué viene resuelto
+
+- Es un `<button>` nativo con `type="button"` por defecto: no envía formularios
+  por accidente.
+- **Focus ring visible** (2 px, `focus/ring`) solo con teclado. En modo
+  `outside` envuelve cada pieza, como en Figma.
+- Todo el conjunto —círculos flotantes incluidos— es **un solo botón**: un
+  target de clic, un stop de tab.
+- **`loading` no deshabilita**: usa `aria-busy` + `aria-disabled`, así el foco
+  no se pierde y el lector de pantalla anuncia que está ocupado. El clic se
+  bloquea también por teclado, no solo con `pointer-events`. El spinner
+  respeta `prefers-reduced-motion`.
+- Con `href`, un botón deshabilitado pierde el `href` y se anuncia con
+  `aria-disabled` (un link no tiene `disabled` nativo).
+- El alto mínimo (32) supera el área interactiva mínima de 24 px (WCAG 2.5.8).
+
+## Qué tenés que cuidar vos
+
+- **Icon-only necesita `aria-label`** que describa la acción ("Cerrar", no "X").
+- Los iconos junto a un label son decorativos: no les pongas texto alternativo.
+- **`disabled` saca al botón del orden de tab.** Si la persona necesita saber
+  *por qué* no puede avanzar, dejalo habilitado y mostrá el error al hacer clic.
+- No comuniques solo con color: un botón destructivo lo dice en el label
+  ("Eliminar cuenta").
+- Si el botón abre algo, avisalo: `aria-haspopup`, `aria-expanded`.
+
+## Contraste
+
+| Par | Ratio | Criterio FDS (3:1) |
+| --- | --- | --- |
+| Fill — `primary/on-solid` sobre `primary/solid` | 4.08:1 | Cumple |
+| Stroke y Text — `primary/accent` sobre blanco | 4.08:1 | Cumple |
+| Tonal — `primary/text` sobre `primary/subtle` | 4.48:1 | Cumple |
+| Focus ring — `focus/ring` sobre blanco | 2.37:1 | **No llega** — en revisión |
+
+</DocTab>
+</DocTabs>

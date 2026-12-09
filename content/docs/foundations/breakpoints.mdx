@@ -1,0 +1,31 @@
+---
+title: Breakpoints
+description: Cinco puntos de quiebre, mobile first.
+status: beta
+---
+
+Polen diseña **mobile first**: el estilo base es el de la pantalla más chica y
+cada breakpoint *agrega* cuando hay lugar. Los valores son `min-width`.
+
+<TokenTable scale="breakpoints" />
+
+## Cómo diseñar con ellos
+
+- **Diseñá 3 anchos, no 5**: 375 (mobile), 768 (tablet) y 1280 (desktop). Los
+  otros dos breakpoints son para ajustes, no para layouts nuevos.
+- **El contenido manda.** Si algo se rompe a 900 px, arreglá el componente
+  (que fluya, que envuelva) antes de pedir un breakpoint nuevo.
+- **Ancho de lectura**: el texto corrido no pasa de ~70 caracteres por línea
+  aunque la pantalla sea enorme.
+- En Figma, los frames de página usan estos anchos exactos y las variables de
+  la colección **Breakpoints** para `min-width`.
+
+## En código
+
+Son los prefijos responsive de Tailwind:
+
+```tsx
+<div className="grid grid-cols-1 gap-(--space-4xl) md:grid-cols-2 xl:grid-cols-3">
+  …
+</div>
+```

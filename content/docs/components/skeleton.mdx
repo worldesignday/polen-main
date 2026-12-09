@@ -1,0 +1,68 @@
+---
+title: Skeleton
+description: Reserva el lugar del contenido que está cargando, con su forma.
+status: beta
+source: registry/ds/skeleton.tsx
+---
+
+<Example name="skeleton/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+- Imita la **forma y el tamaño** del contenido real: así nada salta al llegar.
+- Para listas, cards y perfiles. Para una acción puntual, Spinner.
+- Máximo 3–5 filas repetidas: más no aporta.
+- Si el contenido tarda más de ~10 s, mostrá un mensaje, no un skeleton eterno.
+
+## Igual que el contenido
+
+El skeleton copia la grilla del contenido real: mismas alturas y anchos, para
+que nada salte cuando llegan los datos. El contenedor lleva `aria-busy`.
+
+<Example name="skeleton/list" />
+
+</DocTab>
+<DocTab>
+
+<TokenUsage states={false} rows={[
+  { part: "Hueso", property: "Fondo, pulsa", default: "bg/surface" },
+]} />
+
+Radios: texto `radius-sm`, rectángulo `radius-md`, círculo `radius-full`.
+El hueso de texto mide 1em de alto: heredá el tamaño con la clase del texto real.
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="skeleton" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="skeleton" />
+
+<PropsTable
+  rows={[
+    { name: "variant", type: '"text" | "rect" | "circle"', default: '"text"', description: "Forma." },
+    { name: "width · height", type: "string | number", description: "Cualquier unidad CSS. El texto usa 1em de alto." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+Cada hueso es `aria-hidden`. El estado de carga lo anuncia el contenedor:
+`role="status"`, `aria-busy="true"` y un `aria-label` que diga qué se carga.
+(Un `aria-label` sobre un `<div>` sin rol no vale: necesita el rol.)
+
+</DocTab>
+</DocTabs>

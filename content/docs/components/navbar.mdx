@@ -1,0 +1,184 @@
+---
+title: Navbar
+description: La barra superior de un sitio o una app — marca, navegación y acciones, que se pliega a un menú cuando no entra.
+status: beta
+source: registry/ds/navbar.tsx
+---
+
+<Example name="navbar/basic" bleed />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Es la **primera fila de cualquier pantalla**: dice dónde estás (marca), a
+dónde podés ir (navegación) y qué podés hacer ahora (acciones). Un sitio
+público y una app interna usan el mismo Navbar; cambia lo que ponés en cada
+zona.
+
+| Zona | Qué va | Qué no |
+| --- | --- | --- |
+| Marca | Logo + nombre, lleva al inicio | Un eslogan, dos logos |
+| Navegación | 3 a 6 destinos de primer nivel; desplegables para agrupar hasta 8 | Todo el sitemap; acciones ("Cerrar sesión") |
+| Acciones | Búsqueda, **un** botón principal, avatar con menú | Más de un botón `fill` |
+
+- **Un solo link activo**: la sección donde está la persona. El marcador de
+  abajo y `aria-current` lo dicen.
+- **Desplegables para agrupar**, no para esconder: si una sección tiene 2
+  subpáginas, mejor dos links. Cada item del desplegable lleva título y una
+  descripción de una línea.
+- Las acciones de cuenta (perfil, salir) van en un [Menu](/docs/components/menu)
+  detrás del avatar, no en la navegación.
+- `sticky` por defecto: la barra queda arriba al hacer scroll. Usá `static`
+  solo en páginas de flujo (checkout, formularios largos) donde el espacio
+  vertical importa.
+- `translucent` deja ver lo que pasa por debajo con blur: funciona sobre un
+  hero o imágenes; en apps con tablas, `solid`.
+
+## Plegada
+
+Cuando la barra mide menos que `collapse` (640, 768 o 1024 px), la navegación
+se esconde y aparece ☰, que abre un [Drawer](/docs/components/drawer) desde
+la izquierda con los mismos destinos. Las acciones **siguen visibles**: no
+escondas el botón principal.
+
+<Example name="navbar/mobile" bleed />
+
+Se mide el ancho de la **barra**, no de la ventana (container query): la
+misma barra funciona al lado de un sidebar o adentro de un panel.
+
+## Combinaciones
+
+- Navbar + [Sidebar](/docs/components/sidebar) = [estructura de app](/docs/guides/patterns#estructura-de-app).
+  La navegación va en el Sidebar; el Navbar queda con marca y acciones.
+- Navbar + [Footer](/docs/components/footer) = sitio público.
+- [Breadcrumb](/docs/components/breadcrumb) **debajo** del Navbar, nunca adentro.
+
+</DocTab>
+<DocTab>
+
+| Size | Alto | Padding lateral | Gap marca–nav | Link |
+| --- | --- | --- | --- | --- |
+| `md` | 56 | 16 (24 desde 768) | 24 | 36 de alto · padding 12 · Text sm/Medium |
+| `lg` | 64 | 16 (24 desde 768) | 24 | igual |
+
+- Marca: logo 24 + nombre Text md/Semibold, gap 8.
+- Links: gap 4 entre sí, radius-md. Activo: marcador 2 × ancho del texto,
+  radius-full, pegado al borde inferior de la barra.
+- Desplegable: 8 px debajo del disparador; popover radius-lg, padding 8,
+  Elevation/lg. Item: padding 10, radius-md, icono en caja 32 radius-md
+  primary/faint, título Text sm/Medium, descripción Text xs. Hasta 480 de
+  ancho; 2 columnas con `columns={2}`.
+- ☰: botón 36 radius-md, icono 20. Drawer `sm` (320) desde la izquierda, items
+  de 40 de alto; grupos con título Text xs/Medium mayúsculas.
+- Ancho del contenido: `contained` = 1280 centrado; `full` = todo.
+
+<TokenUsage states={false} rows={[
+  { part: "Barra", property: "Fondo", default: "bg/elevated" },
+  { part: "Barra translucent", property: "Fondo", default: "bg/elevated al 80 % + blur" },
+  { part: "Barra", property: "Borde inferior", default: "border/default" },
+  { part: "Marca", property: "Texto", default: "text/default" },
+  { part: "Link", property: "Texto", default: "text/muted" },
+  { part: "Link hover / abierto", property: "Fondo + texto", default: "bg/subtle + text/default" },
+  { part: "Link activo", property: "Texto + marcador", default: "text/default + primary/solid" },
+  { part: "Chevron", property: "Icono", default: "icon/subtle" },
+  { part: "Desplegable", property: "Fondo + borde + sombra", default: "bg/elevated + border/default + Elevation/lg" },
+  { part: "Item del desplegable", property: "Caja del icono", default: "primary/faint + primary/accent" },
+  { part: "Item hover", property: "Fondo", default: "bg/subtle" },
+  { part: "☰", property: "Icono", default: "icon/muted → icon/default" },
+  { part: "Link del Drawer activo", property: "Fondo + texto", default: "primary/faint + primary/text" },
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="navbar" />
+
+Trae el [Drawer](/docs/components/drawer) para la versión plegada. Se arma
+por composición:
+
+```tsx
+<Navbar>
+  <NavbarBrand href="/"><Logo />Campus</NavbarBrand>
+  <NavbarNav>
+    <NavbarLink href="/" active>Inicio</NavbarLink>
+    <NavbarMenu label="Académico" columns={2}>
+      <NavbarMenuLink href="/materias" icon={<BookOpen />} label="Materias" description="Plan y correlativas" />
+    </NavbarMenu>
+  </NavbarNav>
+  <NavbarActions>
+    <Button size="sm">Ingresar</Button>
+    <NavbarMobile>
+      <NavbarMobileLink href="/" active>Inicio</NavbarMobileLink>
+    </NavbarMobile>
+  </NavbarActions>
+</Navbar>
+```
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="navbar" />
+
+<PropsTable
+  rows={[
+    { name: "size", type: '"md" | "lg"', default: '"md"', description: "56 / 64 de alto." },
+    { name: "variant", type: '"solid" | "translucent"', default: '"solid"', description: "Fondo opaco o al 80 % con blur." },
+    { name: "position", type: '"sticky" | "static"', default: '"sticky"', description: "Pegada arriba al hacer scroll, o en el flujo." },
+    { name: "width", type: '"contained" | "full"', default: '"contained"', description: "Contenido centrado a 1280 o a todo el ancho." },
+    { name: "collapse", type: '"sm" | "md" | "lg" | "never"', default: '"md"', description: "Ancho de barra (640 / 768 / 1024) debajo del cual la navegación se pliega a ☰. never: no se pliega (solo con 2 o 3 links cortos)." },
+  ]}
+/>
+
+### Partes
+
+| Componente | Props | Qué es |
+| --- | --- | --- |
+| `NavbarBrand` | `href` + props de `<a>` | Logo y nombre; lleva al inicio. |
+| `NavbarNav` | `label` (default "Principal") | El `<nav>` con los links de escritorio. Se esconde al plegar. |
+| `NavbarLink` | `href`, `active`, `icon`, `render` | Un destino. `render={<Link href="…" />}` para el router. |
+| `NavbarMenu` | `label`, `icon`, `columns` 1 \| 2 | Disparador de un desplegable; adentro van `NavbarMenuLink`. |
+| `NavbarMenuLink` | `href`, `label`, `description`, `icon` | Item del desplegable; cierra al hacer clic. |
+| `NavbarActions` | — | Lo de la derecha; se alinea solo al final. |
+| `NavbarMobile` | `label` (default "Menú") | ☰ + Drawer; aparece al plegar. Adentro: `NavbarMobileLink` y `NavbarMobileGroup`. |
+| `NavbarMobileLink` | `href`, `active`, `icon` | Link de 40 de alto dentro del Drawer. |
+| `NavbarMobileGroup` | `label` | Bloque con título dentro del Drawer (lo que arriba era un desplegable). |
+
+Con Next.js, pasá el `Link` del router por `render`:
+
+```tsx
+<NavbarLink render={<Link href="/materias" />} active={pathname === "/materias"}>Materias</NavbarLink>
+```
+
+</DocTab>
+<DocTab>
+
+- `<header>` (landmark banner) con un `<nav aria-label="Principal">` adentro:
+  el lector salta directo a la navegación.
+- El link de la página actual lleva `aria-current="page"` además del marcador.
+- Los desplegables son botones con `aria-expanded`; abren con hover (con
+  demora, no se disparan al pasar) y con teclado. El panel es una lista de
+  links reales.
+- ☰ se llama "Abrir menú" y abre un diálogo con foco atrapado; Esc cierra y
+  devuelve el foco al botón.
+- Los iconos son decorativos: el nombre lo da el texto.
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Recorre marca, links, desplegables y acciones." },
+  { keys: ["Enter", "Espacio", "↓"], action: "Sobre un desplegable: lo abre y enfoca el primer item." },
+  { keys: ["←", "→"], action: "Con un desplegable abierto: pasa al vecino sin cerrar." },
+  { keys: ["↑", "↓"], action: "Dentro del desplegable: mueve entre items." },
+  { keys: ["Esc"], action: "Cierra el desplegable o el Drawer." },
+]} />
+
+</DocTab>
+</DocTabs>

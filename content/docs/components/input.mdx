@@ -1,0 +1,203 @@
+---
+title: Input
+description: Campo de texto de una línea, con label, ayuda y error integrados.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1262-2191
+source: registry/ds/input.tsx
+---
+
+<Example name="input/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+| Usá Input para… | Usá otra cosa para… |
+| --- | --- |
+| Texto corto y libre: nombre, correo, teléfono. | Varias líneas → **Textarea**. |
+| Búsquedas. | Elegir de una lista conocida → **Select** o **Radio**. |
+| Números y fechas simples (`type`). | Códigos de verificación → **Input Code**. |
+
+## Anatomía
+
+<Anatomy
+  name="input/anatomy"
+  parts={[
+    { name: "Label", description: "Siempre visible. Dice qué dato se pide.", x: 32, y: 28 },
+    { name: "Requerido", description: "Asterisco. Marcá lo obligatorio — o mejor, lo opcional, si es la minoría.", x: 36.3, y: 28 },
+    { name: "Campo", description: "Contiene icono opcional, valor o placeholder.", x: 62, y: 61, side: "bottom" },
+    { name: "Ayuda / error", description: "Una sola línea bajo el campo. El error la reemplaza.", x: 34, y: 73, side: "bottom" },
+  ]}
+/>
+
+## Estados
+
+<Example name="input/states" />
+
+El **error** aparece cuando la persona terminó de escribir (al salir del
+campo o al enviar), no mientras tipea. El mensaje dice **cómo arreglarlo**,
+no solo que está mal.
+
+## Tamaños
+
+<Example name="input/sizes" />
+
+Mismo alto que el Button del mismo tamaño: en una fila van siempre iguales.
+
+## Con icono
+
+Los iconos son decorativos y refuerzan el tipo de dato. No reemplazan al label.
+
+<Example name="input/icons" />
+
+## Afijos y botón final
+
+Un segmento fijo antes o después del valor ahorra tipeo y evita errores de
+formato. Con `radius="full"` es el **Rounded Input** de Figma: la píldora para
+dominios y subdominios.
+
+<Example name="input/affixes" />
+
+- El afijo es **parte del valor**, no una instrucción: "https://", "kg", ".com".
+- El botón final (`action`) es para una acción sobre el valor (Copiar, Buscar),
+  siempre en `variant="text"` y neutro: el campo no es un CTA.
+
+## Contenido
+
+- **Label corto y sin dos puntos**: "Correo", no "Ingresá tu correo:".
+- **El placeholder es un ejemplo**, no una instrucción, y nunca reemplaza al
+  label: desaparece al escribir y tiene menos contraste.
+- **La ayuda previene el error**: formato esperado, para qué se usa el dato.
+- **El error es específico y amable**: "Falta el dominio (@universidad.edu)",
+  no "Campo inválido".
+- El ancho del campo sugiere el largo de la respuesta.
+
+<DoDont>
+  <Do example="input/do-label">
+    Label visible, placeholder como ejemplo, la regla en la ayuda.
+  </Do>
+  <Dont example="input/dont-label">
+    Todo en el placeholder: al escribir desaparecen el nombre del campo y la regla.
+  </Dont>
+</DoDont>
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Alto | Padding X | Valor | Icono | Radius |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | 32 | `spacing-xl` 12 | Text sm | 16 | `radius-md` 8 |
+| `md` | 40 | 14 | Text sm | 20 | `radius-md` 8 |
+| `lg` | 48 | `spacing-2xl` 16 | Text md | 20 | `radius-md` 8 |
+
+Label → campo → ayuda: gap `spacing-sm` (6). Label y ayuda: Text sm.
+Sombra del campo: `Elevation/xs` (se quita en disabled).
+
+## Tokens por estado
+
+<TokenUsage states={false} rows={[
+  { part: "Campo", property: "Fondo", default: "bg/elevated" },
+  { part: "Campo", property: "Borde", default: "border/default" },
+  { part: "Campo · hover", property: "Borde", default: "border/hover" },
+  { part: "Campo · foco", property: "Borde + anillo 2 px", default: "focus/ring" },
+  { part: "Campo · error", property: "Borde", default: "danger/accent" },
+  { part: "Campo · error + foco", property: "Anillo 2 px", default: "danger/border-strong" },
+  { part: "Campo · disabled", property: "Fondo", default: "bg/subtle" },
+  { part: "Valor", property: "Color", default: "text/default" },
+  { part: "Placeholder", property: "Color", default: "text/subtle" },
+  { part: "Valor · disabled", property: "Color", default: "text/disabled" },
+  { part: "Icono", property: "Color", default: "icon/subtle" },
+  { part: "Afijo", property: "Fondo", default: "bg/subtle" },
+  { part: "Afijo", property: "Texto", default: "text/subtle" },
+  { part: "Afijo / botón", property: "Divisor", default: "border/default" },
+  { part: "Label", property: "Color", default: "text/default" },
+  { part: "Asterisco", property: "Color", default: "danger/accent" },
+  { part: "Ayuda", property: "Color", default: "text/subtle" },
+  { part: "Error", property: "Color", default: "danger/text" },
+]} />
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Size", values: "sm · md · lg", code: "size" },
+  { figma: "State", values: "Placeholder · Filled · Focused · Disabled", code: "disabled", note: "Placeholder/Filled/Focused son automáticos." },
+  { figma: "Destructive", values: "False · True", code: "error", note: "En código, pasar el mensaje marca el campo inválido." },
+  { figma: "Label · Show label", values: "Texto · on/off", code: "label" },
+  { figma: "Required", values: "on/off", code: "required" },
+  { figma: "Hint · Show hint", values: "Texto · on/off", code: "hint" },
+  { figma: "Icon left / right (+ swap)", values: "on/off · icono", code: "iconLeft · iconRight" },
+  { figma: "Type", values: "Default · Leading text · Trailing button · dropdowns · Payment · Tags", code: "prefix · suffix · action", note: "Dropdown, Payment y Tags siguen pendientes en código." },
+  { figma: "Rounded Input", values: "Componente aparte", code: 'radius="full"', note: "Con prefix / suffix para el afijo en píldora." },
+]} />
+
+<Callout title="Diferencia conocida con Figma">
+  El estado **Hover** (`border/hover`) existe en código y todavía no en el
+  component set. Y el error se llama distinto en Input (`Destructive`) y en
+  Textarea (`State=Error`): en código es una sola prop, `error`.
+</Callout>
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="input" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="input" />
+
+
+## Ejemplos
+
+<Example name="input/states" />
+
+## Props
+
+Acepta todos los atributos nativos de `<input>` (`type`, `name`, `value`,
+`onChange`, `autoComplete`, `inputMode`…). Label, ayuda y error se asocian al
+control con [Base UI Field](https://base-ui.com/react/components/field).
+
+<PropsTable
+  rows={[
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Alto 32 / 40 / 48." },
+    { name: "label", type: "ReactNode", description: "Label visible. Sin él, pasá aria-label." },
+    { name: "hint", type: "ReactNode", description: "Ayuda bajo el campo." },
+    { name: "error", type: "ReactNode", description: "Mensaje de error. Marca aria-invalid y reemplaza a la ayuda." },
+    { name: "required", type: "boolean", default: "false", description: "Agrega el asterisco y el atributo nativo." },
+    { name: "iconLeft", type: "ReactNode", description: "Icono decorativo antes del valor." },
+    { name: "iconRight", type: "ReactNode", description: "Icono o acción después del valor." },
+    { name: "prefix · suffix", type: "ReactNode", description: "Segmento fijo antes / después del valor (https://, kg)." },
+    { name: "action", type: "ReactNode", description: "Botón pegado al final: un Button variant=\"text\" size=\"sm\"." },
+    { name: "radius", type: '"md" | "full"', default: '"md"', description: "full = Rounded Input (píldora)." },
+    { name: "disabled", type: "boolean", default: "false", description: "No editable ni enfocable." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Qué viene resuelto
+
+- `<label for>` asociado: clic en el label enfoca el campo.
+- Ayuda y error conectados con `aria-describedby`; el error marca `aria-invalid`.
+- Foco visible en el contenedor completo (borde + anillo).
+- El asterisco es decorativo (`aria-hidden`): lo obligatorio lo anuncia
+  `required`.
+
+## Qué tenés que cuidar vos
+
+- **`type` y `autoComplete` correctos** (`email`, `tel`, `given-name`…):
+  activan el teclado adecuado en mobile y el autocompletado.
+- `inputMode="numeric"` para números que no son cantidades (DNI, legajo).
+- No deshabilites el pegado.
+- `readOnly` en vez de `disabled` cuando el valor importa: se puede enfocar,
+  copiar y se envía con el formulario.
+- Con varios errores, llevá el foco al primero al enviar.
+
+</DocTab>
+</DocTabs>

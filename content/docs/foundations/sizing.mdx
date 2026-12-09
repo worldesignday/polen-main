@@ -1,0 +1,57 @@
+---
+title: Tamaños, bordes y opacidad
+description: Los altos de control, tamaños de icono, áreas táctiles, anchos de borde y opacidades que comparten todos los componentes.
+status: beta
+---
+
+Estos tokens son el **esqueleto compartido** de los componentes. Que un Button
+`md` y un Input `md` midan lo mismo no es casualidad: los dos leen
+`control/md`. Gracias a eso se pueden poner lado a lado en un formulario y
+alinean sin ajustes.
+
+## Alto de controles
+
+<TokenTable scale="controlSize" />
+
+- **Misma fila, mismo tamaño.** Nunca mezcles un Input `md` con un Button `lg`.
+- `md` es el default de producto; `lg` para formularios protagonistas y mobile;
+  `sm` solo en UI densa (tablas, filtros); `xl` solo marketing.
+
+## Iconos
+
+<TokenTable scale="iconSize" />
+
+El tamaño del icono lo decide el tamaño del control, no el gusto: `sm → 16`,
+`md → 20`, `lg`/`xl → 24`. Ver [Iconografía](/docs/foundations/icons).
+
+## Área interactiva
+
+<TokenTable scale="targetSize" />
+
+Un control puede **verse** más chico que su área clickeable: un checkbox de
+16 px lleva un área de 24. En mobile, apuntá a 44.
+
+## Ancho de borde
+
+<TokenTable scale="borderWidth" />
+
+## Opacidad
+
+<TokenTable scale="opacity" />
+
+`disabled` se aplica al **componente entero**, no color por color: así un
+botón deshabilitado se ve igual en cualquier variante y tema. Un elemento
+deshabilitado está exento de contraste WCAG, pero explicá cerca por qué no está
+disponible.
+
+## En código
+
+```css
+.field {
+  height: var(--ds-control-md);
+  border: var(--ds-border-sm) solid var(--border);
+}
+.field:disabled {
+  opacity: var(--ds-opacity-disabled);
+}
+```

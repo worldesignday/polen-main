@@ -1,0 +1,30 @@
+---
+title: Patrones
+description: Scroll reveal y carousel — los patrones de movimiento canónicos, listos para copiar.
+status: beta
+---
+
+Los patrones son recetas completas: combinan easing + duración + estructura.
+Copiá el código tal cual — ya incluye `prefers-reduced-motion` y limpieza
+correcta en React.
+
+## Reveal on scroll
+
+El patrón de entrada por scroll: fade-up de 32px con `ease-enter`, una sola
+vez por elemento (`once: true`). Usa GSAP ScrollTrigger con `useGSAP`, que
+limpia los triggers al desmontar.
+
+<Example name="motion/scroll-reveal" />
+
+## Carousel
+
+Scroll-snap nativo: el browser maneja el gesto (touch y trackpad incluidos),
+los botones solo empujan. Sin librerías y accesible por defecto.
+
+<Example name="motion/carousel" />
+
+## Cuándo NO animar
+
+- Contenido crítico que el usuario vino a buscar: mostralo ya.
+- Listas largas: reveal en los primeros elementos, el resto estático.
+- Nunca bloquees input esperando que termine una animación.

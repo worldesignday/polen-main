@@ -1,0 +1,76 @@
+---
+title: Divider
+description: Una línea que separa grupos de contenido cuando el espaciado solo no alcanza.
+status: beta
+source: registry/ds/divider.tsx
+---
+
+<Example name="divider/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Primero probá con **espaciado** ([escala](/docs/foundations/spacing)): casi
+siempre alcanza. El Divider es para cuando dos grupos siguen pareciendo uno.
+
+- Entre secciones de una lista o un menú.
+- Con texto, para alternativas: "o" entre dos formas de ingresar.
+- Vertical, entre items de una misma fila (navegación, toolbar).
+- No lo uses debajo de cada elemento de una lista: para eso están las filas con borde.
+
+## En contexto
+
+Vertical entre grupos de una barra, `subtle` entre filas de una lista, y con
+texto cuando hay dos caminos equivalentes.
+
+<Example name="divider/layout" />
+
+</DocTab>
+<DocTab>
+
+## Medidas y tokens
+
+1 px. Con texto: Text xs, gap 12 a cada lado.
+
+<TokenUsage states={false} rows={[
+  { part: "Línea", property: "Color", default: "border/default" },
+  { part: "Línea · subtle", property: "Color", default: "border/subtle" },
+  { part: "Texto", property: "Color", default: "text/subtle" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="divider" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="divider" />
+
+<PropsTable
+  rows={[
+    { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "La vertical ocupa el alto del contenedor flex." },
+    { name: "variant", type: '"default" | "subtle"', default: '"default"', description: "Subtle para divisiones dentro de una superficie." },
+    { name: "children", type: "ReactNode", description: "Texto centrado sobre la línea (solo horizontal)." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+Sin texto es un `<hr>`; con texto o vertical, `role="separator"`. Es
+decorativo: no pongas en él información que no esté también en el contenido.
+
+</DocTab>
+</DocTabs>

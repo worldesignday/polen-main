@@ -1,0 +1,91 @@
+---
+title: Stepper
+description: Muestra en qué paso de un proceso está la persona y cuántos faltan.
+status: beta
+source: registry/ds/stepper.tsx
+---
+
+<Example name="stepper/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Procesos **lineales de 3 a 6 pasos** que no entran en una pantalla:
+inscripción, checkout, configuración inicial. Con 2 pasos no hace falta; con
+más de 6, agrupá.
+
+- Labels cortos, sustantivos: "Carrera", "Documentación".
+- La descripción aclara qué se pide, no repite el label.
+- Se puede volver a un paso **completado** (`onClick`); nunca saltar a uno pendiente.
+- Horizontal arriba del formulario; vertical en una columna lateral o en mobile.
+
+## Controlado
+
+`current` lo maneja el padre: Anterior y Siguiente lo mueven, y los pasos
+completados reciben `onClick` para volver sin perder lo cargado.
+
+<Example name="stepper/interactive" />
+
+</DocTab>
+<DocTab>
+
+| Size | Círculo | Conector | Label |
+| --- | --- | --- | --- |
+| `sm` | 24 | 2 px | Text sm / Medium |
+| `md` | 32 | 2 px | Text sm / Medium |
+
+Descripción Text xs. Gap círculo–texto 8 (horizontal) / 12 (vertical).
+
+<TokenUsage states={false} rows={[
+  { part: "Completado", property: "Fondo + check", default: "primary/solid" },
+  { part: "Actual", property: "Borde 2 px y número", default: "primary/accent" },
+  { part: "Actual", property: "Fondo", default: "bg/elevated" },
+  { part: "Pendiente", property: "Borde", default: "border/default" },
+  { part: "Pendiente", property: "Número y label", default: "text/subtle" },
+  { part: "Conector recorrido", property: "Fondo", default: "primary/solid" },
+  { part: "Conector pendiente", property: "Fondo", default: "border/default" },
+  { part: "Label", property: "Color", default: "text/default" },
+  { part: "Descripción", property: "Color", default: "text/muted" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="stepper" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="stepper" />
+
+<PropsTable
+  rows={[
+    { name: "steps", type: "{ label, description?, onClick? }[]", description: "Requerido. onClick solo aplica a pasos completados." },
+    { name: "current", type: "number", description: "Índice del paso actual, desde 0. Igual al largo = todo completado." },
+    { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Disposición." },
+    { name: "size", type: '"sm" | "md"', default: '"md"', description: "Círculos de 24 / 32." },
+    { name: "label", type: "string", default: '"Progreso"', description: "Nombre accesible del nav." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- `<nav>` con lista ordenada: el lector anuncia "Progreso, lista de 4 elementos".
+- El paso actual lleva `aria-current="step"`; cada paso anuncia "Completado",
+  "Paso actual" o "Pendiente".
+- El estado no depende solo del color: check, borde grueso y peso del label.
+- Los pasos completados clickeables son botones reales.
+
+</DocTab>
+</DocTabs>

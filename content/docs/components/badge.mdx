@@ -1,0 +1,174 @@
+---
+title: Badge y Chip
+description: Badge etiqueta e informa. Chip navega o marca un estado. Ninguno de los dos reemplaza a un botón.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1188-1854
+source: registry/ds/badge.tsx
+---
+
+<Example name="badge/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## La regla de tres
+
+| Componente | Hace | ¿Clickeable? |
+| --- | --- | --- |
+| **Badge** | **Informa**: categoría, novedad, atributo. | No. |
+| **Chip** | **Navega** a algo relacionado, o **marca un estado**. | Link: sí. Status: no. |
+| [**Button**](/docs/components/button) | **Actúa**. | Sí. |
+
+## Badge
+
+Tres estilos, de más a menos énfasis. **Tonal es el default**; Fill, uno por
+zona como mucho.
+
+<Example name="badge/sizes" />
+
+## Chip · Link
+
+Un link con forma de etiqueta: más presencia que un link de texto, menos que
+un botón. Para categorías, temas, filtros que llevan a otra vista.
+
+<Example name="chip/basic" />
+
+## Chip · Status
+
+El estado de algo: un pago, una solicitud, una cuenta. El punto acompaña al
+color para que no dependa solo de él.
+
+<Example name="chip/status" />
+
+## Badge Group
+
+Un mensaje de una línea con un Badge adentro, como link: anuncios arriba de
+un hero o una lista ("Nuevo · Inscripciones abiertas →"). Uno por vista.
+
+<Example name="badge/group" />
+
+## Contenido
+
+- **Una o dos palabras.** Un badge con una oración es un Alert.
+- Mayúscula inicial, sin punto.
+- Status: usá siempre las mismas palabras para el mismo estado en todo el producto.
+- El radio acompaña al de los botones de la página: Full con Full, Semi con Semi.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Alto | Padding X | Texto | Icono |
+| --- | --- | --- | --- | --- |
+| `sm` | 20 | `spacing-md` 8 | Text xs / Medium | 12 |
+| `md` | 24 | `spacing-lg` 10 | Text xs / Medium | 12 |
+| `lg` | 28 | `spacing-xl` 12 | Text sm / Medium | 14 |
+
+Radio `radius-full` o `radius-sm` (6). Icon only: cuadrado del alto. Punto de
+status: 6.
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Badge Fill", property: "Fondo / texto", default: "primary/solid" },
+  { part: "Badge Tonal", property: "Fondo", default: "primary/subtle" },
+  { part: "Badge Tonal", property: "Borde", default: "primary/border" },
+  { part: "Badge Tonal", property: "Texto", default: "primary/text" },
+  { part: "Badge Stroke", property: "Borde y texto", default: "primary/accent" },
+  { part: "Badge Stroke", property: "Fondo", default: "bg/elevated" },
+  { part: "Chip Link", property: "Fondo", default: "bg/elevated" },
+  { part: "Chip Link", property: "Borde", default: "border/default" },
+  { part: "Chip Link · hover", property: "Fondo / borde", default: "bg/subtle" },
+  { part: "Chip Link", property: "Texto", default: "text/default" },
+  { part: "Chip Status", property: "Fondo", default: "success/subtle" },
+  { part: "Chip Status", property: "Texto", default: "success/text" },
+  { part: "Chip Status", property: "Punto", default: "success/solid" },
+]} />
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Badge › Style", values: "Fill · Tonal · Stroke", code: "variant" },
+  { figma: "Size · Radius", values: "sm · md · lg · Full · Semi", code: "size · radius" },
+  { figma: "Badge › Type", values: "Default · Icon only", code: "iconOnly" },
+  { figma: "Icon left / right (+ swap)", values: "on/off · icono", code: "iconLeft · iconRight" },
+  { figma: "Chip › Type", values: "Link · Status", code: "href / onClick · status" },
+  { figma: "Chip › Color", values: "Success · Warning · Error", code: 'status="success | warning | danger"' },
+  { figma: "Badge Group › Position · Style · Size", values: "Badge left / right · Tonal / Stroke · sm / md", code: "position · variant · size" },
+  { figma: "Badge Group › Message", values: "Texto", code: "children · badge" },
+]} />
+
+<Callout type="warning" title="Pendiente en Figma">
+  Los sets de Badge, Chip y Badge Group siguen con textos en Inter hasta aplicar
+  los text styles de PP Neue Montreal.
+</Callout>
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="badge" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="badge" />
+
+
+## Props de Badge
+
+<PropsTable
+  rows={[
+    { name: "variant", type: '"fill" | "tonal" | "stroke"', default: '"tonal"', description: "Énfasis." },
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Alto 20 / 24 / 28." },
+    { name: "radius", type: '"full" | "semi"', default: '"full"', description: "Acompaña al radio de los botones de la página." },
+    { name: "iconLeft · iconRight", type: "ReactNode", description: "Iconos decorativos." },
+    { name: "iconOnly", type: "ReactNode", description: "Solo icono. Requiere aria-label." },
+  ]}
+/>
+
+## Props de Badge Group
+
+<PropsTable
+  rows={[
+    { name: "badge", type: "ReactNode", description: "Texto del badge interior. Requerido." },
+    { name: "children", type: "ReactNode", description: "El mensaje." },
+    { name: "variant · size · radius", type: '"tonal" | "stroke" · "sm" | "md" · "full" | "semi"', default: '"tonal" · "md" · "full"', description: "Estilo, alto 28 / 32 y forma." },
+    { name: "position", type: '"left" | "right"', default: '"left"', description: "Dónde va el badge." },
+    { name: "href · iconRight", type: "string · ReactNode", description: "Lo vuelve un link; flecha opcional." },
+  ]}
+/>
+
+## Playground de Chip
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="chip" />
+
+
+## Props de Chip
+
+<PropsTable
+  rows={[
+    { name: "status", type: '"success" | "warning" | "danger"', description: "Lo vuelve un indicador de estado, no interactivo." },
+    { name: "href", type: "string", description: "Renderiza un <a>. Sin href ni status, es un <button>." },
+    { name: "size · radius", type: "—", description: "Igual que Badge." },
+    { name: "iconLeft · iconRight", type: "ReactNode", description: "Solo en el tipo link." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- **Badge es texto**: se lee en el orden del contenido. Si solo tiene icono,
+  necesita `aria-label` (se expone como imagen).
+- **Chip link** es un `<a>` o `<button>` real, con foco visible y alto mínimo
+  de 20: si el chip `sm` es el único target de una zona táctil, usá `md` o `lg`.
+- **Chip status** no depende del color: lleva punto y, sobre todo, la palabra.
+- Si un badge cambia en vivo (un contador), anunciá el cambio desde el
+  contenedor con `aria-live`, no desde el badge.
+
+</DocTab>
+</DocTabs>

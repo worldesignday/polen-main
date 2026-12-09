@@ -1,0 +1,149 @@
+---
+title: Card
+description: Una superficie que agrupa contenido relacionado sobre un mismo tema. Se arma con partes; los casos de uso son recetas.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1461-14635
+source: registry/ds/card.tsx
+---
+
+<Example name="card/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Una card es **una unidad de contenido** que puede vivir sola: un curso, un
+pago, una persona. Varias cards juntas se comparan y se escanean.
+
+- Un tema por card. Si necesita tabs adentro, es una página.
+- En una grilla, todas las cards comparten estructura y alto.
+- No metas cards dentro de cards.
+- No uses una card solo para "enmarcar" una sección: para eso alcanza el espaciado.
+
+## Partes y recetas
+
+En Figma, el set **Card** tiene 19 tipos (Feature, Tarea, Equipo, Pago,
+Media, Membresía…). En código hay **una sola superficie y seis partes**; cada
+tipo de Figma es una combinación.
+
+<Example name="card/recipes" />
+
+| Parte | Para qué |
+| --- | --- |
+| `Card` | La superficie. `href` la vuelve un link completo. |
+| `CardMedia` | Imagen a sangre, arriba. |
+| `CardBody` | El contenido, con el padding de la card. |
+| `CardIcon` · `CardTitle` · `CardDescription` | Lo básico de un body. |
+| `CardFooter` | Metadatos y estado, separados por una línea. |
+
+## Grilla
+
+Cards link en una grilla responsive: 1, 2 y 3 columnas. Cada `li` es `flex` y
+la card `flex-1`, así todas las de una fila miden lo mismo aunque el texto
+varíe.
+
+<Example name="card/grid" />
+
+## Horizontal
+
+Media a la izquierda desde 640 px y apilada en móvil: `className="sm:flex-row"`
+en la Card y un ancho fijo en la media. Para listas de resultados con imagen.
+
+<Example name="card/horizontal" />
+
+## Seleccionable
+
+Cards como opciones de un formulario. Adentro hay un
+[Radio](/docs/components/radio) real, así el teclado y el lector de pantalla
+funcionan solos; la card marcada cambia el borde con `has-data-checked`.
+
+<Example name="card/selectable" />
+
+## Indicadores
+
+KPIs: label, número grande con `tabular-nums`, la variación en un
+[Chip](/docs/components/badge#chip--link) de estado y, si hay avance, un
+[Progress](/docs/components/progress).
+
+<Example name="card/stats" />
+
+## Interactiva o no
+
+- **Toda la card es un link** (`href`): un solo destino, sin botones adentro.
+- **Card con acciones**: la card no es clickeable; lo son sus botones.
+- Nunca las dos cosas a la vez: un link que contiene botones es inaccesible.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Parte | Medida |
+| --- | --- |
+| Superficie | `radius-2xl` 16 · borde `border-sm` 1 |
+| Padding | `md` 24 (`spacing-4xl`) · `sm` 16 (`spacing-2xl`) |
+| Body | gap `spacing-md` 8 |
+| Icono destacado | 40 · `radius-lg` 10 · glifo 20 |
+| Título / descripción | Text lg / Semibold · Text sm |
+| Footer | padding Y 16 · borde superior |
+| Media | 16:9 (también 4:3 y 1:1) |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Superficie", property: "Fondo", default: "bg/elevated" },
+  { part: "Outline", property: "Borde → hover", default: "border/default" },
+  { part: "Elevated", property: "Sombra → hover", default: "Elevation/sm" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Descripción", property: "Color", default: "text/muted" },
+  { part: "Icono destacado", property: "Fondo", default: "primary/subtle" },
+  { part: "Icono destacado", property: "Glifo", default: "primary/accent" },
+  { part: "Footer", property: "Borde superior", default: "border/subtle" },
+  { part: "Media sin cargar", property: "Fondo", default: "bg/surface" },
+  { part: "Foco (card link)", property: "Anillo 2 px", default: "focus/ring" },
+]} />
+
+<Callout title="Pendiente en Figma">
+  Los 19 tipos viven como variantes de un solo set, con nombres en español e
+  inglés mezclados. La propuesta es dividirlos en cuatro familias (contenido,
+  datos, personas, media) con slots — igual que acá.
+</Callout>
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="card" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="card" />
+
+
+## Props
+
+<PropsTable
+  rows={[
+    { name: "Card · variant", type: '"outline" | "elevated"', default: '"outline"', description: "Con borde o con sombra." },
+    { name: "Card · padding", type: '"sm" | "md"', default: '"md"', description: "16 o 24; lo heredan body y footer." },
+    { name: "Card · href", type: "string", description: "Vuelve toda la card un link, con hover y foco." },
+    { name: "CardMedia · ratio", type: '"16/9" | "4/3" | "1/1"', default: '"16/9"', description: "Proporción de la imagen." },
+    { name: "CardTitle · as", type: '"h2" | "h3" | "h4"', default: '"h3"', description: "Nivel de heading según la página." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+- El título es un **heading real**: elegí el nivel (`as`) que corresponda.
+- Card link: un solo `<a>`, un solo tab stop, foco visible en toda la superficie.
+  El texto del link es todo el contenido: que el título vaya primero.
+- Las imágenes decorativas llevan `alt=""`; las que informan, su descripción.
+- En una grilla, usá una lista (`<ul>`) para que se anuncie cuántas cards hay.
+
+</DocTab>
+</DocTabs>

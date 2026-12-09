@@ -1,0 +1,88 @@
+---
+title: Spinner
+description: Indica una espera corta e indeterminada.
+status: beta
+source: registry/ds/spinner.tsx
+---
+
+<Example name="spinner/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuál indicador de carga
+
+| Situación | Usá |
+| --- | --- |
+| Espera corta (< 10 s), no sabés cuánto falta. | **Spinner** |
+| Sabés el porcentaje o los pasos. | **Progress** |
+| Va a aparecer contenido con forma conocida (una lista, una card). | **Skeleton** |
+| Un botón que espera su acción. | `loading` del **Button** (ya trae el spinner). |
+
+- Aparece **después de ~300 ms**: para esperas más cortas, no muestres nada.
+- Va donde va a aparecer el contenido, no en una esquina.
+- Con texto al lado ("Guardando…") si la espera puede pasar de 3 s.
+
+## Dónde va
+
+En línea con el texto que explica la espera; sobre el bloque que se recarga,
+con `aria-busy` en el contenedor; o dentro del botón que lo causó, con la prop
+`loading` de [Button](/docs/components/button).
+
+<Example name="spinner/contexts" />
+
+</DocTab>
+<DocTab>
+
+## Medidas y tokens
+
+| Size | Diámetro |
+| --- | --- |
+| `sm` | 16 |
+| `md` | 20 |
+| `lg` | 24 |
+| `xl` | 32 |
+
+Trazo 2.5. Pista al 25 % de opacidad + arco. Gira en 1 s; quieto con
+`prefers-reduced-motion`.
+
+<TokenUsage states={false} rows={[
+  { part: "Arco y pista", property: "currentColor", default: "primary/accent" },
+]} />
+
+Hereda el color del texto: dentro de un Button Fill es blanco; pasale
+`className="text-icon-muted"` para uno neutro.
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="spinner" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="spinner" />
+
+<PropsTable
+  rows={[
+    { name: "size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "16 / 20 / 24 / 32." },
+    { name: "label", type: "string", default: '"Cargando"', description: "Lo que anuncia el lector de pantalla." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+`role="status"` con `aria-label`: se anuncia una vez, sin interrumpir. Si el
+spinner reemplaza contenido, marcá el contenedor con `aria-busy="true"`.
+
+</DocTab>
+</DocTabs>

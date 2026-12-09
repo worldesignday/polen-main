@@ -1,0 +1,180 @@
+---
+title: Modal
+description: Interrumpe para pedir una decisión o una tarea corta, y bloquea el resto de la página hasta resolverla.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1415-2182
+source: registry/ds/modal.tsx
+---
+
+<Example name="modal/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Un modal es **una interrupción**. Usalo solo cuando la página no puede seguir
+sin la respuesta.
+
+| Usá Modal para… | Usá otra cosa para… |
+| --- | --- |
+| Confirmar algo irreversible. | Avisar que algo salió bien → **Toast**. |
+| Una tarea corta y autocontenida (un formulario de 2–4 campos). | Formularios largos o con varios pasos → una página. |
+| Pedir un dato imprescindible para continuar. | Información de apoyo → **Tooltip** o **Popover**. |
+| Onboarding y momentos de celebración. | Filtros, detalles, edición lateral → **Drawer**. |
+
+## Se arma por partes
+
+`ModalHeader` + `ModalBody` + `ModalFooter`. Igual que en Figma (`.Modal
+header` y `.Modal footer`), los ocho tipos del set —Dialog, Confirm,
+Scrollable, Form, Code, Survey, Onboarding, Celebration— son **recetas** de
+esas tres piezas.
+
+### Confirmación
+
+Icono centrado, sin ✕ (hay un Cancelar visible) y footer `full`.
+
+<Example name="modal/confirm" />
+
+### Contenido largo
+
+El cuerpo scrollea; header y footer quedan fijos. El divisor del footer marca
+que hay más contenido detrás.
+
+<Example name="modal/scrollable" />
+
+## Reglas
+
+- **Un modal a la vez.** Nunca un modal que abre otro.
+- **Acción principal a la derecha**, con verbo + objeto ("Cambiar comisión"),
+  nunca "OK" ni "Sí". La secundaria es literalmente **"Cancelar"**.
+- En acciones destructivas, el foco inicial va a Cancelar y el título es la
+  pregunta completa: "¿Dar de baja Cálculo I?".
+- **Siempre se puede salir**: ✕, <kbd>Esc</kbd>, clic afuera o Cancelar. Solo
+  bloqueá el cierre si se perderían datos.
+- El título dice de qué se trata; no repitas "Atención" o "Confirmar".
+- En mobile ocupa casi todo el ancho; si el contenido no entra cómodo, es una página.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Ancho máx. | Para qué |
+| --- | --- | --- |
+| `sm` | 400 | Confirmaciones. |
+| `md` | 480 | El default: diálogos y formularios cortos. |
+| `lg` | 560 | Contenido largo, media, onboarding. |
+
+| Parte | Medida |
+| --- | --- |
+| Superficie | `radius-2xl` 16 · sin padding propio · alto máx. 100% − 32 |
+| Header | padding 24 (arriba y lados) · título Text lg / Semibold · subtítulo Text sm |
+| Icono destacado | círculo 48 · glifo 24 |
+| Cerrar | círculo 28 a 16 del borde |
+| Body | padding 24 × 16 · Text sm |
+| Footer | padding 24 (abajo y lados) · gap `spacing-xl` 12 |
+| Media | 16:9 a sangre |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Scrim", property: "Negro a opacity-scrim (60%)", default: "—" },
+  { part: "Superficie", property: "Fondo", default: "bg/elevated" },
+  { part: "Superficie", property: "Sombra", default: "Elevation/xl" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Subtítulo y cuerpo", property: "Color", default: "text/muted" },
+  { part: "Icono destacado", property: "Fondo", default: "primary/subtle" },
+  { part: "Icono destacado", property: "Glifo", default: "primary/accent" },
+  { part: "Cerrar", property: "Icono → hover", default: "icon/subtle" },
+  { part: "Divisor del footer", property: "Borde", default: "border/default" },
+]} />
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Modal › Size", values: "sm · md · lg", code: "size" },
+  { figma: "Modal › Type", values: "Dialog · Confirm · Scrollable · Form · Code · Survey · Onboarding · Celebration", code: "—", note: "Recetas: se arman componiendo header, body y footer." },
+  { figma: ".Modal header › Type", values: "Plain · Icon left · Icon center · Illustration · Media · Banner", code: "icon · align · media" },
+  { figma: "Title · Subtitle · Show close", values: "Texto · on/off", code: "title · subtitle · closable" },
+  { figma: ".Modal footer › Layout", values: "Right · Full · Split · Stacked · Carousel", code: "layout", note: "Carousel (puntos de paso) todavía no está en código." },
+  { figma: "Divider", values: "on/off", code: "divider" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="modal" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="modal" />
+
+
+## Uso
+
+```tsx
+<Modal trigger={<Button>Abrir</Button>}>
+  <ModalHeader title="Cambiar de comisión" />
+  <ModalBody>…</ModalBody>
+  <ModalFooter>
+    <ModalClose><Button variant="stroke">Cancelar</Button></ModalClose>
+    <Button onClick={save}>Cambiar comisión</Button>
+  </ModalFooter>
+</Modal>
+```
+
+Para abrirlo desde código, controlalo: `<Modal open={open} onOpenChange={setOpen}>`.
+
+## Props
+
+Sobre [Base UI Dialog](https://base-ui.com/react/components/dialog).
+
+<PropsTable
+  rows={[
+    { name: "Modal · trigger", type: "ReactElement", description: "El botón que lo abre. Opcional si es controlado." },
+    { name: "Modal · size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Ancho máximo 400 / 480 / 560." },
+    { name: "Modal · open / onOpenChange", type: "boolean · (open) => void", description: "Modo controlado." },
+    { name: "ModalHeader · title", type: "ReactNode", description: "Requerido. Es el nombre accesible del diálogo." },
+    { name: "ModalHeader · subtitle", type: "ReactNode", description: "Se anuncia como descripción." },
+    { name: "ModalHeader · icon · align", type: 'ReactNode · "left" | "center"', description: "Icono destacado y alineación." },
+    { name: "ModalHeader · media", type: "ReactNode", description: "Imagen a sangre, arriba." },
+    { name: "ModalHeader · closable", type: "boolean", default: "true", description: "Muestra la ✕." },
+    { name: "ModalFooter · layout", type: '"right" | "full" | "split" | "stacked"', default: '"right"', description: "Disposición de las acciones." },
+    { name: "ModalFooter · divider", type: "boolean", default: "false", description: "Línea superior, para cuerpos que scrollean." },
+    { name: "ModalClose", type: "—", description: "Envuelve un Button para que cierre el modal." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Esc"], action: "Cierra el modal." },
+  { keys: ["Tab"], action: "Recorre solo los elementos del modal: el foco no se escapa a la página." },
+  { keys: ["Shift", "Tab"], action: "Lo mismo, hacia atrás." },
+]} />
+
+## Qué viene resuelto
+
+- `role="dialog"` con el título como nombre y el subtítulo como descripción.
+- **Foco atrapado** adentro; al cerrar vuelve al botón que lo abrió.
+- El resto de la página queda inerte y sin scroll.
+- Clic en el scrim cierra. La ✕ tiene nombre accesible.
+- Sin animación con `prefers-reduced-motion`.
+
+## Qué tenés que cuidar vos
+
+- El **foco inicial** cae en el primer elemento enfocable. En confirmaciones
+  destructivas, que ese sea Cancelar (ponelo primero en el footer).
+- No abras un modal sin que la persona lo pida (al cargar la página, por tiempo).
+- Si ocultás la ✕, dejá siempre un Cancelar visible.
+
+</DocTab>
+</DocTabs>

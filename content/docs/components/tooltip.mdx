@@ -1,0 +1,133 @@
+---
+title: Tooltip
+description: Una etiqueta breve que aparece al pasar el mouse o enfocar un elemento.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=197-874
+source: registry/ds/tooltip.tsx
+---
+
+<Example name="tooltip/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Un tooltip es **ayuda extra**: la interfaz tiene que funcionar sin él. No
+existe en pantallas táctiles, así que nada esencial puede vivir ahí.
+
+| Usá Tooltip para… | Usá otra cosa para… |
+| --- | --- |
+| Nombrar un botón de solo icono. | Instrucciones necesarias → texto visible o `hint`. |
+| Mostrar el valor completo de algo truncado. | Contenido con links o botones → **Popover**. |
+| Aclarar un atajo de teclado. | Errores → `error` del campo o **Alert**. |
+
+## Posición
+
+Arriba por defecto. Si no entra, se voltea solo al lado opuesto.
+
+<Example name="tooltip/sides" />
+
+## Contenido
+
+- **Corto**: una a cinco palabras en el título. Sin punto final.
+- La descripción, una oración como mucho.
+- No repitas lo que ya dice el elemento: un botón "Guardar" no necesita un
+  tooltip "Guardar".
+- Nada interactivo adentro.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Parte | Medida |
+| --- | --- |
+| Burbuja | padding 8 × 12 · `radius-md` 8 · ancho máx. 280 |
+| Título / descripción | Text xs / Semibold · Text xs / Regular |
+| Flecha | 12 × 6 |
+| Separación del disparador | 8 (6 sin flecha) |
+| Espera | 400 ms en hover · inmediato en foco |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Burbuja y flecha", property: "Fondo", default: "bg/inverse" },
+  { part: "Título", property: "Color", default: "text/inverse" },
+  { part: "Burbuja", property: "Sombra", default: "Elevation/lg" },
+]} />
+
+Usa los roles **inverse**: oscuro en tema claro, claro en tema oscuro, sin
+ninguna condición.
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Arrow", values: "None · Top/Bottom × Left/Center/Right · Left · Right", code: "side · align · arrow", note: "En Figma se nombra dónde está la flecha; en código, de qué lado del disparador va el tooltip." },
+  { figma: "Title tooltip", values: "Texto", code: "content" },
+  { figma: "Description", values: "on/off + texto", code: "description" },
+  { figma: "Help icon", values: "on/off", code: "—", note: "En código el disparador es cualquier elemento." },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="tooltip" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="tooltip" />
+
+
+## Uso
+
+Envolvé la app (o una zona) en `TooltipProvider`: al pasar de un tooltip a
+otro, el segundo abre sin espera.
+
+```tsx
+<Tooltip content="Buscar materias">
+  <Button iconOnly={<Search />} aria-label="Buscar materias" />
+</Tooltip>
+```
+
+## Props
+
+Sobre [Base UI Tooltip](https://base-ui.com/react/components/tooltip).
+
+<PropsTable
+  rows={[
+    { name: "content", type: "ReactNode", description: "Texto principal. Requerido." },
+    { name: "description", type: "ReactNode", description: "Segunda línea opcional." },
+    { name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"top"', description: "Lado preferido; se voltea si no entra." },
+    { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alineación sobre ese lado." },
+    { name: "arrow", type: "boolean", default: "true", description: "Muestra la flecha." },
+    { name: "delay", type: "number", default: "400", description: "ms antes de abrir en hover." },
+    { name: "children", type: "ReactElement", description: "Un solo elemento enfocable: el disparador." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Qué viene resuelto
+
+- Abre en **hover y en foco de teclado**; cierra con <kbd>Esc</kbd>, al salir
+  o al perder el foco.
+- El mouse puede pasar del disparador a la burbuja sin que se cierre (WCAG 1.4.13).
+- Se reubica si no entra en pantalla.
+
+## Qué tenés que cuidar vos
+
+- **El tooltip no es el nombre accesible.** Un botón de solo icono necesita
+  su `aria-label` igual, con el mismo texto.
+- El disparador tiene que ser **enfocable**: un botón o un link, nunca un
+  `<div>` ni un icono suelto.
+- No pongas tooltips en elementos deshabilitados: no reciben foco ni hover.
+  Explicá el motivo con texto visible.
+
+</DocTab>
+</DocTabs>

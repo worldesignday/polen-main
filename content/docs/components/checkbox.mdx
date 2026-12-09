@@ -1,0 +1,190 @@
+---
+title: Checkbox
+description: Marca una o varias opciones independientes. Tres tamaños, estado indeterminado y texto de apoyo.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1292-10380
+source: registry/ds/checkbox.tsx
+---
+
+<Example name="checkbox/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Cada checkbox es una decisión **independiente**: marcar uno no afecta a los
+demás. Se confirma después, con un botón.
+
+| Usá Checkbox para… | Usá otra cosa para… |
+| --- | --- |
+| Elegir varias opciones de una lista. | Elegir **una sola** de varias → **Radio**. |
+| Aceptar términos, consentir algo. | Prender algo con efecto **inmediato** → **Switch**. |
+| Seleccionar filas de una tabla. | Más de ~7 opciones → **Multi-select**. |
+
+## Anatomía
+
+<Anatomy
+  name="checkbox/anatomy"
+  parts={[
+    { name: "Control", description: "La caja. Es lo único que cambia de estado visual.", x: 31, y: 39 },
+    { name: "Label", description: "Qué se está aceptando o eligiendo. También es clickeable.", x: 50, y: 39 },
+    { name: "Texto de apoyo", description: "Opcional. Aclara consecuencias o condiciones.", x: 52, y: 61, side: "bottom" },
+  ]}
+/>
+
+## Estados
+
+El modelo es el mismo que en Figma: **Checked** (qué dice la caja) ×
+**State** (cómo se está interactuando).
+
+<Example name="checkbox/states" />
+
+**Indeterminado** no es un tercer valor que la persona elige: es un resumen.
+Aparece en un checkbox padre cuando *algunos* de sus hijos están marcados.
+
+<Example name="checkbox/group" />
+
+## Con texto de apoyo
+
+<Example name="checkbox/supporting" />
+
+## Tamaños
+
+<Example name="checkbox/sizes" />
+
+`md` es el default. `sm` para tablas y UI densa; `lg` para mobile y
+formularios con pocas opciones. Dentro de un mismo grupo, un solo tamaño.
+
+## Contenido
+
+- El label describe lo que pasa **al marcarlo**, en positivo.
+- Sin punto final. Mayúscula solo al inicio.
+- Si necesitás explicar una consecuencia, va en el texto de apoyo, no en el label.
+- Listas verticales: se escanean mejor que en fila.
+
+<DoDont>
+  <Do example="checkbox/do-positive">
+    En positivo: marcado significa "sí, quiero esto".
+  </Do>
+  <Dont example="checkbox/dont-negative">
+    Doble negación: nadie sabe qué pasa al marcarlo.
+  </Dont>
+</DoDont>
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Caja | Glifo | Label | Apoyo | Gap |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | 16 | 12 | Text sm / Medium | Text sm / Regular | `spacing-md` 8 |
+| `md` | 20 | 14 | Text md / Medium | Text sm / Regular | `spacing-md` 8 |
+| `lg` | 24 | 16 | Text md / Medium | Text sm / Regular | `spacing-md` 8 |
+
+Radio de la caja: `radius-sm` (6). Borde: `border-sm` (1). El área clickeable
+es toda la fila (control + textos), no solo la caja.
+
+## Tokens por estado
+
+<TokenUsage rows={[
+  { part: "Caja sin marcar", property: "Fondo", default: "bg/elevated", hover: "bg/elevated", pressed: "bg/elevated" },
+  { part: "Caja sin marcar", property: "Borde", default: "border/default", hover: "border/strong", pressed: "border/strong" },
+  { part: "Caja marcada", property: "Fondo", default: "primary/solid", hover: "primary/solid-hover", pressed: "primary/solid-active" },
+  { part: "Check / guion", property: "Color", default: "primary/on-solid", hover: "primary/on-solid", pressed: "primary/on-solid" },
+]} />
+
+<TokenUsage states={false} rows={[
+  { part: "Foco", property: "Anillo 2 px", default: "focus/ring" },
+  { part: "Deshabilitado", property: "Fondo", default: "bg/subtle" },
+  { part: "Deshabilitado", property: "Borde", default: "border/subtle" },
+  { part: "Deshabilitado", property: "Check y textos", default: "text/disabled" },
+  { part: "Label", property: "Color", default: "text/default" },
+  { part: "Texto de apoyo", property: "Color", default: "text/muted" },
+]} />
+
+## En Figma
+
+Dos componentes: **Checkbox** (solo la caja, para tablas o composiciones) y
+**Checkbox item** (caja + textos). En código es uno solo: si pasás `label`, es
+el item.
+
+<FigmaProps rows={[
+  { figma: "Size", values: "sm · md · lg", code: "size" },
+  { figma: "Checked", values: "Unchecked · Checked · Indeterminate", code: "checked / indeterminate" },
+  { figma: "State", values: "Default · Hover · Focus · Pressed · Disabled", code: "disabled", note: "El resto de los estados son automáticos." },
+  { figma: "Label", values: "Texto", code: "label" },
+  { figma: "Supporting · Show supporting", values: "Texto · on/off", code: "supporting", note: "En código, pasar el texto lo muestra." },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="checkbox" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="checkbox" />
+
+
+## Ejemplos
+
+### Controlado, con padre indeterminado
+
+<Example name="checkbox/group" />
+
+### Con texto de apoyo
+
+<Example name="checkbox/supporting" />
+
+## Props
+
+Construido sobre [Base UI Checkbox](https://base-ui.com/react/components/checkbox):
+acepta todas sus props (`name`, `value`, `required`, `inputRef`…) y participa
+de formularios nativos con un `<input>` oculto.
+
+<PropsTable
+  rows={[
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Caja de 16 / 20 / 24 px." },
+    { name: "label", type: "ReactNode", description: "Texto del item. Sin label el control necesita aria-label." },
+    { name: "supporting", type: "ReactNode", description: "Línea de apoyo bajo el label." },
+    { name: "checked", type: "boolean", description: "Valor controlado." },
+    { name: "defaultChecked", type: "boolean", default: "false", description: "Valor inicial, no controlado." },
+    { name: "indeterminate", type: "boolean", default: "false", description: "Estado mixto: muestra un guion y se anuncia como 'mixed'." },
+    { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Se llama al cambiar." },
+    { name: "disabled", type: "boolean", default: "false", description: "Bloquea la interacción y atenúa control y textos." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Tab"], action: "Mueve el foco al checkbox." },
+  { keys: ["Espacio"], action: "Marca o desmarca." },
+]} />
+
+## Qué viene resuelto
+
+- `role="checkbox"` con `aria-checked` en `true`, `false` o `mixed`.
+- Label asociado: hacer clic en el texto marca la caja.
+- Un `<input type="checkbox">` oculto lo hace funcionar en formularios nativos.
+- Focus ring visible solo con teclado.
+- El área interactiva es la fila completa, así que supera los 24 px mínimos
+  aun con la caja `sm` de 16.
+
+## Qué tenés que cuidar vos
+
+- Sin `label`, pasá `aria-label` (por ejemplo, en la celda de una tabla).
+- Agrupá checkboxes relacionados en un `<fieldset>` con su `<legend>`.
+- El error de validación va en texto, cerca del grupo — no solo en color.
+
+</DocTab>
+</DocTabs>

@@ -1,0 +1,104 @@
+---
+title: Slider
+description: Elige un valor o un rango dentro de una escala, cuando la relación importa más que el número exacto.
+status: beta
+source: registry/ds/slider.tsx
+---
+
+<Example name="slider/basic" />
+
+<Callout type="info" title="Nació en código">
+  Ya está en 🌻 FDS Components (página propia, construido con el spec de esta
+  página). El texto queda en Inter hasta aplicar PP Neue Montreal.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Para valores donde **ver la posición** ayuda más que escribir: volumen,
+presupuesto, un filtro de precio. Si la persona tiene un número exacto en la
+cabeza, es un [Number field](/docs/components/number-field).
+
+- Mostrá siempre el valor (`showValue`) con su unidad.
+- Pasos sensatos: 5.000 en montos, 1 en porcentajes. Un paso muy fino vuelve
+  imposible acertar.
+- Rango con dos thumbs para "entre X e Y".
+- Si el cambio dispara algo costoso (un fetch), usá `onValueCommitted`.
+
+## Con campo numérico
+
+Un valor, dos controles: el slider para explorar y un
+[Number field](/docs/components/number-field) para escribir el número exacto.
+Los dos leen y escriben el mismo estado.
+
+<Example name="slider/controlled" />
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Parte | Medida |
+| --- | --- |
+| Pista | alto 6 · `radius-full` · ancho 100 % |
+| Thumb | 20 · borde 2 |
+| Área de agarre | 36 de alto (padding vertical 8) |
+| Label / valor | Text sm / Medium · Text sm |
+
+<TokenUsage states={false} rows={[
+  { part: "Pista", property: "Fondo", default: "bg/surface" },
+  { part: "Relleno", property: "Fondo", default: "primary/solid" },
+  { part: "Thumb", property: "Fondo", default: "bg/elevated" },
+  { part: "Thumb", property: "Borde → arrastrando", default: "primary/accent" },
+  { part: "Thumb", property: "Sombra", default: "Elevation/sm" },
+  { part: "Foco", property: "Anillo 2 px, separado 2 px", default: "focus/ring" },
+  { part: "Deshabilitado", property: "Todo", default: "opacity-disabled" },
+]} />
+
+</DocTab>
+<DocTab>
+
+## Instalación
+
+<Install name="slider" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="slider" />
+
+
+## Props
+
+Sobre [Base UI Slider](https://base-ui.com/react/components/slider).
+
+<PropsTable
+  rows={[
+    { name: "value / defaultValue", type: "number | number[]", default: "0", description: "Un número, o [min, max] para rango." },
+    { name: "onValueChange", type: "(value) => void", description: "En cada movimiento." },
+    { name: "onValueCommitted", type: "(value) => void", description: "Al soltar." },
+    { name: "min · max · step", type: "number", default: "0 · 100 · 1", description: "Escala y paso." },
+    { name: "label · showValue · format", type: "ReactNode · boolean · (v) => string", description: "Label visible, valor a la derecha y cómo escribirlo." },
+    { name: "disabled · name · aria-label", type: "—", description: "Como en el resto." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+<KeyboardTable rows={[
+  { keys: ["←", "→"], action: "Un paso." },
+  { keys: ["PageUp", "PageDown"], action: "Diez pasos." },
+  { keys: ["Home", "End"], action: "Mínimo / máximo." },
+]} />
+
+- Cada thumb es un `role="slider"` con `aria-valuenow/min/max` y el valor
+  formateado como `aria-valuetext`; en rango se llaman "Mínimo" y "Máximo".
+- El thumb mide 20 pero el área de agarre vertical es 36: cumple el target mínimo.
+- El valor nunca se comunica solo con la posición: `showValue`.
+
+</DocTab>
+</DocTabs>

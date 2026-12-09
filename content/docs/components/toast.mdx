@@ -1,0 +1,176 @@
+---
+title: Toast
+description: Confirmación breve y transitoria de algo que la persona acaba de hacer.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1274-1988
+source: registry/ds/toast.tsx
+---
+
+<Example name="toast/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Un toast **confirma**: "guardado", "copiado", "enviado". Desaparece solo, así
+que nunca puede llevar información que la persona necesite después.
+
+| Usá Toast para… | Usá otra cosa para… |
+| --- | --- |
+| Confirmar una acción que ya terminó. | Errores que hay que leer y resolver → **Alert**. |
+| Ofrecer deshacer ("Mensaje archivado · Deshacer"). | Errores de un campo → `error` del **Input**. |
+| Avisos de fondo que no bloquean. | Decisiones ("¿Seguro?") → **Modal**. |
+
+## Siguiendo una promesa
+
+`toast.promise()` muestra "cargando" (con spinner, sin cierre automático) y
+se convierte en éxito o error con lo que devuelva la promesa. Un solo toast,
+no tres.
+
+<Example name="toast/promise" />
+
+## Apilado, persistente y prioridad
+
+Se apilan de a tres y los demás esperan su turno. `timeout: 0` deja el toast
+hasta que lo cierren: para acciones con **Deshacer**. Los `danger` interrumpen
+al lector de pantalla; el resto, no.
+
+<Example name="toast/stack" />
+
+## Reglas
+
+- **Una línea de título**; descripción solo si suma.
+- **Máximo una acción**, y que no sea la única forma de hacerla.
+- 5 segundos por defecto. Con acción o texto largo, dale más (`timeout`).
+- Se apilan hasta 3; los más viejos se ocultan. Si estás disparando muchos,
+  agrupá ("3 archivos subidos").
+- Un error puede ir en toast **solo** si es recuperable y no pierde datos.
+  Si no, Alert.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Parte | Medida |
+| --- | --- |
+| Card | 380 de ancho (100% − 32 en mobile) · padding `spacing-2xl` 16 · `radius-lg` 10 |
+| Posición | Abajo a la derecha, a 24 del borde (16 en mobile) |
+| Icono | 20 · gap 12 con el texto |
+| Título / descripción | Text sm / Medium · Text sm |
+| Apilado | 12 de separación; los de atrás asoman 12 y escalan −10% |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Card", property: "Fondo", default: "bg/elevated" },
+  { part: "Card", property: "Borde", default: "border/default" },
+  { part: "Card", property: "Sombra", default: "Elevation/lg" },
+  { part: "Icono", property: "Color, por rol", default: "success/accent" },
+  { part: "Título", property: "Color", default: "text/default" },
+  { part: "Descripción", property: "Color", default: "text/muted" },
+  { part: "Acción", property: "Color", default: "primary/accent" },
+  { part: "Cerrar", property: "Icono", default: "icon/subtle" },
+]} />
+
+El toast es **siempre una card neutra**: el color vive solo en el icono. Así
+no compite con la página ni depende del color para entenderse.
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Color", values: "Neutral · Info · Success · Warning · Error", code: "color" },
+  { figma: "Title · Description", values: "Texto", code: "title · description" },
+  { figma: "Action label · Show action", values: "Texto · on/off", code: "action" },
+  { figma: "Dismissible", values: "on/off", code: "—", note: "En código siempre se puede cerrar." },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="toast" />
+
+
+## Configuración
+
+El provider va **una vez**, en el layout raíz:
+
+```tsx
+import { ToastProvider } from "@/components/ds/toast";
+
+export default function Layout({ children }) {
+  return <ToastProvider>{children}</ToastProvider>;
+}
+```
+
+Y desde cualquier componente cliente:
+
+```tsx
+const toast = useToast();
+
+toast({ color: "success", title: "Cambios guardados" });
+```
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="toast" />
+
+
+## Opciones de `toast()`
+
+<PropsTable
+  rows={[
+    { name: "title", type: "string", description: "Requerido. Qué pasó." },
+    { name: "description", type: "string", description: "Detalle opcional." },
+    { name: "color", type: '"neutral" | "info" | "success" | "warning" | "danger"', default: '"neutral"', description: "Define el icono." },
+    { name: "timeout", type: "number", default: "5000", description: "ms hasta cerrarse. 0 = no se cierra solo." },
+    { name: "action", type: "{ label, onClick }", description: "Una acción, tipo Deshacer o Reintentar." },
+  ]}
+/>
+
+`ToastProvider` acepta `timeout` (default global) y `limit` (cuántos se ven a
+la vez, 3). Sobre [Base UI Toast](https://base-ui.com/react/components/toast).
+
+## `toast.promise()`
+
+Para una operación asíncrona, un solo toast que cambia de estado:
+
+```tsx
+toast.promise(guardar(), {
+  loading: "Guardando cambios…",
+  success: (data) => ({ title: "Cambios guardados", description: `Se actualizaron ${data}.` }),
+  error: { title: "No se pudo guardar", action: { label: "Reintentar", onClick: retry } },
+});
+```
+
+Cada estado acepta un string (el título), las mismas opciones de `toast()`, o
+una función que las arma con el resultado o el error. Devuelve la promesa
+original, así podés encadenar `.then()`; si rechaza, no hace falta un `catch`
+solo para el toast.
+
+
+</DocTab>
+<DocTab>
+
+## Qué viene resuelto
+
+- Se anuncia a lectores de pantalla sin mover el foco. Los `danger` se
+  anuncian con prioridad alta; el resto espera su turno.
+- **Se pausa** al pasar el mouse o al enfocarlo: nadie pierde un mensaje por
+  leer despacio.
+- <kbd>F6</kbd> lleva el foco a la pila de toasts; <kbd>Esc</kbd> la cierra.
+- Se descarta deslizando hacia abajo o a la derecha.
+- Sin animación de entrada con `prefers-reduced-motion`.
+
+## Qué tenés que cuidar vos
+
+- **Nunca pongas en un toast lo único que prueba que algo pasó.** El estado
+  tiene que verse también en la página.
+- Si lleva acción, subí el `timeout`: 5 segundos no alcanzan para leer y decidir.
+
+</DocTab>
+</DocTabs>
