@@ -87,7 +87,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section id="capas" eyebrow="El sistema" title="Un sistema por capas" text="Dos minutos para entender cómo está organizado Polen: de lo innegociable a lo listo para usar.">
+      <Section id="capas" eyebrow="El sistema" title="Un sistema por capas" text="Un minuto y medio para entender cómo está organizado Polen: de lo innegociable a lo listo para usar.">
         <LayersVideo />
       </Section>
 

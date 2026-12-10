@@ -12,15 +12,46 @@ gsap.registerPlugin(useGSAP);
 
 /**
  * Video «Polen, un sistema por capas» (guion, versión 1), animado en código.
- * Dura 2:00. La narración (voz Clara, Lift) son 11 audios, uno por bloque del
+ * Dura lo que dura la narración (≈1:25). La narración (voz Clara, Lift) son 11 audios, uno por bloque del
  * guion, en /public/video/capas: cada uno arranca con su escena aunque se
  * adelante o retroceda. También va como subtítulos y como transcripción. El fotograma inicial (póster) muestra la pirámide completa,
  * así la sección comunica aunque nadie le dé play.
  */
 
-const DURATION = 120;
+/** Narración (guion v1): texto y duración del audio de cada bloque, en segundos */
+const narration = [
+  { clip: 4.93, text: "¿Dónde está el logo en alta? ¿Puedo cambiarle el color? ¿Esta pieza lleva Vigilada?" },
+  { clip: 6.11, text: "Las respuestas estaban repartidas en correos, carpetas y versiones que ya no sirven." },
+  { clip: 7.66, text: "Por eso nace Polen: el ecosistema de marca de la Universidad El Bosque. Un solo lugar, organizado por capas." },
+  { clip: 7.89, text: "En la base está la identidad: el logotipo, el color y los sellos obligatorios. Es innegociable: no cambia según la pieza." },
+  { clip: 7.83, text: "Encima, las especialidades: cómo se aplica la marca en lo gráfico, lo editorial, lo audiovisual y lo digital." },
+  { clip: 6.51, text: "Cuando una regla no alcanza, están los criterios: casos reales y un camino claro para pedir una excepción." },
+  { clip: 6.7, text: "La capa de IA define el uso ético de la inteligencia artificial y traerá herramientas para revisar piezas." },
+  { clip: 4.91, text: "Y arriba, lo listo para usar: plantillas y pantallas que se irán sumando." },
+  { clip: 8.34, text: "Atravesando todo, la gobernanza: quién decide y qué cambió. Y un semáforo indica cuánto se puede adaptar cada capa." },
+  { clip: 7.73, text: "Cada perfil entra por su puerta: quien necesita una pieza hoy va a recursos; quien pregunta por el logo, a identidad." },
+  { clip: 3.88, text: "Polen: una sola fuente de marca para toda la comunidad." },
+];
+
+/** La voz entra un instante después del corte de escena */
+const AUDIO_DELAY = 0.3;
+/** Respiro entre el final de una frase y la escena siguiente */
+const BREATH = 0.8;
+/** El cierre se sostiene un poco más */
+const END_HOLD = 2;
+
+/** Cada escena dura lo que su voz: sin silencios largos */
+const captions = narration.reduce<{ start: number; end: number; text: string }[]>((acc, n, i) => {
+  const start = acc.length ? acc[acc.length - 1].end : 0;
+  const tail = i === narration.length - 1 ? END_HOLD : BREATH;
+  acc.push({ start, end: +(start + AUDIO_DELAY + n.clip + tail).toFixed(2), text: n.text });
+  return acc;
+}, []);
+/** Inicio de cada escena */
+const S = captions.map((cap) => cap.start);
+const DURATION = captions[captions.length - 1].end;
 /** Segundo que se muestra antes de reproducir: pirámide completa + semáforo */
-const POSTER_TIME = 96;
+const POSTER_TIME = S[8] + 7;
 
 /** Colores fijos (rampas light): el video se ve igual en modo claro y oscuro */
 const c = (ramp: string, step: number) => {
@@ -36,20 +67,6 @@ const semaforo: Record<Exclude<Flexibility, "transversal">, string> = {
   exploratorio: c("Success", 9),
 };
 
-/** Narración (guion v1) — se muestra como subtítulo y como transcripción */
-const captions = [
-  { start: 0, end: 8, text: "¿Dónde está el logo en alta? ¿Puedo cambiarle el color? ¿Esta pieza lleva Vigilada?" },
-  { start: 8, end: 18, text: "Las respuestas estaban repartidas en correos, carpetas y versiones que ya no sirven." },
-  { start: 18, end: 28, text: "Por eso nace Polen: el ecosistema de marca de la Universidad El Bosque. Un solo lugar, organizado por capas." },
-  { start: 28, end: 43, text: "En la base está la identidad: el logotipo, el color y los sellos obligatorios. Es innegociable: no cambia según la pieza." },
-  { start: 43, end: 55, text: "Encima, las especialidades: cómo se aplica la marca en lo gráfico, lo editorial, lo audiovisual y lo digital." },
-  { start: 55, end: 66, text: "Cuando una regla no alcanza, están los criterios: casos reales y un camino claro para pedir una excepción." },
-  { start: 66, end: 76, text: "La capa de IA define el uso ético de la inteligencia artificial y traerá herramientas para revisar piezas." },
-  { start: 76, end: 85, text: "Y arriba, lo listo para usar: plantillas y pantallas que se irán sumando." },
-  { start: 85, end: 97, text: "Atravesando todo, la gobernanza: quién decide y qué cambió. Y un semáforo indica cuánto se puede adaptar cada capa." },
-  { start: 97, end: 110, text: "Cada perfil entra por su puerta: quien necesita una pieza hoy va a recursos; quien pregunta por el logo, a identidad." },
-  { start: 110, end: 120, text: "Polen: una sola fuente de marca para toda la comunidad." },
-];
 
 const questions = ["¿Dónde está el logo en alta?", "¿Puedo cambiarle el color?", "¿Esta pieza lleva Vigilada?"];
 const files = [
@@ -84,9 +101,8 @@ const profiles = [
   { side: "right", y: 30, who: "Equipo CDC", to: "Criterios", target: 2 },
 ] as const;
 
-/** Un audio por bloque de narración; entra un instante después del corte de escena */
+/** Un audio por bloque de narración */
 const audioSrc = (i: number) => `/video/capas/${String(i + 1).padStart(2, "0")}.m4a`;
-const AUDIO_DELAY = 0.3;
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -235,40 +251,39 @@ export function LayersVideo() {
       gsap.set("[data-v]", { autoAlpha: 0 });
       gsap.set("[data-v='scan']", { autoAlpha: 1, x: 0 });
 
-      // 0:00 — preguntas que se apilan
+      // Escena 1 — preguntas que se apilan, al ritmo de la voz
       gsap.utils.toArray<HTMLElement>("[data-v='q']").forEach((el, i) => {
-        t.fromTo(el, mv({ autoAlpha: 0, y: 24 }), mv({ autoAlpha: 1, y: 0 }), 0.4 + i * 2.4);
+        t.fromTo(el, mv({ autoAlpha: 0, y: 24 }), mv({ autoAlpha: 1, y: 0 }), S[0] + 0.3 + i * 1.6);
       });
-      // 0:08 — las preguntas se vuelven archivos dispersos
-      t.to("[data-v='q']", mv({ autoAlpha: 0, y: -16, stagger: 0.1 }), 8);
+      // Escena 2 — las preguntas se vuelven archivos dispersos
+      t.to("[data-v='q']", mv({ autoAlpha: 0, y: -16, stagger: 0.1 }), S[1]);
       gsap.utils.toArray<HTMLElement>("[data-v='file']").forEach((el, i) => {
-        t.fromTo(el, mv({ autoAlpha: 0, scale: 0.6 }), mv({ autoAlpha: 1, scale: 1, ease: "back.out(1.6)" }), 8.4 + i * 0.9);
+        t.fromTo(el, mv({ autoAlpha: 0, scale: 0.6 }), mv({ autoAlpha: 1, scale: 1, ease: "back.out(1.6)" }), S[1] + 0.4 + i * 0.8);
       });
-      // 0:18 — todo converge en el logo y nace Polen
-      t.to("[data-v='file']", mv({ autoAlpha: 0, scale: 0.2, left: "45%", top: "35%", duration: 1.2, ease: "power2.in", stagger: 0.05 }), 18);
-      t.fromTo("[data-v='logo']", mv({ autoAlpha: 0, scale: 0.7 }), mv({ autoAlpha: 1, scale: 1, duration: 0.9 }), 19.4);
-      t.fromTo("[data-v='polen']", mv({ autoAlpha: 0, y: 20 }), mv({ autoAlpha: 1, y: 0 }), 21);
-      t.to(["[data-v='logo']", "[data-v='polen']"], mv({ autoAlpha: 0, y: -30, duration: 0.8 }), 27.2);
+      // Escena 3 — todo converge en el logo y nace Polen
+      t.to("[data-v='file']", mv({ autoAlpha: 0, scale: 0.2, left: "45%", top: "35%", duration: 1.2, ease: "power2.in", stagger: 0.05 }), S[2]);
+      t.fromTo("[data-v='logo']", mv({ autoAlpha: 0, scale: 0.7 }), mv({ autoAlpha: 1, scale: 1, duration: 0.9 }), S[2] + 1.2);
+      t.fromTo("[data-v='polen']", mv({ autoAlpha: 0, y: 20 }), mv({ autoAlpha: 1, y: 0 }), S[2] + 2.4);
+      t.to(["[data-v='logo']", "[data-v='polen']"], mv({ autoAlpha: 0, y: -30, duration: 0.6 }), S[3] - 0.6);
 
-      // 0:28 → 1:25 — la pirámide se construye de abajo hacia arriba
-      const starts = [28, 43, 55, 66, 76];
-      starts.forEach((s, i) => {
+      // Escenas 4–8 — la pirámide se construye de abajo hacia arriba
+      S.slice(3, 8).forEach((s, i) => {
         t.fromTo(`[data-v='b${i}']`, mv({ autoAlpha: 0, y: -60 }), mv({ autoAlpha: 1, y: 0, duration: 0.8, ease: "bounce.out" }), s);
-        t.fromTo(`[data-v='tag${i}']`, mv({ autoAlpha: 0, scale: 0.6 }), mv({ autoAlpha: 1, scale: 1 }), s + 1.2);
-        t.fromTo(`[data-v='d${i}']`, mv({ autoAlpha: 0, y: 8 }), mv({ autoAlpha: 1, y: 0, stagger: 1.3 }), s + 2.2);
+        t.fromTo(`[data-v='tag${i}']`, mv({ autoAlpha: 0, scale: 0.6 }), mv({ autoAlpha: 1, scale: 1 }), s + 0.9);
+        t.fromTo(`[data-v='d${i}']`, mv({ autoAlpha: 0, y: 8 }), mv({ autoAlpha: 1, y: 0, stagger: 1 }), s + 1.6);
       });
-      t.fromTo("[data-v='soon']", { autoAlpha: 0 }, { autoAlpha: 1 }, 68);
+      t.fromTo("[data-v='soon']", { autoAlpha: 0 }, { autoAlpha: 1 }, S[6] + 2.4);
       // Barrido del verificador (IA)
-      t.fromTo("[data-v='scan']", { left: "0%" }, { left: "96%", duration: 1.6, ease: "none", repeat: 3, yoyo: true }, 69);
+      t.fromTo("[data-v='scan']", { left: "0%" }, { left: "96%", duration: 1.6, ease: "none", repeat: 1, yoyo: true }, S[6] + 2.8);
 
-      // 1:25 — gobernanza y semáforo
-      t.fromTo("[data-v='gov']", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 85.4);
-      t.fromTo("[data-v='light']", mv({ autoAlpha: 0, x: 20 }), mv({ autoAlpha: 1, x: 0, stagger: 0.8 }), 90);
+      // Escena 9 — gobernanza y semáforo
+      t.fromTo("[data-v='gov']", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, S[8] + 0.3);
+      t.fromTo("[data-v='light']", mv({ autoAlpha: 0, x: 20 }), mv({ autoAlpha: 1, x: 0, stagger: 0.7 }), S[8] + 4.4);
 
-      // 1:37 — perfiles; cada uno ilumina su capa
-      t.to("[data-v='light']", { autoAlpha: 0 }, 97);
+      // Escena 10 — perfiles; cada uno ilumina su capa
+      t.to("[data-v='light']", { autoAlpha: 0 }, S[9]);
       profiles.forEach((p, i) => {
-        const at = 97.6 + i * 2.8;
+        const at = S[9] + 0.5 + i * 1.8;
         t.fromTo(`[data-v='p${i}']`, mv({ autoAlpha: 0, x: p.side === "left" ? -30 : 30 }), mv({ autoAlpha: 1, x: 0 }), at);
         t.fromTo(
           `[data-v='b${p.target}']`,
@@ -278,9 +293,9 @@ export function LayersVideo() {
         );
       });
 
-      // 1:50 — cierre
-      t.fromTo("[data-v='end']", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 110);
-      t.fromTo("[data-v='end-item']", mv({ autoAlpha: 0, y: 16 }), mv({ autoAlpha: 1, y: 0, stagger: 0.6 }), 110.6);
+      // Escena 11 — cierre
+      t.fromTo("[data-v='end']", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, S[10]);
+      t.fromTo("[data-v='end-item']", mv({ autoAlpha: 0, y: 16 }), mv({ autoAlpha: 1, y: 0, stagger: 0.5 }), S[10] + 0.5);
       t.set({}, {}, DURATION);
 
       t.seek(POSTER_TIME, false);
@@ -471,13 +486,13 @@ export function LayersVideo() {
             type="button"
             onClick={play}
             className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)]"
-            aria-label="Reproducir el video «Polen, un sistema por capas» (2 minutos, con narración y subtítulos)"
+            aria-label="Reproducir el video «Polen, un sistema por capas» (1 minuto y medio, con narración y subtítulos)"
           >
             <span className="flex items-center gap-3 rounded-full bg-white px-6 py-3 text-md font-semibold shadow-lg" style={{ color: INK }}>
               <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="currentColor">
                 <path d="M4 2.5v11l9-5.5z" />
               </svg>
-              Ver el sistema en 2 minutos
+              Ver el sistema en 90 segundos
             </span>
           </button>
         )}
