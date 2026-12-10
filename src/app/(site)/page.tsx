@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/site/hero";
-import { layers, flexibilityLabel, flexibilityClass } from "@/lib/layers";
+import { LayersVideo } from "@/components/site/layers-video";
 import { componentStatus } from "@/registry/status";
 
 /** Puertas por perfil: cada perfil entra por la capa que más usa */
@@ -69,10 +69,6 @@ function Section({ id, eyebrow, title, text, children }: { id: string; eyebrow: 
 }
 
 export default function Home() {
-  // La pirámide va de lo listo para usar (arriba, angosto) a lo innegociable (abajo, ancho)
-  const pyramid = layers.filter((l) => l.level > 0).sort((a, b) => b.level - a.level);
-  const transversal = layers.find((l) => l.level === 0)!;
-
   return (
     <main className="flex flex-1 flex-col">
       <Hero />
@@ -91,43 +87,8 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section id="capas" eyebrow="El sistema" title="Un sistema por capas" text="De lo listo para usar (arriba) a lo innegociable (abajo). Todo se apoya en la identidad.">
-        <ol className="flex flex-col items-center gap-2">
-          {pyramid.map((layer, i) => (
-            <li key={layer.id} className="w-full" style={{ maxWidth: `${56 + i * 11}%` }}>
-              <Link
-                href={layer.href}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-border bg-bg-elevated px-5 py-4 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
-              >
-                <span className="flex min-w-0 flex-col">
-                  <span className="font-semibold text-fg">
-                    {layer.level} · {layer.name}
-                  </span>
-                  <span className="text-sm text-fg-muted">{layer.summary}</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-2 text-xs">
-                  <span className={`rounded-md px-2 py-0.5 font-medium ${flexibilityClass[layer.flexibility]}`}>
-                    {flexibilityLabel[layer.flexibility]}
-                  </span>
-                  {!layer.ready && (
-                    <span className="rounded-md bg-surface px-2 py-0.5 font-medium text-fg-subtle">Próximamente</span>
-                  )}
-                </span>
-              </Link>
-            </li>
-          ))}
-          <li className="mt-2 w-full">
-            <Link
-              href={transversal.href}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-border-hover px-5 py-3 text-sm text-fg-muted transition-colors hover:text-fg"
-            >
-              <span>
-                <span className="font-medium text-fg">Transversal · {transversal.name}:</span> {transversal.summary}
-              </span>
-              <span aria-hidden>→</span>
-            </Link>
-          </li>
-        </ol>
+      <Section id="capas" eyebrow="El sistema" title="Un sistema por capas" text="Dos minutos para entender cómo está organizado Polen: de lo innegociable a lo listo para usar.">
+        <LayersVideo />
       </Section>
 
       <Section id="novedades" eyebrow="Novedades" title="Lo más reciente">
