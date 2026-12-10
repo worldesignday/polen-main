@@ -9,9 +9,9 @@ import { Button } from "@/registry/ds/button";
  * el texto del botón cumpla contraste AA (4.5:1) en claro y en oscuro.
  */
 
-type Ramp = "orange" | "blue" | "violet" | "pink";
+type Ramp = "orange" | "blue" | "violet" | "pink" | "green";
 
-function palette(ramp: Ramp, fg: "white" | "black"): CSSProperties {
+export function palette(ramp: Ramp, fg: "white" | "black"): CSSProperties {
   const v = (step: number) => `var(--${ramp}-${step})`;
   return {
     "--primary": v(9),
