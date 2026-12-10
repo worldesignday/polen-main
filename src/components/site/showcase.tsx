@@ -55,30 +55,30 @@ const sedes = [
 export function Showcase() {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Tile title="Button" href="/docs/components/button">
+      <Tile title="Button" href="/especialidades/digital/componentes/button">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button iconLeft={<Plus />}>Inscribirme</Button>
           <Button variant="stroke">Ver programa</Button>
           <Button variant="tonal" size="sm">Más</Button>
         </div>
       </Tile>
-      <Tile title="Input" href="/docs/components/input">
+      <Tile title="Input" href="/especialidades/digital/componentes/input">
         <div className="w-full max-w-64">
           <Input label="Correo institucional" placeholder="nombre@universidad.edu" />
         </div>
       </Tile>
-      <Tile title="Select" href="/docs/components/select">
+      <Tile title="Select" href="/especialidades/digital/componentes/select">
         <div className="w-full max-w-64">
           <Select label="Sede" options={sedes} defaultValue="c" />
         </div>
       </Tile>
-      <Tile title="Checkbox y Switch" href="/docs/components/checkbox">
+      <Tile title="Checkbox y Switch" href="/especialidades/digital/componentes/checkbox">
         <div className="flex flex-col gap-4">
           <Checkbox defaultChecked label="Recordar este dispositivo" />
           <Switch defaultChecked label="Notificaciones por correo" />
         </div>
       </Tile>
-      <Tile title="Tabs" href="/docs/components/tabs">
+      <Tile title="Tabs" href="/especialidades/digital/componentes/tabs">
         <Tabs defaultValue="g">
           <TabList aria-label="Ejemplo de tabs">
             <Tab value="g">General</Tab>
@@ -87,7 +87,7 @@ export function Showcase() {
           </TabList>
         </Tabs>
       </Tile>
-      <Tile title="Badge y Chip" href="/docs/components/badge">
+      <Tile title="Badge y Chip" href="/especialidades/digital/componentes/badge">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Badge variant="fill">Nuevo</Badge>
           <Badge>Beca 50%</Badge>
@@ -95,31 +95,31 @@ export function Showcase() {
           <Chip status="warning">Pendiente</Chip>
         </div>
       </Tile>
-      <Tile title="Alert" href="/docs/components/alert" span>
+      <Tile title="Alert" href="/especialidades/digital/componentes/alert" span>
         <div className="w-full max-w-md">
           <Alert color="success" size="sm" title="Inscripción confirmada">
             Ya podés ver tus materias en el calendario.
           </Alert>
         </div>
       </Tile>
-      <Tile title="Toggle group" href="/docs/components/toggle-group">
+      <Tile title="Toggle group" href="/especialidades/digital/componentes/toggle-group">
         <ToggleGroup aria-label="Período" defaultValue={["s"]}>
           <ToggleItem value="d">Día</ToggleItem>
           <ToggleItem value="s">Semana</ToggleItem>
           <ToggleItem value="m">Mes</ToggleItem>
         </ToggleGroup>
       </Tile>
-      <Tile title="Slider" href="/docs/components/slider">
+      <Tile title="Slider" href="/especialidades/digital/componentes/slider">
         <div className="w-full max-w-56">
           <Slider label="Cuota mensual" defaultValue={[20, 65]} showValue format={(v) => `${v}%`} />
         </div>
       </Tile>
-      <Tile title="Progress" href="/docs/components/progress">
+      <Tile title="Progress" href="/especialidades/digital/componentes/progress">
         <div className="w-full max-w-56">
           <Progress value={3} max={8} label="Pasos completados" showValue />
         </div>
       </Tile>
-      <Tile title="Avatar" href="/docs/components/avatar">
+      <Tile title="Avatar" href="/especialidades/digital/componentes/avatar">
         <AvatarGroup size="md" max={4} label="Docentes">
           <Avatar name="Julia Arce" />
           <Avatar name="Martín Ferro" />
@@ -128,15 +128,15 @@ export function Showcase() {
           <Avatar name="Ana Ríos" />
         </AvatarGroup>
       </Tile>
-      <Tile title="Pagination" href="/docs/components/pagination">
+      <Tile title="Pagination" href="/especialidades/digital/componentes/pagination">
         <ShowcasePagination />
       </Tile>
-      <Tile title="Stepper" href="/docs/components/stepper" span>
+      <Tile title="Stepper" href="/especialidades/digital/componentes/stepper" span>
         <div className="w-full max-w-lg">
           <Stepper size="sm" current={2} label="Inscripción" steps={[{ label: "Datos" }, { label: "Carrera" }, { label: "Documentación" }, { label: "Confirmación" }]} />
         </div>
       </Tile>
-      <Tile title="Accordion" href="/docs/components/accordion">
+      <Tile title="Accordion" href="/especialidades/digital/componentes/accordion">
         <div className="w-full max-w-64">
           <Accordion size="sm" accent={false} defaultValue={["1"]}>
             <AccordionItem value="1" title="¿Cuándo abren?">En febrero y julio.</AccordionItem>

@@ -1,0 +1,54 @@
+---
+title: Dashboard
+description: "Panel de inicio de una app: shell con Navbar y Sidebar, resumen en cards, tabla con pestañas y columna de eventos y avisos."
+status: beta
+source: registry/examples/templates/dashboard.tsx
+---
+
+<Template name="dashboard" height={860} />
+
+## Qué incluye
+
+- **Shell.** [Navbar](/especialidades/digital/componentes/navbar) con búsqueda, notificaciones y
+  [Menu](/especialidades/digital/componentes/menu) de cuenta; [Sidebar](/especialidades/digital/componentes/sidebar)
+  plegable desde 768 px y la misma navegación en el Drawer de ☰ por debajo.
+- [Breadcrumb](/especialidades/digital/componentes/breadcrumb), un `h1` y dos acciones: una
+  primaria y una `stroke`.
+- [Banner](/especialidades/digital/componentes/alert#banner) cerrable para el aviso de página.
+- Cuatro [Card](/especialidades/digital/componentes/card) de resumen; la de créditos lleva un
+  [Progress](/especialidades/digital/componentes/progress) con `aria-label`.
+- [Tabs](/especialidades/digital/componentes/tabs) con [Badge](/especialidades/digital/componentes/badge) de conteo:
+  una [Table](/especialidades/digital/componentes/table) `size="sm"` con
+  [Chip](/especialidades/digital/componentes/badge#chip--link) de estado, una lista de finales y
+  un [Empty state](/especialidades/digital/componentes/empty-state) en Pagos.
+- Columna lateral con eventos y dos [Alert](/especialidades/digital/componentes/alert) `size="sm"`
+  con acción. [Footer](/especialidades/digital/componentes/footer) `compact`.
+
+## Decisiones
+
+- **Una pantalla, una primaria.** "Inscribirme a un final" es la única
+  acción `fill`; descargar el analítico es `stroke` y los links de las cards
+  son [Link](/especialidades/digital/componentes/link) `standalone`.
+- **La tabla pierde columnas antes que legibilidad.** Próxima clase se oculta
+  bajo 640 px y Asistencia bajo 768 (`max-sm:hidden`, `max-md:hidden`);
+  Materia y Estado quedan siempre.
+- **El color del Progress sale de un umbral**, no del gusto: verde desde 75 %,
+  ámbar desde 65, rojo por debajo. Es el mismo criterio que el Chip de
+  estado.
+- **Pagos muestra el vacío como buena noticia**: "No tenés pagos pendientes",
+  con la próxima fecha y una acción secundaria.
+- **Avisos como Alert chicos**, no como cards: tienen rol de estado, se
+  anuncian solos y cada uno lleva su acción.
+
+## Cómo adaptarlo
+
+- Las listas (`materias`, `finales`, `eventos`) son el contrato con tu API:
+  mantené los campos y cambiá la fuente.
+- Si tu app no tiene Sidebar, sacá el `<Sidebar>` y pasá la navegación a
+  `NavbarNav`; el `NavbarMobile` queda igual.
+- Para más de 5 filas, pasá a la [Table](/especialidades/digital/componentes/table) con
+  paginación del [Listado](/recursos/pantallas-web/list).
+
+## Instalación
+
+<Install name="template-dashboard" />

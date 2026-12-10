@@ -33,7 +33,7 @@ export default {
     <CardDescription>${description}</CardDescription>
   </CardBody>
 </Card>
-// Receta "${type}": ver /docs/components/card${extras.length ? ` (${extras.join(", ")} se arman dentro del cuerpo)` : ""}`,
+// Receta "${type}": ver /especialidades/digital/componentes/card${extras.length ? ` (${extras.join(", ")} se arman dentro del cuerpo)` : ""}`,
   imports: ['import { Card, CardBody, CardDescription, CardIcon, CardMedia, CardTitle } from "@/components/ds/card"'],
   id: "card",
   metadata: { nestable: false },

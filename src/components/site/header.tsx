@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getNavItems } from "@/lib/nav";
+import { layers } from "@/lib/layers";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { CommandPalette } from "./command-palette";
@@ -15,31 +16,28 @@ export function Header() {
           <Link href="/" className="text-fg transition-opacity hover:opacity-70">
             <Logo className="h-5 w-auto" />
           </Link>
-          <nav aria-label="Principal" className="hidden items-center gap-6 text-sm text-fg-muted md:flex">
-            <Link href="/docs" className="transition-colors hover:text-fg">
-              Documentación
-            </Link>
-            <Link
-              href="/docs/foundations/color"
-              className="transition-colors hover:text-fg"
-            >
-              Fundamentos
-            </Link>
-            <Link
-              href="/docs/components/button"
-              className="transition-colors hover:text-fg"
-            >
-              Componentes
-            </Link>
-            <Link href="/docs/templates" className="transition-colors hover:text-fg">
-              Templates
-            </Link>
+          {/* Las 6 ramas de la arquitectura por capas, siempre completas */}
+          <nav aria-label="Principal" className="hidden items-center gap-5 text-sm text-fg-muted lg:flex">
+            {layers.map((layer) => (
+              <Link key={layer.id} href={layer.href} className="transition-colors hover:text-fg">
+                {layer.name}
+              </Link>
+            ))}
           </nav>
         </div>
         <div className="flex items-center gap-2">
           <CommandPalette items={items} />
+          <button
+            type="button"
+            disabled
+            title="El asistente de marca llega con la capa de IA"
+            className="hidden cursor-not-allowed items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-fg-subtle xl:inline-flex"
+          >
+            Asistente IA
+            <span className="rounded-sm bg-surface px-1 text-[10px] uppercase tracking-wide">Próximamente</span>
+          </button>
           <span className="hidden rounded-md bg-primary-subtle px-2 py-0.5 text-xs font-medium text-primary-active lg:inline">
-            v0.2 · beta
+            v0.3 · beta
           </span>
           <ThemeToggle />
           <MobileNav items={items} />

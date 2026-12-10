@@ -1,27 +1,61 @@
 import Link from "next/link";
 import { Hero } from "@/components/site/hero";
-import { Showcase } from "@/components/site/showcase";
+import { layers, flexibilityLabel, flexibilityClass } from "@/lib/layers";
 import { componentStatus } from "@/registry/status";
-import { ramps, semantic, textScale, headingScale } from "@/tokens";
 
-const stats = {
-  components: componentStatus.filter((c) => c.code === "done").length,
-  roles: Object.keys(semantic).length,
-  ramps: ramps.length,
-};
-
-const starts = [
-  { title: "Para diseñadores", href: "/docs/getting-started/designers", text: "Activá las librerías de Figma, elegí el rol correcto y usá los componentes sin romperlos." },
-  { title: "Para developers", href: "/docs/getting-started/developers", text: "Instalá los tokens y cada componente con un comando. React 19, Tailwind 4, Base UI." },
-  { title: "Estado de componentes", href: "/docs/getting-started/status", text: "Qué existe hoy en Figma, en código y en la documentación, y qué falta." },
+/** Puertas por perfil: cada perfil entra por la capa que más usa */
+const profiles = [
+  {
+    title: "Áreas y facultades",
+    quote: "«Necesito una pieza hoy»",
+    cta: "Recursos y pantallas listas",
+    href: "/recursos",
+  },
+  {
+    title: "Docentes, estudiantes y externos",
+    quote: "«¿Cómo pongo el logo?»",
+    cta: "Logotipo y sellos",
+    href: "/identidad/logotipo",
+  },
+  {
+    title: "Desarrolladores web",
+    quote: "«¿Qué token o componente uso?»",
+    cta: "Especialidades / Digital",
+    href: "/especialidades/digital",
+  },
+  {
+    title: "Equipo CDC",
+    quote: "«¿Puedo romper una regla?»",
+    cta: "Criterios y gobernanza",
+    href: "/gobernanza",
+  },
 ];
 
-const how = [
-  { title: "Una sola fuente de verdad", text: "Los tokens se exportan de Figma y generan el CSS. Las tablas de las docs leen los mismos archivos que los componentes." },
-  { title: "Roles antes que valores", text: `${stats.roles} roles semánticos conectan ${stats.ramps} rampas de color con cada componente: el dark mode no cuesta trabajo.` },
-  { title: "Accesible por construcción", text: "Comportamiento sobre Base UI; cada ejemplo del registry pasa por axe en los tests, y cada página documenta teclado y ARIA." },
-  { title: "Código real", text: "Todo snippet que copiás es el código que renderiza el preview. El playground genera el snippet desde el mismo estado." },
+const componentsDone = componentStatus.filter((c) => c.code === "done").length;
+
+const news = [
+  {
+    title: "Nueva capa: Identidad",
+    text: "El Manual de imagen ya vive en Polen: logotipo, sellos y color institucional.",
+    href: "/identidad",
+    meta: "Identidad",
+  },
+  {
+    title: "Polen se organiza por capas",
+    text: "La documentación digital pasó a Especialidades / Digital. Los enlaces anteriores redirigen solos.",
+    href: "/gobernanza/novedades",
+    meta: "Gobernanza",
+  },
+  {
+    title: `${componentsDone} componentes en código`,
+    text: "Qué existe hoy en Figma, en código y en la documentación, y qué falta.",
+    href: "/gobernanza/estado",
+    meta: "Especialidades / Digital",
+  },
 ];
+
+const card =
+  "flex h-full flex-col gap-2 rounded-2xl border border-border bg-bg-elevated p-6 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none";
 
 function Section({ id, eyebrow, title, text, children }: { id: string; eyebrow: string; title: string; text?: string; children: React.ReactNode }) {
   return (
@@ -35,101 +69,80 @@ function Section({ id, eyebrow, title, text, children }: { id: string; eyebrow: 
 }
 
 export default function Home() {
+  // La pirámide va de lo listo para usar (arriba, angosto) a lo innegociable (abajo, ancho)
+  const pyramid = layers.filter((l) => l.level > 0).sort((a, b) => b.level - a.level);
+  const transversal = layers.find((l) => l.level === 0)!;
+
   return (
     <main className="flex flex-1 flex-col">
-      <Hero stats={stats} />
+      <Hero />
 
-      <Section id="empezar" eyebrow="Empezar" title="Elegí tu camino">
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {starts.map((s) => (
-            <li key={s.href}>
-              <Link href={s.href} className="flex h-full flex-col gap-2 rounded-2xl border border-border bg-bg-elevated p-6 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none">
-                <span className="text-lg font-semibold text-fg">{s.title}</span>
-                <span className="text-sm text-fg-muted">{s.text}</span>
-                <span className="mt-auto pt-3 text-sm font-medium text-primary-accent">Leer →</span>
+      <Section id="perfiles" eyebrow="Empezar" title="Entre según su perfil" text="Cada perfil ve primero lo que necesita, no todo el manual.">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {profiles.map((p) => (
+            <li key={p.title}>
+              <Link href={p.href} className={card}>
+                <span className="text-lg font-semibold text-fg">{p.title}</span>
+                <span className="text-sm text-fg-muted">{p.quote}</span>
+                <span className="mt-auto pt-3 text-sm font-medium text-primary-accent">{p.cta} →</span>
               </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="componentes" eyebrow="Componentes" title={`${stats.components} componentes, los mismos en Figma y en código`} text="Probálos: son los componentes reales del registry, con sus estados, teclado y dark mode.">
-        <Showcase />
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-fg-muted">
-          <Link href="/docs/components/button" className="font-medium text-primary-accent underline-offset-4 hover:underline">Ver todos los componentes →</Link>
-          <Link href="/docs/templates" className="font-medium text-primary-accent underline-offset-4 hover:underline">Ver los templates de página →</Link>
-        </p>
-      </Section>
-
-      <Section id="fundamentos" eyebrow="Fundamentos" title="Color, tipografía, espaciado, elevación" text="Todo lo que los componentes tienen en común, importado tal cual de 🌻 FDS Design Tokens.">
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Link href="/docs/foundations/color" className="rounded-2xl border border-border bg-bg-elevated p-6 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none">
-            <span className="text-lg font-semibold text-fg">Color</span>
-            <p className="mt-1 text-sm text-fg-muted">{stats.ramps} rampas de 12 pasos, light y dark, y {stats.roles} roles semánticos.</p>
-            <ul className="mt-5 flex flex-col gap-1.5" aria-hidden>
-              {ramps.map((r) => (
-                <li key={r.name} className="flex overflow-hidden rounded-sm">
-                  {Object.values(r.light).map((t, i) => (
-                    <span key={i} className="h-4 flex-1" style={{ backgroundColor: t.value }} />
-                  ))}
-                </li>
-              ))}
-            </ul>
-          </Link>
-          <div className="grid gap-4">
-            <Link href="/docs/foundations/typography" className="rounded-2xl border border-border bg-bg-elevated p-6 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none">
-              <span className="text-lg font-semibold text-fg">Tipografía</span>
-              <p className="mt-1 text-sm text-fg-muted">PP Neue Montreal · 3 tiers × 6 pasos.</p>
-              <p className="mt-4 truncate text-heading-sm font-medium tracking-tight text-fg" aria-hidden>Aa Un sistema, una voz</p>
-              <p className="mt-1 text-xs text-fg-subtle" aria-hidden>
-                text {Object.values(textScale).map((t) => t.value.fontSize).join(" · ")} — heading {Object.values(headingScale).map((t) => t.value.fontSize).join(" · ")}
-              </p>
+      <Section id="capas" eyebrow="El sistema" title="Un sistema por capas" text="De lo listo para usar (arriba) a lo innegociable (abajo). Todo se apoya en la identidad.">
+        <ol className="flex flex-col items-center gap-2">
+          {pyramid.map((layer, i) => (
+            <li key={layer.id} className="w-full" style={{ maxWidth: `${56 + i * 11}%` }}>
+              <Link
+                href={layer.href}
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-border bg-bg-elevated px-5 py-4 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
+              >
+                <span className="flex min-w-0 flex-col">
+                  <span className="font-semibold text-fg">
+                    {layer.level} · {layer.name}
+                  </span>
+                  <span className="text-sm text-fg-muted">{layer.summary}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-2 text-xs">
+                  <span className={`rounded-md px-2 py-0.5 font-medium ${flexibilityClass[layer.flexibility]}`}>
+                    {flexibilityLabel[layer.flexibility]}
+                  </span>
+                  {!layer.ready && (
+                    <span className="rounded-md bg-surface px-2 py-0.5 font-medium text-fg-subtle">Próximamente</span>
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+          <li className="mt-2 w-full">
+            <Link
+              href={transversal.href}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-border-hover px-5 py-3 text-sm text-fg-muted transition-colors hover:text-fg"
+            >
+              <span>
+                <span className="font-medium text-fg">Transversal · {transversal.name}:</span> {transversal.summary}
+              </span>
+              <span aria-hidden>→</span>
             </Link>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Link href="/docs/foundations/spacing" className="rounded-2xl border border-border bg-bg-elevated p-6 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none">
-                <span className="text-lg font-semibold text-fg">Espaciado</span>
-                <p className="mt-1 text-sm text-fg-muted">19 pasos, de 2 a 160.</p>
-                <div className="mt-4 flex items-end gap-1" aria-hidden>
-                  {[4, 8, 12, 16, 24, 32, 48].map((v) => (
-                    <span key={v} className="w-4 rounded-xs bg-primary-subtle" style={{ height: v }} />
-                  ))}
-                </div>
-              </Link>
-              <Link href="/docs/foundations/elevation" className="rounded-2xl border border-border bg-bg-elevated p-6 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none">
-                <span className="text-lg font-semibold text-fg">Elevación</span>
-                <p className="mt-1 text-sm text-fg-muted">6 niveles de sombra.</p>
-                <div className="mt-4 flex gap-3" aria-hidden>
-                  {["shadow-xs", "shadow-md", "shadow-xl"].map((c) => (
-                    <span key={c} className={`size-10 rounded-lg bg-bg-elevated ${c}`} />
-                  ))}
-                </div>
-              </Link>
-            </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </Section>
 
-      <Section id="como" eyebrow="Cómo está hecho" title="Decisiones que lo mantienen consistente">
-        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {how.map((h) => (
-            <li key={h.title}>
-              <h3 className="text-md font-semibold text-fg">{h.title}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-fg-muted">{h.text}</p>
+      <Section id="novedades" eyebrow="Novedades" title="Lo más reciente">
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {news.map((n) => (
+            <li key={n.href}>
+              <Link href={n.href} className={card}>
+                <span className="text-xs font-medium uppercase tracking-wide text-fg-subtle">{n.meta}</span>
+                <span className="text-lg font-semibold text-fg">{n.title}</span>
+                <span className="text-sm text-fg-muted">{n.text}</span>
+              </Link>
             </li>
           ))}
         </ul>
       </Section>
-
-      <footer className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-fg-muted">
-          <span>Polen · el design system de FDS</span>
-          <nav aria-label="Pie de página" className="flex gap-5">
-            <Link href="/docs" className="hover:text-fg">Documentación</Link>
-            <Link href="/docs/guides/changelog" className="hover:text-fg">Changelog</Link>
-            <Link href="/docs/guides/contributing" className="hover:text-fg">Contribuir</Link>
-          </nav>
-        </div>
-      </footer>
     </main>
   );
 }

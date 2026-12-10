@@ -6,12 +6,22 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { LogoMark } from "@/components/site/logo";
 import { easing } from "@/tokens";
+import { openSearch } from "@/components/site/command-palette";
 
 gsap.registerPlugin(useGSAP);
 
-const HEADLINE = ["Un", "sistema,", "una", "voz", "visual."];
+const HEADLINE = ["¿Qué", "necesitas", "hacer", "hoy?"];
 
-export function Hero({ stats }: { stats: { components: number; roles: number; ramps: number } }) {
+/** Atajos a las búsquedas más frecuentes de la comunidad */
+const SUGGESTIONS = [
+  { label: "Descargar el logo", href: "/identidad/logotipo" },
+  { label: "Vigilada Mineducación", href: "/identidad/sellos" },
+  { label: "Paleta institucional", href: "/identidad/color" },
+  { label: "Componentes web", href: "/especialidades/digital/componentes/button" },
+  { label: "Pantallas web", href: "/recursos/pantallas-web" },
+];
+
+export function Hero() {
   const scope = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -85,32 +95,32 @@ export function Hero({ stats }: { stats: { components: number; roles: number; ra
         </h1>
 
         <p data-hero-sub className="mt-5 max-w-xl text-lg leading-8 text-fg-muted">
-          Polen es el design system de FDS: tokens, componentes y patrones de
-          motion documentados con previews en vivo y código listo para copiar.
+          Logos, colores, reglas y recursos para comunicar con la marca de la
+          Universidad El Bosque, en un solo lugar.
         </p>
 
-        <div className="mt-9 flex items-center gap-4">
-          <Link
-            data-hero-cta
-            href="/docs"
-            className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover active:bg-primary-active"
-          >
-            Explorar la documentación
-          </Link>
-          <Link
-            data-hero-cta
-            href="/#componentes"
-            className="text-sm font-medium text-primary-accent underline-offset-4 transition-colors hover:text-primary-hover hover:underline"
-          >
-            Ver los componentes →
-          </Link>
-        </div>
+        <button
+          data-hero-cta
+          type="button"
+          onClick={() => openSearch()}
+          className="mt-9 flex w-full max-w-xl items-center justify-between gap-3 rounded-full border border-border bg-bg-elevated px-5 py-3 text-left text-md text-fg-subtle shadow-xs transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-sm focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
+        >
+          <span>Busca: «logo vertical», «vigilada», «botón»…</span>
+          <kbd className="rounded-sm border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">⌘K</kbd>
+        </button>
 
-        <dl data-hero-note className="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-fg-muted">
-          <div className="flex items-baseline gap-1.5"><dd className="font-medium text-fg">{stats.components}</dd><dt>componentes</dt></div>
-          <div className="flex items-baseline gap-1.5"><dd className="font-medium text-fg">{stats.roles}</dd><dt>roles de color</dt></div>
-          <div className="flex items-baseline gap-1.5"><dd className="font-medium text-fg">{stats.ramps}</dd><dt>rampas light y dark</dt></div>
-        </dl>
+        <ul data-hero-note aria-label="Búsquedas frecuentes" className="mt-5 flex flex-wrap justify-center gap-2">
+          {SUGGESTIONS.map((s) => (
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="inline-flex rounded-full border border-border px-3 py-1 text-sm text-fg-muted transition-colors hover:border-border-hover hover:text-fg"
+              >
+                {s.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

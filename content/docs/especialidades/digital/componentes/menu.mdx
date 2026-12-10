@@ -1,0 +1,99 @@
+---
+title: Dropdown menu
+description: Una lista de acciones detrás de un botón.
+status: beta
+source: registry/ds/menu.tsx
+---
+
+<Example name="menu/basic" />
+
+<Callout type="warning" title="Componente nuevo">
+  Nació en código: todavía no existe en 🌻 FDS Components. Las medidas y tokens
+  de la pestaña Specs son la referencia para construirlo en Figma.
+</Callout>
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Para **acciones** sobre algo (editar, duplicar, eliminar) cuando no entran
+como botones. Para elegir un valor de un formulario, [Select](/especialidades/digital/componentes/select).
+
+- 3 a 8 items. Menos, ponelos como botones; más, agrupá.
+- Verbo + objeto, en infinitivo: "Ver programa", "Dar de baja".
+- La acción **destructiva va última, separada y en rojo**.
+- Un item deshabilitado se ve pero no se activa; explicá por qué en otro lado.
+- Items con casilla (`MenuCheckboxItem`) para alternar opciones que siguen
+  visibles, como columnas de una tabla:
+
+<Example name="menu/checkbox" />
+
+</DocTab>
+<DocTab>
+
+| Parte | Medida |
+| --- | --- |
+| Popup | ancho mín. 192 · padding 4 · `radius-md` 8 · a 4 del disparador |
+| Item | alto mín. 36 · px 10 · gap 10 · `radius-sm` 6 · Text sm |
+| Icono | 16 |
+| Label de grupo | Text xs / Medium |
+
+<TokenUsage states={false} rows={[
+  { part: "Popup", property: "Fondo · borde · sombra", default: "bg/elevated" },
+  { part: "Item", property: "Texto", default: "text/default" },
+  { part: "Item", property: "Icono", default: "icon/muted" },
+  { part: "Item resaltado", property: "Fondo", default: "bg/surface" },
+  { part: "Destructivo", property: "Texto", default: "danger/text" },
+  { part: "Destructivo · resaltado", property: "Fondo", default: "danger/faint" },
+  { part: "Deshabilitado", property: "Texto", default: "text/disabled" },
+  { part: "Label de grupo · atajo", property: "Color", default: "text/subtle" },
+  { part: "Separador", property: "Borde", default: "border/subtle" },
+  { part: "Check", property: "Color", default: "primary/accent" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="menu" />
+
+
+Sobre [Base UI Menu](https://base-ui.com/react/components/menu).
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="menu" />
+
+<PropsTable
+  rows={[
+    { name: "Menu · trigger", type: "ReactElement", description: "Requerido. Suele ser un Button icon-only con aria-label." },
+    { name: "Menu · side · align", type: "string", default: '"bottom" · "start"', description: "Posición." },
+    { name: "MenuItem · icon", type: "ReactNode", description: "16 px, a la izquierda." },
+    { name: "MenuItem · destructive", type: "boolean", description: "Rojo. Va último y separado." },
+    { name: "MenuItem · shortcut", type: "string", description: "Atajo informativo, a la derecha." },
+    { name: "MenuItem · href", type: "string", description: "Lo vuelve un link." },
+    { name: "MenuItem · onClick · disabled", type: "—", description: "Como un botón." },
+    { name: "MenuCheckboxItem · checked · onCheckedChange", type: "boolean · (v) => void", description: "Item con casilla. closeOnClick={false} para marcar varios." },
+    { name: "MenuGroup · label", type: "ReactNode", description: "Agrupa con título." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+<KeyboardTable rows={[
+  { keys: ["Enter", "Espacio", "↓"], action: "Abre el menú y enfoca el primer item." },
+  { keys: ["↑", "↓"], action: "Mueve el resaltado." },
+  { keys: ["A–Z"], action: "Salta al item que empieza con esa letra." },
+  { keys: ["Enter"], action: "Activa el item." },
+  { keys: ["Esc"], action: "Cierra y devuelve el foco al disparador." },
+]} />
+
+`role="menu"` / `menuitem` / `menuitemcheckbox` con `aria-checked`. El
+disparador icon-only **necesita `aria-label`** ("Más opciones").
+
+</DocTab>
+</DocTabs>

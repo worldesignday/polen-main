@@ -1,0 +1,189 @@
+---
+title: Alert
+description: Mensaje persistente dentro de la página sobre un estado, un resultado o algo que requiere atención. Incluye Banner.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=1273-10025
+source: registry/ds/alert.tsx
+---
+
+<Example name="alert/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuál de los tres
+
+Hay tres componentes de feedback. La pregunta es **dónde vive el mensaje y
+cuánto dura**.
+
+| Componente | Dónde | Dura | Para qué |
+| --- | --- | --- | --- |
+| **Alert** | En el flujo de la página, junto a lo que afecta. | Hasta que se resuelve o se cierra. | Un estado que la persona tiene que ver para seguir. |
+| **Banner** | Arriba de todo, ancho completo. | Mientras aplique. | Avisos de todo el sitio: mantenimiento, plazos. |
+| [**Toast**](/especialidades/digital/componentes/toast) | Flotando, abajo a la derecha. | 5 segundos. | Confirmar que algo que la persona hizo, salió. |
+
+## Color
+
+El color es el **significado**, y viene con su icono: nunca se elige por estética.
+
+<Example name="alert/colors" />
+
+| Color | Cuándo |
+| --- | --- |
+| `neutral` | Información sin carga: avisos operativos. |
+| `info` | Algo nuevo o útil que no requiere acción. |
+| `success` | Una acción salió bien y el resultado persiste. |
+| `warning` | Algo puede salir mal si no se actúa. |
+| `danger` | Algo salió mal o bloquea. Decí cómo resolverlo. |
+
+## Estilo
+
+<Example name="alert/variants" />
+
+## Con acción y cierre
+
+**Una sola acción** por alert, y siempre que se pueda, la que resuelve el
+problema. Se puede cerrar solo si el mensaje no es imprescindible.
+
+<Example name="alert/action" />
+
+## Tamaños
+
+<Example name="alert/sizes" />
+
+## Banner
+
+<Example name="banner/basic" />
+
+## Banner: estilos
+
+`solid` para lo que no puede pasar desapercibido, como una caída. `subtle`
+para avisos normales. Sin ✕ cuando el aviso tiene que quedarse hasta que se
+resuelva.
+
+<Example name="banner/variants" />
+
+## Contenido
+
+- **Título = qué pasó.** Descripción = por qué y qué hacer. Si entra en el título, no hace falta descripción.
+- **Específico y en lenguaje humano.** Sin códigos de error, sin "Ups".
+- **Nunca culpes**: "No pudimos procesar el pago", no "Ingresaste mal la tarjeta".
+- Un alert por concepto. Tres alerts apilados son un problema de diseño, no de componente.
+
+<DoDont>
+  <Do example="alert/do-specific">
+    Dice qué pasó y cómo seguir.
+  </Do>
+  <Dont example="alert/dont-vague">
+    "Error" y "ocurrió un error" no le sirven a nadie.
+  </Dont>
+</DoDont>
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+| Size | Padding | Gap | Icono | Título | Descripción |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | `spacing-xl` 12 | 10 | 16 | Text sm / Medium | Text sm |
+| `md` | `spacing-2xl` 16 | 12 | 20 | Text md / Medium | Text sm |
+| `lg` | `spacing-3xl` 20 | 14 | 24 | Text lg / Medium | Text md |
+
+Radio `radius-lg` (10). Borde `border-sm` (1). **Banner**: una fila, padding
+10 × 16, sin radio, borde solo arriba y abajo.
+
+## Tokens por estilo
+
+`{rol}` es `info`, `success`, `warning` o `danger`.
+
+<TokenUsage states={false} rows={[
+  { part: "Subtle", property: "Fondo", default: "info/subtle" },
+  { part: "Subtle", property: "Borde", default: "info/border" },
+  { part: "Subtle · Outline", property: "Título y texto", default: "info/text" },
+  { part: "Subtle · Outline", property: "Icono", default: "info/accent" },
+  { part: "Outline", property: "Fondo", default: "bg/elevated" },
+  { part: "Solid", property: "Fondo", default: "info/solid" },
+  { part: "Solid", property: "Texto e icono", default: "info/on-solid" },
+  { part: "Neutral · Subtle", property: "Fondo / borde", default: "bg/surface" },
+  { part: "Neutral · Solid", property: "Fondo", default: "neutral/solid" },
+  { part: "Cerrar", property: "Icono", default: "icon/subtle" },
+]} />
+
+`warning/on-solid` es oscuro (Yellow/12): el amarillo no admite texto blanco.
+
+## En Figma
+
+<FigmaProps rows={[
+  { figma: "Color", values: "Neutral · Info · Success · Warning · Error", code: "color", note: "Error = danger en código, como el rol." },
+  { figma: "Style", values: "Subtle · Outline · Solid", code: "variant" },
+  { figma: "Size", values: "sm · md · lg", code: "size" },
+  { figma: "Title · Show title", values: "Texto · on/off", code: "title" },
+  { figma: "Description · Show description", values: "Texto · on/off", code: "children" },
+  { figma: "Action label · Show action", values: "Texto · on/off", code: "action", note: "En código pasás el Button." },
+  { figma: "Show icon", values: "on/off", code: "icon" },
+  { figma: "Dismissible", values: "on/off", code: "onDismiss" },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="alert" />
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="alert" />
+
+
+## Props de Alert
+
+<PropsTable
+  rows={[
+    { name: "color", type: '"neutral" | "info" | "success" | "warning" | "danger"', default: '"neutral"', description: "Significado. Define colores e icono." },
+    { name: "variant", type: '"subtle" | "outline" | "solid"', default: '"subtle"', description: "Énfasis visual." },
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Padding y tipografía." },
+    { name: "title", type: "ReactNode", description: "Qué pasó." },
+    { name: "children", type: "ReactNode", description: "Descripción." },
+    { name: "action", type: "ReactNode", description: "Una acción: Button variant=\"text\" o un link." },
+    { name: "icon", type: "boolean", default: "true", description: "Muestra el icono semántico." },
+    { name: "onDismiss", type: "() => void", description: "Si se pasa, aparece el botón de cerrar." },
+    { name: "role", type: '"status" | "alert" | "none"', default: '"status"', description: "Cómo se anuncia. alert interrumpe: solo para errores que bloquean." },
+  ]}
+/>
+
+## Playground de Banner
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="banner" />
+
+
+**Banner** acepta `color`, `variant` (`subtle` | `solid`), `title`, `children`,
+`action`, `icon` y `onDismiss`.
+
+</DocTab>
+<DocTab>
+
+## Qué viene resuelto
+
+- `role="status"` por defecto: el lector de pantalla lo anuncia cuando termina
+  lo que estaba leyendo, sin interrumpir.
+- El significado no depende del color: cada rol tiene **su icono** y el título
+  lo dice en texto.
+- El botón de cerrar tiene nombre accesible ("Cerrar") y foco visible.
+
+## Qué tenés que cuidar vos
+
+- `role="alert"` **solo** para errores que bloquean: interrumpe lo que se esté
+  leyendo. Abusar de él entrena a ignorarlo.
+- El anuncio ocurre cuando el alert **aparece** en el DOM. Si ya estaba al
+  cargar la página, usá `role="none"`.
+- Al cerrarlo, devolvé el foco a un lugar lógico.
+- Un error de formulario va **junto al campo** ([Input](/especialidades/digital/componentes/input)
+  tiene `error`); el Alert resume arriba cuando hay varios.
+
+</DocTab>
+</DocTabs>

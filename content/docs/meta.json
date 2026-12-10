@@ -1,12 +1,4 @@
 {
-  "title": "Documentaci\u00f3n",
-  "pages": [
-    "index",
-    "getting-started",
-    "foundations",
-    "components",
-    "templates",
-    "guides",
-    "motion"
-  ]
+  "title": "Polen",
+  "pages": ["identidad", "especialidades", "criterios", "ia", "recursos", "gobernanza"]
 }

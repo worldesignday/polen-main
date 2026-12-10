@@ -18,14 +18,31 @@ export interface NavItem {
   headings: { title: string; url: string }[];
 }
 
-const sectionLabels: Record<string, string> = {
-  "getting-started": "Empezar",
-  guides: "Guías",
-  foundations: "Fundamentos",
-  components: "Componentes",
-  templates: "Templates",
-  motion: "Motion",
+/** Capas de la arquitectura (primer segmento de la URL) */
+const layerLabels: Record<string, string> = {
+  identidad: "Identidad",
+  especialidades: "Especialidades",
+  criterios: "Criterios",
+  ia: "IA asistida",
+  recursos: "Recursos",
+  gobernanza: "Gobernanza",
 };
+
+/** Subsecciones de Especialidades / Digital (tercer segmento) */
+const digitalLabels: Record<string, string> = {
+  empezar: "Digital · Empezar",
+  fundamentos: "Digital · Fundamentos",
+  componentes: "Digital · Componentes",
+  motion: "Digital · Motion",
+};
+
+function sectionOf(slugs: string[]): string {
+  const [layer, specialty, sub] = slugs;
+  if (layer === "especialidades" && specialty === "digital") {
+    return digitalLabels[sub] ?? "Digital / UX";
+  }
+  return layerLabels[layer] ?? "General";
+}
 
 /** Índice plano de todas las páginas — alimenta el ⌘K y la nav mobile. */
 export function getNavItems(): NavItem[] {
@@ -33,7 +50,7 @@ export function getNavItems(): NavItem[] {
     title: page.data.title,
     description: page.data.description,
     url: page.url,
-    section: sectionLabels[page.slugs[0]] ?? "General",
+    section: sectionOf(page.slugs),
     headings: page.data.toc
       .map((item) => ({ title: textOf(item.title), url: page.url + item.url }))
       .filter((heading) => heading.title),

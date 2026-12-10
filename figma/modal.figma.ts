@@ -23,7 +23,7 @@ export default {
   </ModalBody>${footer ? figma.code`
   ${footer}` : ""}
 </Modal>
-// Receta "${type}": ver /docs/components/modal`,
+// Receta "${type}": ver /especialidades/digital/componentes/modal`,
   imports: ['import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/ds/modal"', 'import { Button } from "@/components/ds/button"'],
   id: "modal",
   metadata: { nestable: false },

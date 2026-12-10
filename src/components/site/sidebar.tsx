@@ -35,12 +35,28 @@ function SidebarNode({ node, depth }: { node: TreeNode; depth: number }) {
   );
 }
 
-export function Sidebar() {
+/** ¿La carpeta contiene páginas bajo /<layer>? */
+function belongsTo(node: TreeNode, layer: string): boolean {
+  const prefix = `/${layer}`;
+  const matches = (url: string) => url === prefix || url.startsWith(`${prefix}/`);
+  if (node.type === "page") return matches(node.url);
+  if (node.type === "folder") {
+    return (node.index ? matches(node.index.url) : false) || node.children.some((c) => belongsTo(c, layer));
+  }
+  return false;
+}
+
+/** Barra lateral contextual: muestra solo la rama (capa) en la que está el usuario. */
+export function Sidebar({ layer }: { layer?: string }) {
+  const nodes = layer
+    ? source.pageTree.children.filter((node) => belongsTo(node, layer))
+    : source.pageTree.children;
+
   return (
     <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-border py-6 pr-4 md:block">
-      <nav aria-label="Documentación">
+      <nav aria-label="Navegación de la sección">
         <ul>
-          {source.pageTree.children.map((node, i) => (
+          {nodes.map((node, i) => (
             <SidebarNode key={i} node={node} depth={0} />
           ))}
         </ul>

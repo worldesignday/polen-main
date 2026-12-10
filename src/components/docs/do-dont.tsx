@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { examples } from "@/registry/index";
 
@@ -5,16 +6,35 @@ export function DoDont({ children }: { children: ReactNode }) {
   return <div className="mt-4 grid gap-4 sm:grid-cols-2">{children}</div>;
 }
 
-function Panel({ kind, example, children }: { kind: "do" | "dont"; example: string; children: ReactNode }) {
+/**
+ * Un panel muestra un ejemplo vivo del registry (`example`) o una imagen (`image`),
+ * por ejemplo un uso correcto o indebido del logotipo.
+ */
+interface PanelProps {
+  example?: string;
+  image?: string;
+  alt?: string;
+  children: ReactNode;
+}
+
+function Preview({ example, image, alt }: Omit<PanelProps, "children">) {
+  if (image) {
+    return <Image src={image} alt={alt ?? ""} width={800} height={500} className="h-auto max-h-56 w-auto" />;
+  }
+  if (!example) throw new Error("Do/Dont necesita `example` o `image`");
   const entry = examples[example];
   if (!entry) throw new Error(`Ejemplo "${example}" no existe en el registry`);
   const Demo = entry.component;
+  return <Demo />;
+}
+
+function Panel({ kind, children, ...preview }: PanelProps & { kind: "do" | "dont" }) {
   const isDo = kind === "do";
 
   return (
     <figure className="overflow-hidden rounded-lg border border-border">
-      <div className="flex min-h-40 items-center justify-center bg-bg-subtle p-6">
-        <Demo />
+      <div className={`flex min-h-40 items-center justify-center p-6 ${preview.image ? "bg-white" : "bg-bg-subtle"}`}>
+        <Preview {...preview} />
       </div>
       <figcaption className={`border-t-2 p-4 ${isDo ? "border-success" : "border-danger"}`}>
         <span
@@ -33,5 +53,5 @@ function Panel({ kind, example, children }: { kind: "do" | "dont"; example: stri
   );
 }
 
-export const Do = (props: { example: string; children: ReactNode }) => <Panel kind="do" {...props} />;
-export const Dont = (props: { example: string; children: ReactNode }) => <Panel kind="dont" {...props} />;
+export const Do = (props: PanelProps) => <Panel kind="do" {...props} />;
+export const Dont = (props: PanelProps) => <Panel kind="dont" {...props} />;
