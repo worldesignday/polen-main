@@ -11,6 +11,11 @@ export const docs = defineDocs({
       figma: z.string().url().optional(),
       /** Ruta del fuente en el repo (registry/ds/…) — se muestra en la cabecera */
       source: z.string().optional(),
+      /**
+       * Nivel de acceso previsto (P público · U login UEB · A gestor · E editor CDC · D Dirección).
+       * Por ahora es solo visual: todo el contenido es público.
+       */
+      access: z.enum(["P", "U", "A", "E", "D"]).default("P"),
     }),
   },
 });

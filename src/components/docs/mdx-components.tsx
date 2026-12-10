@@ -24,6 +24,8 @@ import { PropsTable } from "./props-table";
 import { EasingVisualizer } from "./easing-visualizer";
 import { DurationScale } from "./duration-scale";
 import { IconGallery } from "./icon-gallery";
+import { Pending, AccessNote, ZonaGris, Downloads, Figure, FigureGrid } from "./layer-blocks";
+import { Showcase } from "@/components/site/showcase";
 
 function heading(
   Tag: "h1" | "h2" | "h3" | "h4",
@@ -79,6 +81,13 @@ export const mdxComponents: MDXComponents = {
   EasingVisualizer,
   DurationScale,
   IconGallery,
+  Pending,
+  AccessNote,
+  ZonaGris,
+  Downloads,
+  Figure,
+  FigureGrid,
+  Showcase,
   h1: heading("h1", "mt-2 text-heading-xs font-medium tracking-tight text-fg"),
   h2: heading("h2", "mt-12 border-b border-border pb-2 text-xl font-medium text-fg"),
   h3: heading("h3", "mt-8 text-lg font-medium text-fg"),

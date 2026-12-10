@@ -151,11 +151,37 @@ function BaseRow({ dark }: { dark: boolean }) {
   );
 }
 
-export function ColorScales() {
+/**
+ * Sin props: las 11 rampas agrupadas por familia (página de Fundamentos).
+ * Con `scales`: solo esas rampas, en ese orden y bajo un título propio
+ * (p. ej. la armonía cromática institucional en /identidad/color).
+ */
+export function ColorScales({ scales, title, description }: { scales?: string[]; title?: string; description?: string }) {
   const { resolvedTheme } = useTheme();
   // Antes del mount resolvedTheme es undefined → mostramos light (coincide con SSR)
   const dark = resolvedTheme === "dark";
   const pageBg = (dark ? ramps[1].dark : ramps[1].light)["1"].value; // Grey/1 = --bg
+
+  if (scales) {
+    const selected = scales.map((name) => {
+      const ramp = ramps.find((r) => r.name === name);
+      if (!ramp) throw new Error(`La rampa "${name}" no existe en tokens/color.ts`);
+      return ramp;
+    });
+    return (
+      <section className="mt-6 space-y-6">
+        {title && (
+          <div className="border-b border-border pb-2">
+            <h3 className="text-sm font-medium uppercase tracking-wide text-fg">{title}</h3>
+            {description && <p className="mt-0.5 text-xs text-fg-subtle">{description}</p>}
+          </div>
+        )}
+        {selected.map((ramp) => (
+          <Ramp key={ramp.name} ramp={ramp} dark={dark} pageBg={pageBg} />
+        ))}
+      </section>
+    );
+  }
 
   return (
     <div className="mt-6 space-y-10">

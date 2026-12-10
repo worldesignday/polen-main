@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/header";
+import { Footer } from "@/components/site/footer";
 
-/** Todo el sitio (landing + docs) lleva el header; los templates a pantalla completa, no. */
+/** Todo el sitio (home + capas) lleva header y footer; los templates a pantalla completa, no. */
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
@@ -8,6 +9,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       <div id="main-content" className="flex flex-1 flex-col">
         {children}
       </div>
+      <Footer />
     </>
   );
 }

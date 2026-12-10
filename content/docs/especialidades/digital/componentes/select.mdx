@@ -1,0 +1,165 @@
+---
+title: Select
+description: Elige una opción —o varias— de una lista que se despliega. Mismo campo y mismos tokens que Input.
+status: beta
+figma: https://www.figma.com/design/P8ZuaZ6g6uti5MdJitC4WH/FDS-Components?node-id=641-1474
+source: registry/ds/select.tsx
+---
+
+<Example name="select/basic" />
+
+<DocTabs labels={["Uso", "Specs", "Código", "Accesibilidad"]}>
+<DocTab>
+
+## Cuándo usarlo
+
+Un Select **esconde** las opciones: cuesta un clic verlas. Usalo cuando son
+muchas o cuando el espacio manda.
+
+| Usá Select para… | Usá otra cosa para… |
+| --- | --- |
+| Elegir una entre 6 o más opciones. | 2–5 opciones que conviene comparar → **Radio**. |
+| Formularios compactos, filtros, tablas. | Sí/No → **Checkbox** o **Switch**. |
+| Varias opciones de una lista larga (`multiple`). | Más de ~15 opciones → un buscador (Combobox, planeado). |
+
+## Estados
+
+<Example name="select/states" />
+
+## Selección múltiple
+
+Con `multiple`, el menú no se cierra al elegir y cada opción muestra su
+casilla. El campo resume: hasta dos nombres, después "N seleccionadas".
+
+<Example name="select/multiple" />
+
+## Tamaños
+
+<Example name="select/sizes" />
+
+## Contenido
+
+- **El placeholder es una instrucción breve**: "Elegí una sede". No "Seleccione…" genérico si podés ser específico.
+- **Opciones en orden lógico**: alfabético, numérico o por frecuencia.
+- **Labels de opción cortos** y paralelos entre sí. Sin puntuación.
+- Si hay un default razonable, preseleccionalo: ahorra un paso.
+- No uses una opción falsa tipo "— Ninguna —" como placeholder: si "ninguna"
+  es válida, que sea una opción real.
+
+</DocTab>
+<DocTab>
+
+## Medidas
+
+El **campo** mide igual que [Input](/especialidades/digital/componentes/input#medidas): alto
+32 / 40 / 48, mismo padding, radius y sombra. El chevron mide 16 / 20 / 20.
+
+| Parte | Medida |
+| --- | --- |
+| Menú | Ancho mínimo = ancho del campo · padding `spacing-xs` 4 · `radius-md` 8 · separado 4 px del campo |
+| Item `sm` | Alto mínimo 32 · px 8 · Text sm |
+| Item `md` / `lg` | Alto mínimo 36 · px 10 · Text sm / Text md |
+| Item | `radius-sm` 6 · gap 8 |
+| Casilla (multiple) | 16 · `radius-xs` 4 |
+
+## Tokens
+
+<TokenUsage states={false} rows={[
+  { part: "Campo", property: "Todos los estados", default: "—", note: "Igual que Input" },
+  { part: "Campo · abierto", property: "Borde + anillo 2 px", default: "focus/ring" },
+  { part: "Chevron", property: "Color", default: "icon/subtle" },
+  { part: "Menú", property: "Fondo", default: "bg/elevated" },
+  { part: "Menú", property: "Borde", default: "border/default" },
+  { part: "Menú", property: "Sombra", default: "Elevation/lg" },
+  { part: "Item", property: "Texto", default: "text/default" },
+  { part: "Item resaltado", property: "Fondo", default: "bg/surface" },
+  { part: "Item elegido", property: "Check", default: "primary/accent" },
+  { part: "Casilla marcada", property: "Fondo / check", default: "primary/solid" },
+  { part: "Item deshabilitado", property: "Texto", default: "text/disabled" },
+]} />
+
+## En Figma
+
+Cuatro piezas: **Select**, **Multi-select** (los campos), **Menu** (el
+popover) y **.Menu item**. En código es un solo componente; `multiple` cambia
+el tipo de item.
+
+<FigmaProps rows={[
+  { figma: "Select / Multi-select", values: "Dos componentes", code: "multiple" },
+  { figma: "Size", values: "sm · md · lg", code: "size" },
+  { figma: "State", values: "Default · Focused · Filled · Disabled · Error · Open", code: "disabled · error", note: "El resto es automático." },
+  { figma: "Label · Hint · Required", values: "Texto · on/off", code: "label · hint · required" },
+  { figma: "Value", values: "Texto", code: "value / defaultValue" },
+  { figma: ".Menu item › Type", values: "Option · Checkbox", code: "—", note: "Lo decide multiple." },
+]} />
+
+</DocTab>
+<DocTab>
+## Instalación
+
+<Install name="select" />
+
+
+## Playground
+
+Configurá el componente y copiá el snippet: se genera del mismo estado que renderiza el preview.
+
+<Playground name="select" />
+
+
+## Uso
+
+```tsx
+const [sede, setSede] = useState<string | null>(null);
+
+<Select label="Sede" options={sedes} value={sede} onValueChange={setSede} />
+```
+
+## Props
+
+Sobre [Base UI Select](https://base-ui.com/react/components/select). Comparte
+`size`, `label`, `hint`, `error`, `required` y `disabled` con Input.
+
+<PropsTable
+  rows={[
+    { name: "options", type: "{ label, value, disabled? }[]", description: "Las opciones. Requerido." },
+    { name: "multiple", type: "boolean", default: "false", description: "Permite elegir varias; el valor pasa a ser string[]." },
+    { name: "value", type: "string | null · string[]", description: "Valor controlado." },
+    { name: "defaultValue", type: "string | null · string[]", description: "Valor inicial." },
+    { name: "onValueChange", type: "(value) => void", description: "Se llama al elegir." },
+    { name: "placeholder", type: "string", default: '"Seleccionar"', description: "Texto cuando no hay valor." },
+    { name: "name", type: "string", description: "Nombre del campo en formularios nativos." },
+    { name: "aria-label", type: "string", description: "Nombre accesible si no hay label visible." },
+  ]}
+/>
+
+</DocTab>
+<DocTab>
+
+## Teclado
+
+<KeyboardTable rows={[
+  { keys: ["Enter", "Espacio", "↓"], action: "Abre el menú desde el campo." },
+  { keys: ["↑", "↓"], action: "Mueve el resaltado entre opciones." },
+  { keys: ["Home", "End"], action: "Primera / última opción." },
+  { keys: ["A–Z"], action: "Salta a la opción que empieza con lo tipeado." },
+  { keys: ["Enter"], action: "Elige la opción resaltada." },
+  { keys: ["Esc"], action: "Cierra sin cambiar y devuelve el foco al campo." },
+]} />
+
+## Qué viene resuelto
+
+- `role="combobox"` + `listbox` / `option` con `aria-selected`.
+- El foco vuelve al campo al cerrar. El menú va en un portal y se reubica si
+  no entra en pantalla.
+- Label, ayuda y error asociados, igual que Input.
+- Un `<input>` oculto lo integra a formularios nativos.
+
+## Qué tenés que cuidar vos
+
+- Sin `label`, pasá `aria-label`.
+- En mobile con muchas opciones, considerá un `<select>` nativo: el picker del
+  sistema es más cómodo que cualquier menú custom.
+
+</DocTab>
+</DocTabs>

@@ -1,0 +1,46 @@
+---
+title: Configuración
+description: Perfil, cuenta y notificaciones en pestañas, con guardado por sección, campos bloqueados con motivo y borrado con confirmación.
+status: beta
+source: registry/examples/templates/settings.tsx
+---
+
+<Template name="settings" height={860} />
+
+## Qué incluye
+
+- [Tabs](/especialidades/digital/componentes/tabs) `underline` con una [Card](/especialidades/digital/componentes/card)
+  por sección y su propio botón de guardar con `loading`.
+- Perfil: [Avatar](/especialidades/digital/componentes/avatar) `xl`, [Input](/especialidades/digital/componentes/input),
+  [Textarea](/especialidades/digital/componentes/textarea), dos [Select](/especialidades/digital/componentes/select).
+- Cuenta: contraseñas con `autoComplete`, [Switch](/especialidades/digital/componentes/switch)
+  de seguridad separados por [Divider](/especialidades/digital/componentes/divider), y la zona de
+  borrado con [Modal](/especialidades/digital/componentes/modal) de confirmación.
+- Notificaciones: lista de Switch con línea de apoyo y un
+  [Toggle group](/especialidades/digital/componentes/toggle-group) para la frecuencia.
+- [Toast](/especialidades/digital/componentes/toast) de confirmación en cada guardado.
+
+## Decisiones
+
+- **Guardar por sección, no un botón global.** Cada card es una unidad: el
+  usuario sabe qué está guardando y el `loading` queda donde hizo clic.
+- **El correo está deshabilitado con el motivo en el hint.** Un campo bloqueado
+  sin explicación parece un bug.
+- **Borrar la cuenta exige escribir "eliminar".** La acción es irreversible:
+  el Modal no tiene ✕ (`closable={false}`), el botón queda deshabilitado hasta
+  que la palabra coincide y el resultado se confirma por otro canal.
+- **El botón de borrado es `stroke`, no rojo.** Polen hoy tiene un solo color
+  de Button; el peligro lo marcan el borde `danger` de la card, el icono y el
+  texto del Modal.
+- **Los Switch llevan `supporting`**: qué pasa exactamente si lo prendés.
+
+## Cómo adaptarlo
+
+- Conectá `save(section)` con tu API y mostrá el error con un
+  [Alert](/especialidades/digital/componentes/alert) `danger` arriba de la card si falla.
+- Si hay más de cuatro secciones, pasá de Tabs a un
+  [Sidebar](/especialidades/digital/componentes/sidebar) secundario a la izquierda.
+
+## Instalación
+
+<Install name="template-settings" />

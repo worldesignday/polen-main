@@ -16,6 +16,13 @@ const matchAll = (value: string, search: string) => {
   return normalize(search).split(/\s+/).filter(Boolean).every((word) => haystack.includes(word)) ? 1 : 0;
 };
 
+/** Evento global para abrir el ⌘K desde otros componentes */
+export const OPEN_SEARCH_EVENT = "polen:open-search";
+
+export function openSearch(query?: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_SEARCH_EVENT, { detail: { query } }));
+}
+
 export function CommandPalette({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -29,8 +36,18 @@ export function CommandPalette({ items }: { items: NavItem[] }) {
         setOpen((o) => !o);
       }
     };
+    // Cualquier parte del sitio puede abrir el buscador (p. ej. la caja de la home), con o sin texto
+    const onOpenSearch = (e: Event) => {
+      const preset = (e as CustomEvent<{ query?: string }>).detail?.query;
+      if (preset !== undefined) setQuery(preset);
+      setOpen(true);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
+    };
   }, []);
 
   const groups = useMemo(() => {
