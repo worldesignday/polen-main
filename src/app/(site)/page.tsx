@@ -1,35 +1,8 @@
 import Link from "next/link";
 import { Hero } from "@/components/site/hero";
 import { LayersVideo } from "@/components/site/layers-video";
+import { SpecialtyEntries } from "@/components/site/specialty-entries";
 import { componentStatus } from "@/registry/status";
-
-/** Puertas por perfil: cada perfil entra por la capa que más usa */
-const profiles = [
-  {
-    title: "Áreas y facultades",
-    quote: "«Necesito una pieza hoy»",
-    cta: "Recursos y pantallas listas",
-    href: "/recursos",
-  },
-  {
-    title: "Docentes, estudiantes y externos",
-    quote: "«¿Cómo pongo el logo?»",
-    cta: "Logotipo y sellos",
-    href: "/identidad/logotipo",
-  },
-  {
-    title: "Desarrolladores web",
-    quote: "«¿Qué token o componente uso?»",
-    cta: "Especialidades / Digital",
-    href: "/especialidades/digital",
-  },
-  {
-    title: "Equipo CDC",
-    quote: "«¿Puedo romper una regla?»",
-    cta: "Criterios y gobernanza",
-    href: "/gobernanza",
-  },
-];
 
 const componentsDone = componentStatus.filter((c) => c.code === "done").length;
 
@@ -73,18 +46,8 @@ export default function Home() {
     <main className="flex flex-1 flex-col">
       <Hero />
 
-      <Section id="perfiles" eyebrow="Empezar" title="Entre según su perfil" text="Cada perfil ve primero lo que necesita, no todo el manual.">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {profiles.map((p) => (
-            <li key={p.title}>
-              <Link href={p.href} className={card}>
-                <span className="text-lg font-semibold text-fg">{p.title}</span>
-                <span className="text-sm text-fg-muted">{p.quote}</span>
-                <span className="mt-auto pt-3 text-sm font-medium text-primary-accent">{p.cta} →</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <Section id="especialidades" eyebrow="Especialidades" title="Entre por su especialidad" text="La identidad se aplica distinto en cada medio. Elija el suyo.">
+        <SpecialtyEntries />
       </Section>
 
       <Section id="capas" eyebrow="El sistema" title="Un sistema por capas" text="Un minuto y medio para entender cómo está organizado Polen: de lo innegociable a lo listo para usar.">
