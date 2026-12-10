@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/registry/ds/button";
+import { LandingHeader } from "@/components/site/landing-header";
 import {
   ComingSoon,
   SpecialtyCta,
@@ -15,6 +16,15 @@ export const metadata: Metadata = {
   description:
     "Cómo se aplica la identidad de la Universidad El Bosque en cada medio: gráfico, digital, editorial, audiovisual, voz y sonido.",
 };
+
+/** Nombre del icono duocolor de cada especialidad (mismo dibujo que en las tarjetas) */
+const specialtyIconName = {
+  grafico: "pen-tool-02",
+  digital: "monitor-01",
+  editorial: "book-open-01",
+  audiovisual: "clapperboard",
+  voz: "microphone-01",
+} as const;
 
 /** Cómo encaja la capa 2 entre lo innegociable y la zona gris */
 const steps = [
@@ -53,30 +63,14 @@ const check = (
 export default function EspecialidadesPage() {
   return (
     <main className="flex flex-1 flex-col">
-      {/* Encabezado: accesos rápidos con el color de cada especialidad */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-12 pt-16 sm:pt-24">
-        <p className="text-xs font-medium uppercase tracking-sm text-primary-accent">Capa 2 · Adaptable</p>
-        <h1 className="mt-3 text-heading-md font-medium tracking-tight text-fg">Especialidades</h1>
-        <p className="mt-4 max-w-2xl text-lg text-fg-muted">
-          La marca de la Universidad El Bosque es una sola, pero no se aplica igual en una valla, en una página web o en
-          un video. Elija su medio y encuentre las reglas que le corresponden.
-        </p>
-        <nav aria-label="Ir a una especialidad" className="mt-8 flex flex-wrap gap-3">
-          {specialties.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              style={s.style}
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-primary-border bg-primary-subtle pl-1.5 pr-4 text-sm font-medium text-primary-text transition-colors hover:bg-primary-subtle-hover focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
-            >
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-fg [&_svg]:size-4">
-                {specialtyIcon(s.id)}
-              </span>
-              {s.name}
-            </a>
-          ))}
-        </nav>
-      </section>
+      <LandingHeader
+        eyebrow="Capa 2 · Adaptable"
+        title="Especialidades"
+        lead="La marca de la Universidad El Bosque es una sola, pero no se aplica igual en una valla, en una página web o en un video. Elija su medio y encuentre las reglas que le corresponden."
+        searchPlaceholder="Busque: «papelería», «botón», «subtítulos»…"
+        jumpsLabel="Ir a una especialidad"
+        jumps={specialties.map((s) => ({ id: s.id, name: s.name, icon: specialtyIconName[s.id], style: s.style }))}
+      />
 
       <section id="especialidades" aria-label="Especialidades" className="mx-auto w-full max-w-6xl scroll-mt-24 px-6 pb-16">
         <SpecialtyEntries />

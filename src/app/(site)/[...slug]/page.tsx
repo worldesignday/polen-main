@@ -119,7 +119,7 @@ export default async function DocPage({
 
 export function generateStaticParams() {
   // Estas capas tienen su propia landing en src/app/(site)/<capa>
-  const landings = ["especialidades", "recursos"];
+  const landings = ["identidad", "especialidades", "criterios", "recursos"];
   return source.generateParams().filter((p) => !landings.includes(p.slug.join("/")));
 }
 

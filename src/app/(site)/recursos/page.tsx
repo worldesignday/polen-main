@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/registry/ds/button";
 import { DuoIcon } from "@/components/site/duo-icon";
+import { LandingHeader } from "@/components/site/landing-header";
 import { ComingSoon, arrowIcon, palette } from "@/components/site/specialty-entries";
 
 export const metadata: Metadata = {
@@ -132,29 +133,14 @@ function ResourceCta({ r, size }: { r: Resource; size: "lg" | "xl" }) {
 export default function RecursosPage() {
   return (
     <main className="flex flex-1 flex-col">
-      <section className="mx-auto w-full max-w-6xl px-6 pb-12 pt-16 sm:pt-24">
-        <p className="text-xs font-medium uppercase tracking-sm text-primary-accent">Capa 5 · Listo para usar</p>
-        <h1 className="mt-3 text-heading-md font-medium tracking-tight text-fg">Recursos</h1>
-        <p className="mt-4 max-w-2xl text-lg text-fg-muted">
-          Piezas y plantillas con la marca ya aplicada. Si necesita hacer una pieza hoy, empiece aquí: descargue, complete
-          y publique.
-        </p>
-        <nav aria-label="Ir a un tipo de recurso" className="mt-8 flex flex-wrap gap-3">
-          {resources.map((r) => (
-            <a
-              key={r.id}
-              href={`#${r.id}`}
-              style={r.style}
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-primary-border bg-primary-subtle pl-1.5 pr-4 text-sm font-medium text-primary-text transition-colors hover:bg-primary-subtle-hover focus-visible:shadow-[0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
-            >
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-fg [&_svg]:size-4">
-                <DuoIcon name={r.icon} />
-              </span>
-              {r.name}
-            </a>
-          ))}
-        </nav>
-      </section>
+      <LandingHeader
+        eyebrow="Capa 5 · Listo para usar"
+        title="Recursos"
+        lead="Piezas y plantillas con la marca ya aplicada. Si necesita hacer una pieza hoy, empiece aquí: descargue, complete y publique."
+        searchPlaceholder="Busque: «logo», «presentación», «pendón»…"
+        jumpsLabel="Ir a un tipo de recurso"
+        jumps={resources.map((r) => ({ id: r.id, name: r.name, icon: r.icon, style: r.style }))}
+      />
 
       {/* Tarjetas por tipo de recurso */}
       <section aria-label="Tipos de recursos" className="mx-auto w-full max-w-6xl px-6 pb-16">
