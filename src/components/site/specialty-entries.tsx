@@ -78,57 +78,86 @@ const arrow = (
   </Icon>
 );
 
-interface Specialty {
+export interface Specialty {
   id: keyof typeof icons;
   name: string;
   text: string;
+  /** Qué encuentra (o encontrará) en la especialidad */
+  includes: string[];
   /** Sin href: la especialidad aún no tiene contenido */
   href?: string;
-  cta: string;
   /** Sin paleta: usa el primary de Polen (Digital es el origen del sistema) */
   style?: CSSProperties;
   featured?: boolean;
 }
 
-const specialties: Specialty[] = [
+/** Gráfico va primero: es la especialidad que más usa la comunidad UEB */
+export const specialties: Specialty[] = [
+  {
+    id: "grafico",
+    name: "Gráfico",
+    text: "Piezas impresas, papelería, señalética y publicaciones: donde la marca se ve todos los días.",
+    includes: ["Papelería institucional", "Piezas impresas y publicidad", "Señalética y espacios", "Publicaciones y libros", "Plantillas descargables"],
+    style: palette("orange", "black"),
+    featured: true,
+  },
   {
     id: "digital",
     name: "Digital / UX",
     text: "Tokens, componentes web, patrones y motion, los mismos en Figma y en código.",
+    includes: ["Fundamentos: color, tipografía, espaciado e iconos", "Componentes web", "Patrones de interfaz", "Motion", "Code Connect con Figma"],
     href: "/especialidades/digital",
-    cta: "Entrar a Digital",
-    featured: true,
   },
   {
     id: "editorial",
     name: "Editorial",
     text: "Voz, mayúsculas, botones, errores, números y fechas.",
+    includes: ["Voz institucional", "Mayúsculas", "Botones y acciones", "Mensajes de error", "Números, fechas y unidades"],
     href: "/especialidades/editorial",
-    cta: "Entrar a Editorial",
     style: palette("blue", "white"),
-  },
-  {
-    id: "grafico",
-    name: "Gráfico",
-    text: "Piezas impresas, señalética y publicaciones.",
-    cta: "Próximamente",
-    style: palette("orange", "black"),
   },
   {
     id: "audiovisual",
     name: "Audiovisual",
     text: "Cortinillas, créditos, subtítulos y motion de marca.",
-    cta: "Próximamente",
+    includes: ["Cortinillas de entrada y cierre", "Créditos y rótulos", "Subtítulos", "Motion de marca"],
     style: palette("violet", "white"),
   },
   {
     id: "voz",
     name: "Voz y sonido",
     text: "Locución, firma sonora y podcasts.",
-    cta: "Próximamente",
+    includes: ["Locución institucional", "Firma sonora", "Podcasts"],
     style: palette("pink", "black"),
   },
 ];
+
+export const specialtyIcon = (id: Specialty["id"]) => icons[id];
+export { arrow as arrowIcon };
+
+/** Etiqueta de estado para lo que aún no tiene contenido */
+export function ComingSoon() {
+  return (
+    <span className="inline-flex h-8 items-center gap-2 rounded-full border border-primary-border bg-primary-subtle px-3 text-sm font-medium text-primary-text">
+      <span className="size-2 rounded-full bg-primary" aria-hidden />
+      Próximamente
+    </span>
+  );
+}
+
+/** Botón principal de cada especialidad: entra si hay contenido; si no, lleva a lo que incluirá (relleno si es la destacada) */
+export function SpecialtyCta({ s, size = "lg" }: { s: Specialty; size?: "md" | "lg" | "xl" }) {
+  const short = s.name.split(" ")[0];
+  return s.href ? (
+    <Button href={s.href} size={size} iconMode="outside" iconRight={arrow}>
+      Entrar a {short}
+    </Button>
+  ) : (
+    <Button href={`/especialidades#${s.id}`} variant={s.featured ? "fill" : "tonal"} size={size} iconMode="outside" iconRight={arrow}>
+      Ver qué incluirá
+    </Button>
+  );
+}
 
 export function SpecialtyEntries() {
   return (
@@ -138,27 +167,25 @@ export function SpecialtyEntries() {
           key={s.id}
           style={s.style}
           className={`flex flex-col gap-4 rounded-2xl border border-primary-border bg-primary-faint p-6 ${
-            s.featured ? "sm:col-span-2" : ""
+            s.featured ? "sm:col-span-2 sm:p-8" : ""
           }`}
         >
-          <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-fg [&_svg]:size-6">
-            {icons[s.id]}
+          <span className="flex items-start justify-between gap-3">
+            <span
+              className={`flex items-center justify-center rounded-xl bg-primary text-primary-fg ${
+                s.featured ? "size-16 [&_svg]:size-8" : "size-12 [&_svg]:size-6"
+              }`}
+            >
+              {icons[s.id]}
+            </span>
+            {!s.href && <ComingSoon />}
           </span>
           <span className="flex flex-col gap-1">
-            <span className="text-lg font-semibold text-fg">{s.name}</span>
-            <span className="text-sm text-fg-muted">{s.text}</span>
+            <span className={`font-semibold text-fg ${s.featured ? "text-heading-xs" : "text-lg"}`}>{s.name}</span>
+            <span className={`text-fg-muted ${s.featured ? "max-w-md text-md" : "text-sm"}`}>{s.text}</span>
           </span>
           <span className="mt-auto pt-2">
-            {s.href ? (
-              <Button href={s.href} size="lg" iconMode="outside" iconRight={arrow}>
-                {s.cta}
-              </Button>
-            ) : (
-              <span className="inline-flex h-11 items-center gap-2 rounded-full border border-primary-border bg-primary-subtle px-4 text-sm font-medium text-primary-text">
-                <span className="size-2 rounded-full bg-primary" aria-hidden />
-                {s.cta}
-              </span>
-            )}
+            <SpecialtyCta s={s} size={s.featured ? "xl" : "lg"} />
           </span>
         </li>
       ))}

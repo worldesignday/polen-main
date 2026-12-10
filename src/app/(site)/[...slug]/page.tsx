@@ -118,7 +118,8 @@ export default async function DocPage({
 }
 
 export function generateStaticParams() {
-  return source.generateParams();
+  // /especialidades tiene su propia landing (src/app/(site)/especialidades)
+  return source.generateParams().filter((p) => p.slug.join("/") !== "especialidades");
 }
 
 export async function generateMetadata({
