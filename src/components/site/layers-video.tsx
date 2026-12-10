@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -12,8 +12,9 @@ gsap.registerPlugin(useGSAP);
 
 /**
  * Video «Polen, un sistema por capas» (guion, versión 1), animado en código.
- * Dura 2:00, no tiene audio todavía: la narración va como subtítulos y como
- * transcripción. El fotograma inicial (póster) muestra la pirámide completa,
+ * Dura 2:00. La narración (voz Clara, Lift) son 11 audios, uno por bloque del
+ * guion, en /public/video/capas: cada uno arranca con su escena aunque se
+ * adelante o retroceda. También va como subtítulos y como transcripción. El fotograma inicial (póster) muestra la pirámide completa,
  * así la sección comunica aunque nadie le dé play.
  */
 
@@ -82,6 +83,10 @@ const profiles = [
   { side: "right", y: 58, who: "Desarrolladores web", to: "Digital", target: 1 },
   { side: "right", y: 30, who: "Equipo CDC", to: "Criterios", target: 2 },
 ] as const;
+
+/** Un audio por bloque de narración; entra un instante después del corte de escena */
+const audioSrc = (i: number) => `/video/capas/${String(i + 1).padStart(2, "0")}.m4a`;
+const AUDIO_DELAY = 0.3;
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -155,6 +160,50 @@ export function LayersVideo() {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [time, setTime] = useState(POSTER_TIME);
+  const [sound, setSound] = useState(true);
+
+  // Narración: se maneja con refs porque la consulta el onUpdate de GSAP
+  const audios = useRef<HTMLAudioElement[]>([]);
+  const soundOn = useRef(true);
+  const playingRef = useRef(false);
+  const currentClip = useRef(-1);
+
+  const stopAudio = () => {
+    audios.current.forEach((a) => a.pause());
+    currentClip.current = -1;
+  };
+
+  /** Pone a sonar el clip que corresponde al segundo `now` del video */
+  const syncAudio = (now: number) => {
+    if (!playingRef.current || !soundOn.current) {
+      stopAudio();
+      return;
+    }
+    if (audios.current.length === 0) {
+      audios.current = captions.map((_, i) => {
+        const a = new Audio(audioSrc(i));
+        a.preload = "auto";
+        return a;
+      });
+    }
+    const idx = captions.findIndex((cap) => now >= cap.start && now < cap.end);
+    if (idx === currentClip.current) return;
+    stopAudio();
+    currentClip.current = idx;
+    if (idx < 0) return;
+    const clip = audios.current[idx];
+    const offset = now - captions[idx].start - AUDIO_DELAY;
+    if (clip.duration && offset >= clip.duration) return;
+    const start = () => {
+      if (currentClip.current !== idx || !playingRef.current) return;
+      clip.currentTime = Math.max(0, now - captions[idx].start - AUDIO_DELAY);
+      clip.play().catch(() => {});
+    };
+    if (offset < 0) window.setTimeout(start, -offset * 1000);
+    else start();
+  };
+
+  useEffect(() => () => audios.current.forEach((a) => a.pause()), []);
 
   useGSAP(
     () => {
@@ -173,8 +222,11 @@ export function LayersVideo() {
         onUpdate() {
           const now = this.time();
           setTime((prev) => (Math.floor(prev * 4) === Math.floor(now * 4) ? prev : now));
+          syncAudio(now);
         },
         onComplete() {
+          playingRef.current = false;
+          stopAudio();
           setPlaying(false);
         },
       });
@@ -242,17 +294,28 @@ export function LayersVideo() {
     if (!t) return;
     if (!started || t.progress() === 1) t.seek(0);
     setStarted(true);
+    playingRef.current = true;
+    currentClip.current = -1;
     t.play();
     setPlaying(true);
   };
   const pause = () => {
     tl.current?.pause();
+    playingRef.current = false;
+    stopAudio();
     setPlaying(false);
+  };
+  const toggleSound = () => {
+    soundOn.current = !soundOn.current;
+    setSound(soundOn.current);
+    currentClip.current = -1;
+    if (tl.current) syncAudio(tl.current.time());
   };
   const seek = (s: number) => {
     const t = tl.current;
     if (!t) return;
     setStarted(true);
+    currentClip.current = -1; // obliga a resincronizar la narración
     t.seek(s, false);
     setTime(s);
   };
@@ -408,7 +471,7 @@ export function LayersVideo() {
             type="button"
             onClick={play}
             className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)]"
-            aria-label="Reproducir el video «Polen, un sistema por capas» (2 minutos, con subtítulos, sin sonido)"
+            aria-label="Reproducir el video «Polen, un sistema por capas» (2 minutos, con narración y subtítulos)"
           >
             <span className="flex items-center gap-3 rounded-full bg-white px-6 py-3 text-md font-semibold shadow-lg" style={{ color: INK }}>
               <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="currentColor">
@@ -443,6 +506,18 @@ export function LayersVideo() {
           aria-valuetext={`${fmt(started ? time : 0)} de ${fmt(DURATION)}`}
           className="h-1 flex-1 cursor-pointer accent-[var(--color-primary)]"
         />
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-pressed={!sound}
+          aria-label={sound ? "Silenciar la narración" : "Activar la narración"}
+          className="inline-flex size-9 items-center justify-center rounded-full border border-border text-fg transition-colors hover:border-border-hover"
+        >
+          <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2.5 6v4h2.5l3.5 3V3L5 6z" fill="currentColor" />
+            {sound ? <path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" /> : <path d="m11 6 4 4m0-4-4 4" />}
+          </svg>
+        </button>
         <span className="w-20 text-right font-mono text-xs tabular-nums">
           {fmt(started ? time : 0)} / {fmt(DURATION)}
         </span>
