@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Command } from "cmdk";
@@ -26,6 +26,7 @@ export function openSearch(query?: string) {
 export function CommandPalette({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const presetPending = useRef(false);
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -39,7 +40,10 @@ export function CommandPalette({ items }: { items: NavItem[] }) {
     // Cualquier parte del sitio puede abrir el buscador (p. ej. la caja de la home), con o sin texto
     const onOpenSearch = (e: Event) => {
       const preset = (e as CustomEvent<{ query?: string }>).detail?.query;
-      if (preset !== undefined) setQuery(preset);
+      if (preset !== undefined) {
+        setQuery(preset);
+        presetPending.current = preset.length > 0;
+      }
       setOpen(true);
     };
     document.addEventListener("keydown", onKey);
@@ -101,6 +105,15 @@ export function CommandPalette({ items }: { items: NavItem[] }) {
           <Command.Input
             value={query}
             onValueChange={setQuery}
+            // Al abrirse, el diálogo selecciona el texto del campo. Si viene
+            // precargado (buscador de las landings), la siguiente tecla lo
+            // borraría: se deja el cursor al final, solo esa primera vez.
+            onSelect={(e) => {
+              if (!presetPending.current) return;
+              presetPending.current = false;
+              const el = e.currentTarget;
+              el.setSelectionRange(el.value.length, el.value.length);
+            }}
             placeholder="Buscar páginas, secciones, tokens…"
             className="w-full border-b border-border bg-transparent px-4 py-3.5 text-md text-fg outline-none placeholder:text-fg-subtle"
           />
